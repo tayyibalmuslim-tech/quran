@@ -165,6 +165,7 @@
     initVerseModal();
     initSheikhLayer(cloudPage);
     initAnkiButton();
+    initPageDock();
     scrollToHashTarget();
   });
 
@@ -276,6 +277,85 @@
   }
 
   /* ---------- زر بطاقات أنكي في آخر كل محور (المنطق في assets/anki-export.js، يُحمَّل عند الضغط) ---------- */
+  /* ============================================
+     شريط ثابت أسفل الصفحة: المحور السابق · «الآيات فقط» · المحور التالي
+     - «الآيات فقط» يخفي التدبر والمعنى التفصيلي فلا يبقى إلا نص الفقرات، ويُحفظ الاختيار لكل الصفحات.
+     - التنقل يمر على صفحات السورة بترتيبها (المقدمة ثم المحاور)، وبعد آخر محور ينتقل إلى أول صفحة
+       في السورة التالية المبنية، وقبل أول صفحة إلى آخر محور في السورة السابقة المبنية.
+     ============================================ */
+  const VERSES_ONLY_KEY = 'quran-tadabbur-verses-only';
+  function fetchJSON(path){
+    const url = SITE_ROOT + path + (BUILD ? '?v=' + BUILD : '');
+    return fetch(url).then(r => { if(!r.ok) throw new Error(path); return r.json(); });
+  }
+  function pagesOf(folder, info){
+    const list = [];
+    if(info.muqaddimah) list.push({ file: info.muqaddimah.file, title: 'مقدمة سورة ' + info.name_ar });
+    (info.mahawir || []).forEach(m => list.push({ file: m.file, title: m.title }));
+    return list.map(p => ({ ...p, url: SITE_ROOT + folder + '/mahawir-pages/' + p.file, surah: info.name_ar }));
+  }
+  async function neighbours(){
+    const surahs = (await fetchJSON('data/surahs-list.json')).filter(s => s.folder).sort((a, b) => a.id - b.id);
+    const i = surahs.findIndex(s => String(s.id) === String(SURAH_ID));
+    if(i < 0) return {};
+    const infoOf = s => fetchJSON(s.folder + '/info.json').then(info => pagesOf(s.folder, info)).catch(() => []);
+    const here = await infoOf(surahs[i]);
+    const k = here.findIndex(p => p.file.replace(/\.html$/, '') === MAHWAR_ID);
+    if(k < 0) return {};
+    let prev = here[k-1], next = here[k+1];
+    if(!prev && i > 0){ const l = await infoOf(surahs[i-1]); prev = l[l.length-1] && { ...l[l.length-1], other: true }; }
+    if(!next && i < surahs.length-1){ const l = await infoOf(surahs[i+1]); next = l[0] && { ...l[0], other: true }; }
+    return { prev, next };
+  }
+  function initPageDock(){
+    if(!document.querySelector('main') || document.querySelector('.tdb-dock')) return;
+    const hasVerses = !!document.querySelector('.verses-text');
+    const dock = document.createElement('nav');
+    dock.className = 'tdb-dock';
+    dock.setAttribute('aria-label', 'التنقل بين المحاور');
+    const mk = (cls, text, label) => {
+      const a = document.createElement(cls === 'tdb-dock-mode' ? 'button' : 'a');
+      a.className = 'tdb-dock-btn ' + cls; a.textContent = text;
+      a.setAttribute('aria-label', label); a.title = label;
+      if(a.tagName === 'BUTTON') a.type = 'button'; else a.setAttribute('aria-disabled', 'true');
+      return a;
+    };
+    const prev = mk('tdb-dock-prev', '→', 'المحور السابق');
+    const next = mk('tdb-dock-next', '←', 'المحور التالي');
+    dock.appendChild(prev);
+    if(hasVerses){
+      const mode = mk('tdb-dock-mode', '📖', 'الآيات فقط');
+      const apply = on => {
+        document.body.classList.toggle('tdb-verses-only', on);
+        mode.setAttribute('aria-pressed', on ? 'true' : 'false');
+        const label = on ? 'إظهار التدبر والمعنى التفصيلي' : 'الآيات فقط: إخفاء التدبر والمعنى التفصيلي';
+        mode.setAttribute('aria-label', label); mode.title = label;
+        mode.textContent = on ? '📝' : '📖';
+      };
+      let on = false;
+      try{ on = localStorage.getItem(VERSES_ONLY_KEY) === '1'; }catch(e){}
+      apply(on);
+      mode.addEventListener('click', ()=>{
+        const anchor = [...document.querySelectorAll('.sub-block')].find(b => b.getBoundingClientRect().bottom > 80);
+        on = !on; apply(on);
+        try{ localStorage.setItem(VERSES_ONLY_KEY, on ? '1' : '0'); }catch(e){}
+        if(anchor) anchor.scrollIntoView({ block: 'start' }); // يبقى القارئ عند الفقرة نفسها
+      });
+      dock.appendChild(mode);
+    }
+    dock.appendChild(next);
+    document.body.appendChild(dock);
+    const set = (a, page, word) => {
+      if(!page) return;
+      a.href = page.url; a.removeAttribute('aria-disabled');
+      const label = word + ': ' + (page.other ? 'سورة ' + page.surah + ' — ' : '') + page.title;
+      a.setAttribute('aria-label', label); a.title = label;
+    };
+    neighbours().then(({ prev: p, next: n }) => {
+      set(prev, p, 'السابق'); set(next, n, 'التالي');
+    }).catch(()=>{});
+  }
+
   function initAnkiButton(){
     const main = document.querySelector('main');
     if(!main || !document.querySelector('.note-add-btn') || main.querySelector(':scope > .anki-export')) return;

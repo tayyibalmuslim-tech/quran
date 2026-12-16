@@ -834,10 +834,30 @@ body.sl-view-sheikhs .note-add-btn{ display:none; }
 body:has(.note-editor.open) .tocFab,
 body:has(.note-editor.open) .hashtags-fab,
 body:has(.sl-editor) .tocFab,
-body:has(.sl-editor) .hashtags-fab{ display:none !important; }
+body:has(.sl-editor) .hashtags-fab,
+body:has(.note-editor.open) .tdb-dock,
+body:has(.sl-editor) .tdb-dock{ display:none !important; }
 
 /* معاني المفردات (.wq): التلميح المخفي كان يأخذ مكانه في التخطيط (visibility:hidden)،
    فالكلمات القريبة من حافة الشاشة تمدّ عرض الصفحة ويظهر تمرير أفقي على الهاتف.
    يخرج من التخطيط ما دام مخفيًّا، ويظهر كما هو عند اللمس أو التمرير. */
 .wq:not(:hover):not(.on)::after,
 .wq:not(:hover):not(.on)::before{ display:none; }
+
+/* ===== الشريط الثابت: السابق · الآيات فقط · التالي ===== */
+.tdb-dock{ position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:8400; display:flex; gap:8px; }
+.tdb-dock-btn{
+  display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%;
+  font:inherit; font-size:20px; line-height:1; text-decoration:none; cursor:pointer;
+  background:var(--card, #FBF8F1); color:var(--gold-deep, #7C6329); border:1px solid var(--gold, #A8863B);
+  box-shadow:0 4px 14px rgba(0,0,0,.18);
+}
+.tdb-dock-btn:hover{ background:var(--gold-deep, #7C6329); color:#fff; }
+.tdb-dock-btn:focus-visible{ outline:3px solid var(--gold, #A8863B); outline-offset:2px; }
+.tdb-dock-btn[aria-disabled="true"]{ opacity:.35; pointer-events:none; }
+.tdb-dock-mode[aria-pressed="true"]{ background:var(--gold-deep, #7C6329); color:#fff; }
+@media (max-width:600px){ .tdb-dock{ bottom:76px; } }
+@media print{ .tdb-dock{ display:none; } }
+/* «الآيات فقط»: يبقى نص الفقرات وحده */
+body.tdb-verses-only .sub-block .field:not(:has(.verses-text)),
+body.tdb-verses-only main > .sl-bar{ display:none !important; }
