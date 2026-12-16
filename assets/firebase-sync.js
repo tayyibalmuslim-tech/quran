@@ -368,5 +368,11 @@ async function loadAllNotes(){
   const user = window.TadabburCloud.user;
   if(!user) return [];
   const snapshots = await getDocs(collection(db, 'tadabbur_users', user.uid, 'pages'));
-  return snapshots.docs.filter(s => typeof s.data().notes === 'string').map(s => ({ id:s.id, ...s.data() }));
+  // الملاحظات + تعديلات طبقة الشيوخ؛ ولا نُرجع الهايلايت (قد يكون كبيرًا ولا تحتاجه صفحة الهاشتاجات)
+  return snapshots.docs
+    .filter(s => typeof s.data().notes === 'string' || typeof s.data().sheikhOverrides === 'string')
+    .map(s => {
+      const { highlights, highlightsTs, ...rest } = s.data();
+      return { id:s.id, ...rest };
+    });
 }

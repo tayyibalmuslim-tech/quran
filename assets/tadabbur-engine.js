@@ -29,6 +29,41 @@
   const STORAGE_KEY = `quran-tadabbur-hl-${SURAH_ID}-${MAHWAR_ID}`;
   const NOTES_KEY = `quran-tadabbur-notes-${SURAH_ID}-${MAHWAR_ID}`;
 
+  // جذر الموقع يُستنتج من مسار هذا الملف (assets/tadabbur-engine.js) لتحميل ملفات data/
+  const ENGINE_SRC = (document.currentScript && document.currentScript.src) || '';
+  const SITE_ROOT = ENGINE_SRC ? new URL('../', ENGINE_SRC).href : new URL('../../../', location.href).href;
+
+  /* ---------- تنقية HTML الملاحظات (مشتركة بين ملاحظات المستخدم وطبقة الشيوخ) ---------- */
+  const ALLOWED_TAGS = new Set(['B','STRONG','I','EM','U','FONT','SPAN','BR','DIV','P']);
+  // عناصر يُحذف محتواها كله (لا يُترك نص الكود ظاهرًا في الملاحظة)
+  const DROP_TAGS = new Set(['SCRIPT','STYLE','TEMPLATE','IFRAME','OBJECT','EMBED','NOSCRIPT','TEXTAREA','SELECT','SVG','MATH']);
+  function sanitize(node){
+    [...node.childNodes].forEach(child=>{
+      if(child.nodeType === 1){
+        if(DROP_TAGS.has(child.tagName.toUpperCase())){ child.remove(); return; }
+        if(!ALLOWED_TAGS.has(child.tagName)){
+          while(child.firstChild) child.parentNode.insertBefore(child.firstChild, child);
+          child.remove();
+          return;
+        }
+        [...child.attributes].forEach(attr=>{
+          if(!['color','style','size','class','contenteditable'].includes(attr.name)) child.removeAttribute(attr.name);
+        });
+        if(child.hasAttribute('style')){
+          const style = child.getAttribute('style');
+          const safe = style.split(';').filter(s=>{
+            const prop = s.split(':')[0].trim().toLowerCase();
+            return ['color','background-color','font-size','font-weight','font-style','text-decoration'].includes(prop);
+          }).join(';');
+          child.setAttribute('style', safe);
+        }
+        sanitize(child);
+      } else if(child.nodeType !== 3){
+        child.remove();
+      }
+    });
+  }
+
   /* ============================================
      0) طبقة التخزين المزدوج (محلي + سحابي)
      ============================================ */
@@ -108,7 +143,44 @@
     initHighlightSystem(cloudPage);
     initNotesSystem(cloudPage);
     initVerseModal();
+    initSheikhLayer(cloudPage);
   });
+
+  /* ============================================
+     طبقة «ملاحظات الشيوخ»: بياناتها في data/ ومنطقها في assets/sheikh-layer.js
+     تُحمَّل عند الحاجة فقط (سورة لها ملاحظات شيوخ)، فلا تثقل باقي الصفحات
+     ============================================ */
+  function loadScript(src){
+    return new Promise((resolve, reject)=>{
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = ()=> reject(new Error('تعذر تحميل ' + src));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function initSheikhLayer(cloudPage){
+    if(!document.querySelector('.note-add-btn')) return;
+    try{
+      await loadScript(SITE_ROOT + 'data/sheikh-notes/index.js');
+      const surah = parseInt(SURAH_ID, 10);
+      if(!(window.SHEIKH_NOTES_INDEX || []).includes(surah)) return;
+      await Promise.all([
+        loadScript(SITE_ROOT + 'data/tafsir-sources.js'),
+        loadScript(SITE_ROOT + 'data/note-tags.js'),
+        loadScript(SITE_ROOT + 'data/sheikh-notes/' + String(surah).padStart(3, '0') + '.js'),
+        loadScript(SITE_ROOT + 'assets/sheikh-layer.js')
+      ]);
+      window.TadabburSheikhLayer.init({
+        surah, mahwar: MAHWAR_ID, root: SITE_ROOT, cloudPage,
+        persist, resolveState, sanitize,
+        overridesKey: `quran-tadabbur-sheikh-ov-${SURAH_ID}-${MAHWAR_ID}`
+      });
+    }catch(e){
+      console.error('تعذر تحميل ملاحظات الشيوخ:', e);
+    }
+  }
 
   /* ============================================
      1) نظام الهايلايت والشطب
@@ -258,23 +330,54 @@
       if(!menu.contains(e.target)) hideMenu();
     });
 
+    /* البلوك الذي فيه محرر ملاحظات يحتوي واجهة متغيّرة (قائمة الملاحظات، خانة الهاشتاجات،
+       نوافذ الألوان، طبقة الشيوخ). حفظ innerHTML كاملًا كان يخزّن ~100KB للمعنى التفصيلي،
+       ويكرّر خانة الهاشتاجات ونافذة الألوان مع كل إعادة تحميل. لذلك يُحفظ فيه نص الآيات وحده:
+       { v:2, u:{ رقم الآية داخل البلوك: innerHTML } }، وتبقى البلوكات الأخرى على صيغتها القديمة. */
+    function hasNoteUI(el){ return !!el.querySelector('.note-editor'); }
+    function unitsOf(el){ return [...el.querySelectorAll('.tafsir-ayah')]; }
+
     function saveHighlights(){
       const data = {};
       blocks.forEach(el=>{
-        if(el.querySelector('mark, del')){
+        if(!el.querySelector('mark, del')) return;
+        if(hasNoteUI(el)){
+          const u = {};
+          unitsOf(el).forEach((unit, i)=>{ if(unit.querySelector('mark, del')) u[i] = unit.innerHTML; });
+          if(Object.keys(u).length) data[el.dataset.hlId] = { v:2, u };
+        } else {
           data[el.dataset.hlId] = el.innerHTML;
         }
       });
       persist(STORAGE_KEY, 'highlights', data);
     }
 
+    function applyUnits(el, saved){
+      const units = unitsOf(el);
+      Object.entries(saved || {}).forEach(([i, html])=>{ if(units[i]) units[i].innerHTML = html; });
+    }
+
     function loadHighlights(){
       const data = resolveState(STORAGE_KEY, 'highlights', cloudPage) || {};
+      let migrated = false;
       blocks.forEach(el=>{
-        if(data[el.dataset.hlId]){
-          el.innerHTML = data[el.dataset.hlId];
+        const saved = data[el.dataset.hlId];
+        if(!saved) return;
+        if(typeof saved === 'object' && saved.v === 2){ applyUnits(el, saved.u); return; }
+        if(typeof saved !== 'string') return;
+        if(hasNoteUI(el)){
+          // صيغة قديمة: نأخذ نص الآيات المظلَّل وحده ونترك واجهة الملاحظات الحالية كما هي
+          const tpl = document.createElement('template');
+          tpl.innerHTML = saved;
+          const u = {};
+          [...tpl.content.querySelectorAll('.tafsir-ayah')].forEach((unit, i)=>{ if(unit.querySelector('mark, del')) u[i] = unit.innerHTML; });
+          applyUnits(el, u);
+          migrated = true;
+        } else {
+          el.innerHTML = saved;
         }
       });
+      if(migrated) saveHighlights(); // يحوّل السجل القديم المتضخم إلى الصيغة المختصرة
     }
 
     loadHighlights();
@@ -297,33 +400,6 @@
 
     function saveNotes(){
       persist(NOTES_KEY, 'notes', notesData);
-    }
-
-    const ALLOWED_TAGS = new Set(['B','STRONG','I','EM','U','FONT','SPAN','BR','DIV','P']);
-    function sanitize(node){
-      [...node.childNodes].forEach(child=>{
-        if(child.nodeType === 1){
-          if(!ALLOWED_TAGS.has(child.tagName)){
-            while(child.firstChild) child.parentNode.insertBefore(child.firstChild, child);
-            child.remove();
-            return;
-          }
-          [...child.attributes].forEach(attr=>{
-            if(!['color','style','size','class','contenteditable'].includes(attr.name)) child.removeAttribute(attr.name);
-          });
-          if(child.hasAttribute('style')){
-            const style = child.getAttribute('style');
-            const safe = style.split(';').filter(s=>{
-              const prop = s.split(':')[0].trim().toLowerCase();
-              return ['color','background-color','font-size','font-weight','font-style','text-decoration'].includes(prop);
-            }).join(';');
-            child.setAttribute('style', safe);
-          }
-          sanitize(child);
-        } else if(child.nodeType !== 3){
-          child.remove();
-        }
-      });
     }
 
     /* ---------- تعديل الترتيب يدوياً عبر كتابة رقم بجانب الملاحظة ---------- */
