@@ -127,7 +127,8 @@
   "name_ar": "الكهف",
   "name_translit": "Al-Kahf",
   "type": "مكية",
-  "total_verses": 110
+  "total_verses": 110,
+  "folder": "surahs/018-al-kahf"
  },
  {
   "id": 19,
