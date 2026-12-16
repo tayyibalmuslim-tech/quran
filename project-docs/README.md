@@ -40,4 +40,4 @@
 
 ## الاختبارات
 
-`NODE_PATH=…/node_modules node scripts/test-*.cjs` (jsdom 26). وأهمها لطبقة الشيوخ والهايلايت: `scripts/test-sheikh-notes.cjs`.
+`NODE_PATH=…/node_modules node scripts/test-*.cjs` (jsdom 26). وأهمها لطبقة الشيوخ والهايلايت: `scripts/test-sheikh-notes.cjs`، وللهاشتاجات وبطاقات أنكي: `scripts/test-hashtags-anki.cjs`. وتعمل كلها تلقائيًّا مع كل طلب دمج (`.github/workflows/tests.yml`).

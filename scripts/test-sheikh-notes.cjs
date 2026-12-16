@@ -155,7 +155,7 @@ async function highlightFirstWords(w,block){
   assert.equal(cards().length,4,'intro + edited tafsir + gharib + user note (hidden excluded)');
   const edited=cards().find(c=>c.querySelector('.note').textContent==='معدلة');
   assert(edited.querySelector('.src-badge').textContent.includes('الشيخ الأول'));
-  assert.equal(edited.querySelector('.meta').getAttribute('href'),'surahs/049-al-hujurat/mahawir-pages/01-adab-alukhuwwa-alimaniyya.html');
+  assert.equal(edited.querySelector('.meta').getAttribute('href'),'surahs/049-al-hujurat/mahawir-pages/01-adab-alukhuwwa-alimaniyya.html#n=049_t1_002');
   assert.equal(cards()[0].querySelector('.meta').textContent,'سورة الحجرات — مقدمة السورة');
   d.querySelector('#source').value='mine';d.querySelector('#source').dispatchEvent(new w.Event('change'));
   assert.equal(cards().length,1);assert.equal(cards()[0].querySelector('.note').textContent,'ملاحظتي');
