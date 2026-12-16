@@ -835,3 +835,9 @@ body:has(.note-editor.open) .tocFab,
 body:has(.note-editor.open) .hashtags-fab,
 body:has(.sl-editor) .tocFab,
 body:has(.sl-editor) .hashtags-fab{ display:none !important; }
+
+/* معاني المفردات (.wq): التلميح المخفي كان يأخذ مكانه في التخطيط (visibility:hidden)،
+   فالكلمات القريبة من حافة الشاشة تمدّ عرض الصفحة ويظهر تمرير أفقي على الهاتف.
+   يخرج من التخطيط ما دام مخفيًّا، ويظهر كما هو عند اللمس أو التمرير. */
+.wq:not(:hover):not(.on)::after,
+.wq:not(:hover):not(.on)::before{ display:none; }

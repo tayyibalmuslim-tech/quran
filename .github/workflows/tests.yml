@@ -21,6 +21,8 @@ jobs:
         run: npm install --no-save --prefix "$RUNNER_TEMP/deps" jsdom@26
       - name: Syntax check
         run: for f in assets/*.js data/*.js data/sheikh-notes/*.js; do node --check "$f"; done
+      - name: Check sheikh notes and surah builds
+        run: node scripts/check-sheikh-notes.cjs && for v in scripts/validate_*.py; do python3 "$v"; done
       - name: Run tests
         env:
           NODE_PATH: ${{ runner.temp }}/deps/node_modules

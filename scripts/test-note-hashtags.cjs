@@ -3,7 +3,9 @@ const {JSDOM,ResourceLoader,VirtualConsole}=require('jsdom');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
 class Resources extends ResourceLoader {
- fetch(url){const u=new URL(url);if(u.hostname!=='quran.test'||u.pathname.endsWith('firebase-sync.js'))return Promise.resolve(Buffer.from(''));return Promise.resolve(fs.readFileSync(path.join(root,u.pathname)));}
+ fetch(url){const u=new URL(url);if(u.hostname!=='quran.test'||u.pathname.endsWith('firebase-sync.js'))return Promise.resolve(Buffer.from(''));
+  // هذا الاختبار لملاحظات المستخدم وحدها: تُعزل ملاحظات الشيوخ الحقيقية في المستودع
+  if(u.pathname==='/data/sheikh-notes/index.js')return Promise.resolve(Buffer.from('window.SHEIKH_NOTES_INDEX=[];'));return Promise.resolve(fs.readFileSync(path.join(root,u.pathname)));}
 }
 async function fixture(file,saved={},cloud){
  const errors=[],vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e.message));
