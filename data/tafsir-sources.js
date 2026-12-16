@@ -10,4 +10,9 @@
      lectures: { رقم_المحاضرة: { t: "عنوانها", f: "مسار صفحتها من base" } }
    }
    المواصفة: project-docs/sheikh-notes.md */
-window.TAFSIR_SOURCES = {};
+window.TAFSIR_SOURCES = {
+  amonem_yusuf: {
+    sheikh: "الشيخ أحمد عبد المنعم", short: "أحمد عبد المنعم", series: "تفسير سورة يوسف", base: "",
+    lectures: { 3: { t: "تفسير سورة يوسف — المحاضرة 3" }, 4: { t: "تفسير سورة يوسف — المحاضرة 4" } }
+  }
+};

@@ -108,5 +108,6 @@ for m in [dict(info['muqaddimah'], subsections=[]), *info['mahawir']]:
         assert m['range'] == m['subsections'][0]['range'].split('-')[0]+'-'+m['subsections'][-1]['range'].split('-')[1]
     print(f'{m["file"]}: OK')
 assert seen == list(range(1,136)), 'Verse gap, overlap, or reordering'
-assert 20 in json.loads(re.search(r'READY_SURAHS\s*=\s*(\[[^]]+\])', (ROOT/'index.html').read_text())[1])
+# السورة الجاهزة = لها حقل folder في data/surahs-list.json (حلّ محل READY_SURAHS في index.html)
+assert next(s for s in json.loads((ROOT/'data/surahs-list.json').read_text()) if s['id'] == 20).get('folder') == 'surahs/020-taha'
 print(f'PASS: {len(seen)} exact verses; {section_count} sections; {tooltip_count} tooltips; {len(groups)} complete editors; all links resolve.')
