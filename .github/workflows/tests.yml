@@ -23,6 +23,8 @@ jobs:
         run: for f in assets/*.js data/*.js data/sheikh-notes/*.js; do node --check "$f"; done
       - name: Check sheikh notes and surah builds
         run: node scripts/check-sheikh-notes.cjs && for v in scripts/validate_*.py; do python3 "$v"; done
+      - name: Check deploy stamping
+        run: rm -rf /tmp/stamp && cp -r . /tmp/stamp && python3 /tmp/stamp/scripts/stamp-version.py ci
       - name: Run tests
         env:
           NODE_PATH: ${{ runner.temp }}/deps/node_modules

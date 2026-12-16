@@ -172,10 +172,12 @@
      طبقة «ملاحظات الشيوخ»: بياناتها في data/ ومنطقها في assets/sheikh-layer.js
      تُحمَّل عند الحاجة فقط (سورة لها ملاحظات شيوخ)، فلا تثقل باقي الصفحات
      ============================================ */
+  /* رقم النشر: تضعه خطوة النشر (scripts/stamp-version.py) فيتجدد رابط كل ملف يُحمَّل أثناء العمل */
+  const BUILD = '';
   function loadScript(src){
     return new Promise((resolve, reject)=>{
       const s = document.createElement('script');
-      s.src = src;
+      s.src = BUILD ? src + (src.includes('?') ? '&' : '?') + 'v=' + BUILD : src;
       s.onload = resolve;
       s.onerror = ()=> reject(new Error('تعذر تحميل ' + src));
       document.head.appendChild(s);
