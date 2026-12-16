@@ -79,8 +79,9 @@
     return promise;
   }
 
+  const BUILD = ''; // رقم النشر (scripts/stamp-version.py)
   function loadScript(src){
-    return new Promise((resolve, reject) => {const s = document.createElement('script');s.src = src;s.onload = resolve;s.onerror = () => reject(Error(src));document.head.appendChild(s);});
+    return new Promise((resolve, reject) => {const s = document.createElement('script');s.src = BUILD ? src + '?v=' + BUILD : src;s.onload = resolve;s.onerror = () => reject(Error(src));document.head.appendChild(s);});
   }
 
   // ملاحظات الشيوخ (data/sheikh-notes) بعد تطبيق تعديلات المستخدم؛ المحذوف لا يظهر

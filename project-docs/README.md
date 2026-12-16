@@ -44,3 +44,8 @@
 ## الاختبارات
 
 `NODE_PATH=…/node_modules node scripts/test-*.cjs` (jsdom 26). وأهمها لطبقة الشيوخ والهايلايت: `scripts/test-sheikh-notes.cjs`، وللهاشتاجات وبطاقات أنكي: `scripts/test-hashtags-anki.cjs`. وتعمل كلها تلقائيًّا مع كل طلب دمج (`.github/workflows/tests.yml`).
+
+
+## النشر وكاش المتصفح
+
+خطوة النشر (`.github/workflows/static.yml`) تشغّل `scripts/stamp-version.py` على نسخة البناء وحدها: كل رابط لملف من `assets/` في الصفحات يأخذ `?v=<بصمة محتواه>`، وكل ما يحمّله المحرك أثناء العمل (`data/…`، طبقة الشيوخ، أنكي) يأخذ `?v=<رقم النشر>`. فلا يجمع المتصفح صفحة جديدة مع محرك أو بيانات قديمة. المستودع نفسه يبقى بلا أرقام نسخ، و`const BUILD = '';` في `tadabbur-engine.js` و`note-hashtags.js` علامة لا تُحذف.
