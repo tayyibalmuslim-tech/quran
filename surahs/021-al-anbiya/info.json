@@ -1,0 +1,132 @@
+{
+  "id": 21,
+  "name_ar": "الأنبياء",
+  "type": "مكية",
+  "total_verses": 112,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-iqtirab-alhisab.html",
+      "title": "اقتراب الحساب وغفلة الناس",
+      "range": "1-15",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "غفلة المعرضين واستهزاؤهم وشبهاتهم",
+          "range": "1-6"
+        },
+        {
+          "title": "الرسل بشر والقرآن فيه ذكركم",
+          "range": "7-10"
+        },
+        {
+          "title": "مصير القرى الظالمة",
+          "range": "11-15"
+        }
+      ]
+    },
+    {
+      "file": "02-alhaqq-waltawhid.html",
+      "title": "الحق والتوحيد وآيات الكون",
+      "range": "16-33",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "الخلق بالحق لا لعبا",
+          "range": "16-20"
+        },
+        {
+          "title": "إبطال الشرك والملائكة عباد مكرمون",
+          "range": "21-29"
+        },
+        {
+          "title": "آيات الكون",
+          "range": "30-33"
+        }
+      ]
+    },
+    {
+      "file": "03-almawt-walmawazin.html",
+      "title": "الموت والاستعجال والموازين",
+      "range": "34-47",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "كل نفس ذائقة الموت واستعجال العذاب",
+          "range": "34-41"
+        },
+        {
+          "title": "من يكلؤكم والموازين القسط",
+          "range": "42-47"
+        }
+      ]
+    },
+    {
+      "file": "04-musa-ibrahim-lut-nuh.html",
+      "title": "موسى وإبراهيم ولوط ونوح",
+      "range": "48-77",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "الفرقان والذكر المبارك",
+          "range": "48-50"
+        },
+        {
+          "title": "إبراهيم يحطم الأصنام وينجيه الله",
+          "range": "51-70"
+        },
+        {
+          "title": "الهجرة والهبة ولوط",
+          "range": "71-75"
+        },
+        {
+          "title": "نوح والكرب العظيم",
+          "range": "76-77"
+        }
+      ]
+    },
+    {
+      "file": "05-dawud-ila-maryam.html",
+      "title": "داود وسليمان وأيوب وذو النون وزكريا ومريم",
+      "range": "78-91",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "داود وسليمان",
+          "range": "78-82"
+        },
+        {
+          "title": "أيوب والصابرون وذو النون",
+          "range": "83-88"
+        },
+        {
+          "title": "زكريا ومريم",
+          "range": "89-91"
+        }
+      ]
+    },
+    {
+      "file": "06-umma-wahida-alkhitam.html",
+      "title": "أمة واحدة والوعد الحق والختام",
+      "range": "92-112",
+      "color": "green",
+      "subsections": [
+        {
+          "title": "أمة واحدة واقتراب الوعد",
+          "range": "92-97"
+        },
+        {
+          "title": "جزاء الفريقين ويوم نطوي السماء",
+          "range": "98-106"
+        },
+        {
+          "title": "رحمة للعالمين والختام",
+          "range": "107-112"
+        }
+      ]
+    }
+  ]
+}
