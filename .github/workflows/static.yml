@@ -36,10 +36,19 @@ jobs:
       - name: Stamp asset versions (cache busting)
         run: python3 scripts/stamp-version.py "${GITHUB_SHA::8}"
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           # Upload entire repository
           path: '.'
+      # خطوة النشر تفشل أحيانًا بعد الرفع مباشرة بخطأ مؤقت من GitHub
+      # («Fetching artifact metadata failed»)، فنعيد المحاولة مرة بعد انتظار قصير.
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Wait before retrying deploy
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - name: Deploy to GitHub Pages (retry)
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
