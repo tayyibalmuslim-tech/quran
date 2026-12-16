@@ -33,6 +33,26 @@
   const ENGINE_SRC = (document.currentScript && document.currentScript.src) || '';
   const SITE_ROOT = ENGINE_SRC ? new URL('../', ENGINE_SRC).href : new URL('../../../', location.href).href;
 
+  /* ---------- الهاشتاجات: تنظيف موحّد ومفتاح مطابقة ----------
+     التنظيف: بلا تشكيل ولا تطويل، وحروف وأرقام و _ - فقط، وبلا تكرار.
+     المفتاح (للمطابقة والبحث فقط، لا للعرض): يوحّد الألف والياء والتاء المربوطة،
+     فلا يتفرّق «الأخوة» و«الاخوة» و«الصّبر» و«الصبر» في هاشتاجين. */
+  const TAG_MARKS = /[\u0640\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+  function tagKey(tag){
+    return String(tag).normalize('NFC').replace(/^#+/, '').replace(TAG_MARKS, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase();
+  }
+  function cleanTags(value){
+    const seen = new Set(), out = [];
+    String(value || '').normalize('NFC').split(/[\s,#،؛;]+/u).forEach(raw => {
+      const tag = raw.replace(TAG_MARKS, '').replace(/[^\p{L}\p{N}_-]/gu, '').replace(/^[_-]+|[_-]+$/g, '');
+      const key = tagKey(tag);
+      if(tag && !seen.has(key)){ seen.add(key); out.push(tag); }
+    });
+    return out;
+  }
+  function newNoteId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
   /* ---------- تنقية HTML الملاحظات (مشتركة بين ملاحظات المستخدم وطبقة الشيوخ) ---------- */
   const ALLOWED_TAGS = new Set(['B','STRONG','I','EM','U','FONT','SPAN','BR','DIV','P']);
   // عناصر يُحذف محتواها كله (لا يُترك نص الكود ظاهرًا في الملاحظة)
@@ -144,6 +164,8 @@
     initNotesSystem(cloudPage);
     initVerseModal();
     initSheikhLayer(cloudPage);
+    initAnkiButton();
+    scrollToHashTarget();
   });
 
   /* ============================================
@@ -157,6 +179,120 @@
       s.onload = resolve;
       s.onerror = ()=> reject(new Error('تعذر تحميل ' + src));
       document.head.appendChild(s);
+    });
+  }
+
+  /* ---------- واجهة المحرك للوحدات الأخرى (طبقة الشيوخ، بطاقات أنكي) ---------- */
+  window.TadabburEngine = Object.assign(window.TadabburEngine || {}, {
+    root: SITE_ROOT, surah: SURAH_ID, mahwar: MAHWAR_ID,
+    sanitize, cleanTags, tagKey, newNoteId, loadScript
+  });
+
+  /* ---------- اقتراح الهاشتاجات أثناء الكتابة ----------
+     المصدر: هاشتاجات ملاحظات المستخدم في كل الصفحات (محليًّا) + القائمة الثابتة data/note-tags.js،
+     مرتبة بكثرة الاستعمال. السبب: كتابة الهاشتاج من الذاكرة كانت تفرّقه في صيغ متعددة. */
+  let tagListPromise = null;
+  function knownTags(){
+    const counts = new Map(), label = new Map();
+    function add(tag, n){
+      const key = tagKey(tag);
+      if(!key) return;
+      counts.set(key, (counts.get(key) || 0) + n);
+      if(!label.has(key)) label.set(key, tag);
+    }
+    try{
+      for(let i = 0; i < localStorage.length; i++){
+        const k = localStorage.key(i);
+        if(!/^quran-tadabbur-(notes|sheikh-ov)-/.test(k)) continue;
+        const parsed = readLocal(k);
+        const data = parsed ? parsed.data : null;
+        if(!data || typeof data !== 'object') continue;
+        Object.values(data).forEach(v => {
+          (Array.isArray(v) ? v : [v]).forEach(e => { if(e && Array.isArray(e.tags)) e.tags.forEach(t => add(t, 2)); });
+        });
+      }
+    }catch(e){}
+    (window.NOTE_TAGS || []).forEach(t => add(t.id, 1));
+    return [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a) || label.get(a).localeCompare(label.get(b), 'ar')).map(k => label.get(k));
+  }
+  function attachTagSuggestions(input){
+    const box = document.createElement('div');
+    box.className = 'tag-suggest';
+    box.setAttribute('aria-label', 'هاشتاجات مقترحة');
+    (input.closest('label') || input).after(box);
+    function currentToken(){ return input.value.split(/[\s,#،]+/u).pop() || ''; }
+    function show(){
+      if(!tagListPromise && !window.NOTE_TAGS){
+        tagListPromise = loadScript(SITE_ROOT + 'data/note-tags.js').then(show, ()=>{});
+      }
+      const used = new Set(cleanTags(input.value).map(tagKey));
+      const token = tagKey(currentToken());
+      const list = knownTags().filter(t => !used.has(tagKey(t)) || (token && tagKey(t) === token))
+        .filter(t => !token || tagKey(t).includes(token)).slice(0, 8);
+      box.replaceChildren();
+      list.forEach(tag => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tag-suggest-item';
+        b.textContent = '#' + tag;
+        b.addEventListener('mousedown', e => e.preventDefault());
+        b.addEventListener('click', () => {
+          const token = currentToken();
+          const base = token ? input.value.slice(0, input.value.length - token.length).replace(/#$/, '') : input.value.replace(/\s*$/, input.value.trim() ? ' ' : '');
+          input.value = base + '#' + tag + ' ';
+          input.focus();
+          show();
+        });
+        box.appendChild(b);
+      });
+    }
+    input.addEventListener('focus', show);
+    input.addEventListener('input', show);
+    input.addEventListener('blur', ()=> setTimeout(()=> box.replaceChildren(), 150));
+  }
+
+  /* ---------- الانتقال إلى ملاحظة من صفحة الهاشتاجات: #g=<المجموعة> أو #n=<ملاحظة شيخ> ---------- */
+  function scrollToHashTarget(){
+    let hash = '';
+    try{ hash = decodeURIComponent(location.hash.slice(1)); }catch(e){ return; }
+    const m = hash.match(/^([gn])=(.+)$/);
+    if(!m) return;
+    let tries = 0;
+    (function find(){
+      let el = null;
+      if(m[1] === 'g'){
+        const btn = [...document.querySelectorAll('.note-add-btn')].find(b => b.dataset.noteGroup === m[2]);
+        el = btn && (btn.closest('.ayah-note-block') || btn.closest('.field-value'));
+      } else {
+        el = [...document.querySelectorAll('.sl-note')].find(n => n.dataset.id === m[2]);
+      }
+      if(!el){ if(++tries < 25) setTimeout(find, 160); return; }
+      el.scrollIntoView({ behavior:'smooth', block:'center' });
+      el.classList.add('tdb-flash');
+      setTimeout(()=> el.classList.remove('tdb-flash'), 2600);
+    })();
+  }
+
+  /* ---------- زر بطاقات أنكي في آخر كل محور (المنطق في assets/anki-export.js، يُحمَّل عند الضغط) ---------- */
+  function initAnkiButton(){
+    const main = document.querySelector('main');
+    if(!main || !document.querySelector('.note-add-btn') || main.querySelector(':scope > .anki-export')) return;
+    const box = document.createElement('div');
+    box.className = 'anki-export';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'anki-export-btn';
+    btn.textContent = '📥 بطاقات أنكي لهذا المحور';
+    btn.setAttribute('aria-expanded', 'false');
+    box.appendChild(btn);
+    main.appendChild(box);
+    btn.addEventListener('click', async ()=>{
+      try{
+        if(!window.TadabburAnki) await loadScript(SITE_ROOT + 'assets/anki-export.js');
+        window.TadabburAnki.toggle(box, btn);
+      }catch(e){
+        alert('تعذر تحميل أداة البطاقات. تأكد من الاتصال وأعد المحاولة.');
+      }
     });
   }
 
@@ -501,7 +637,7 @@
           (entry.tags || []).forEach(tag => {
             const link = document.createElement('a');
             link.textContent = '#' + tag;
-            link.href = new URL('../../../hashtags.html#' + encodeURIComponent(tag), location.href).href;
+            link.href = SITE_ROOT + 'hashtags.html#' + encodeURIComponent(tag);
             tagsRow.appendChild(link);
           });
           item.appendChild(tagsRow);
@@ -902,15 +1038,16 @@
       const group = wrap.querySelector('.note-add-btn').dataset.noteGroup;
       const editable = editor.querySelector('.note-editable');
       const tagsLabel = document.createElement('label');
-      tagsLabel.style.cssText = 'display:block;padding:8px 0;font-size:14px';
+      tagsLabel.className = 'note-tags-label';
       tagsLabel.textContent = 'الهاشتاجات ';
       const tagsInput = document.createElement('input');
       tagsInput.className = 'note-tags-input';
       tagsInput.type = 'text';
       tagsInput.placeholder = '#الصبر #الصلاة (افصل بمسافة)';
-      tagsInput.style.cssText = 'max-width:100%;width:300px;padding:6px;border:1px solid #D9CFB8;border-radius:6px';
+      tagsInput.setAttribute('autocomplete', 'off');
       tagsLabel.appendChild(tagsInput);
       editable.after(tagsLabel);
+      attachTagSuggestions(tagsInput);
       const saveBtn = editor.querySelector('.note-save-btn');
       const cancelBtn = editor.querySelector('.note-cancel-btn');
       const toolbar = editor.querySelector('.note-toolbar');
@@ -978,13 +1115,13 @@
         const text = editable.textContent.trim();
         if(!text) return;
         if(!notesData[group]) notesData[group] = [];
-        const tags = [...new Set(tagsInput.value.normalize('NFC').split(/[\s,#،]+/u).map(t => t.replace(/[^\p{L}\p{M}\p{N}_-]/gu, '')).filter(Boolean))];
+        const tags = cleanTags(tagsInput.value);
         const idx = editor.dataset.editIndex;
         if(idx !== '' && idx !== undefined){
           const existing = notesData[group][parseInt(idx)];
-          notesData[group][parseInt(idx)] = { ...existing, html, tags, done: existing ? !!existing.done : false };
+          notesData[group][parseInt(idx)] = { ...existing, id: (existing && existing.id) || newNoteId(), html, tags, done: existing ? !!existing.done : false };
         } else {
-          notesData[group].push({ html, tags, done: false });
+          notesData[group].push({ id: newNoteId(), html, tags, done: false });
         }
         saveNotes();
         renderGroup(group);
@@ -995,6 +1132,19 @@
     });
 
     document.querySelectorAll('.note-add-btn').forEach(btn=> renderGroup(btn.dataset.noteGroup));
+
+    // لبطاقات أنكي: الملاحظات الحالية، وإعطاء معرّف ثابت لما ليس له معرّف (حتى لا تتكرر البطاقة عند إعادة الاستيراد)
+    window.TadabburEngine = Object.assign(window.TadabburEngine || {}, {
+      getNotes: ()=> notesData,
+      ensureNoteIds(){
+        let changed = false;
+        Object.values(notesData).forEach(items => (items || []).forEach(entry => {
+          if(entry && !entry.id){ entry.id = newNoteId(); changed = true; }
+        }));
+        if(changed) saveNotes();
+        return changed;
+      }
+    });
   }
 
   /* ============================================
@@ -1317,6 +1467,7 @@
   const link = document.createElement('a');
   link.href = new URL('../hashtags.html', source.src).href;
   link.textContent = '# الهاشتاجات';
+  link.className = 'hashtags-fab';
   link.style.cssText = 'position:fixed;left:16px;bottom:18px;z-index:8400;background:#FBF8F1;color:#7C6329;padding:10px 14px;border:1px solid #A8863B;border-radius:24px;text-decoration:none';
   document.body.appendChild(link);
 })();

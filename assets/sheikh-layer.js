@@ -32,6 +32,8 @@
   function readPrefs(){ try{ return JSON.parse(localStorage.getItem(PREF_KEY)) || {}; }catch(e){ return {}; } }
   function writePrefs(p){ try{ localStorage.setItem(PREF_KEY, JSON.stringify(p)); }catch(e){} }
   function parseTags(value){
+    const E = window.TadabburEngine;
+    if(E && E.cleanTags) return E.cleanTags(value);
     return [...new Set(String(value).normalize('NFC').split(/[\s,#،]+/u)
       .map(t => t.replace(/[^\p{L}\p{M}\p{N}_-]/gu, '')).filter(Boolean))];
   }
@@ -361,7 +363,21 @@
 
     applyView();
     render();
+
+    /* النسخة الفعلية لملاحظات هذه الصفحة بعد تعديلات المستخدم (لبطاقات أنكي):
+       المحذوف لا يُرجع، والمعدّل يُرجع بنصه وهاشتاجاته الجديدة */
+    window.TadabburSheikhLayer.effective = function(){
+      return placed.filter(p => !(ov[p.note.id] || {}).hidden).map(({ note }) => {
+        const o = ov[note.id] || {};
+        return {
+          note, source: sources[note.src], edited: o.html != null,
+          html: o.html != null ? o.html : originalAsHtml(note),
+          tags: Array.isArray(o.tags) ? o.tags : (note.tags || []),
+          done: !!o.done
+        };
+      });
+    };
   }
 
-  window.TadabburSheikhLayer = { init };
+  window.TadabburSheikhLayer = { init, KINDS };
 })();
