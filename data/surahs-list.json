@@ -151,14 +151,16 @@
   "name_ar": "الأنبياء",
   "name_translit": "Al-Anbya",
   "type": "مكية",
-  "total_verses": 112
+  "total_verses": 112,
+  "folder": "surahs/021-al-anbiya"
  },
  {
   "id": 22,
   "name_ar": "الحج",
   "name_translit": "Al-Hajj",
   "type": "مدنية",
-  "total_verses": 78
+  "total_verses": 78,
+  "folder": "surahs/022-al-hajj"
  },
  {
   "id": 23,

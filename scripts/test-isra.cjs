@@ -34,5 +34,5 @@ const toAr=n=>String(n).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
  const dom=await fixture('surah.html?id=17');await new Promise(r=>setTimeout(r,150));const d=dom.window.document;
  info.mahawir.forEach(m=>assert(d.querySelector(`a[href$="${m.file}"]`),'surah index lists '+m.file));
  assert(d.querySelector('a[href$="00-muqaddimat-alsurah.html"]'),'intro linked');dom.window.close();
- console.log('PASS: Al-Isra intro + 8 axes load without errors; 111 verses in order; word meanings on tap; surah index.');
+ console.log('PASS: Al-Isra intro + '+info.mahawir.length+' axes load without errors; 111 verses in order; word meanings on tap; surah index.');
 })().catch(e=>{console.error(e);process.exit(1);});

@@ -1,0 +1,128 @@
+{
+  "id": 22,
+  "name_ar": "الحج",
+  "type": "مدنية",
+  "total_verses": 78,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-zalzalat-alsaa.html",
+      "title": "زلزلة الساعة ودلائل البعث",
+      "range": "1-7",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "زلزلة الساعة",
+          "range": "1-2"
+        },
+        {
+          "title": "المجادل بغير علم وأطوار الخلق",
+          "range": "3-7"
+        }
+      ]
+    },
+    {
+      "file": "02-almujadilun.html",
+      "title": "المجادلون ومن يعبد الله على حرف",
+      "range": "8-16",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "المتكبر المضل عن سبيل الله",
+          "range": "8-10"
+        },
+        {
+          "title": "العبادة على حرف",
+          "range": "11-13"
+        },
+        {
+          "title": "جزاء المؤمنين ونصر الرسول",
+          "range": "14-16"
+        }
+      ]
+    },
+    {
+      "file": "03-alfasl-walkhasman.html",
+      "title": "الفصل بين الفرق والخصمان",
+      "range": "17-24",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "الفصل بين الفرق وسجود الكون",
+          "range": "17-18"
+        },
+        {
+          "title": "هذان خصمان",
+          "range": "19-24"
+        }
+      ]
+    },
+    {
+      "file": "04-albayt-washaair.html",
+      "title": "البيت الحرام وشعائر الحج",
+      "range": "25-37",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "الصد عن المسجد الحرام والأذان بالحج",
+          "range": "25-29"
+        },
+        {
+          "title": "تعظيم حرمات الله وشعائره",
+          "range": "30-33"
+        },
+        {
+          "title": "المنسك والبدن والتقوى",
+          "range": "34-37"
+        }
+      ]
+    },
+    {
+      "file": "05-aliqtal-wasunan.html",
+      "title": "الإذن بالقتال وسنن الله في الأمم",
+      "range": "38-57",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "دفاع الله عن المؤمنين والإذن بالقتال",
+          "range": "38-41"
+        },
+        {
+          "title": "تكذيب الأمم وعمى القلوب",
+          "range": "42-48"
+        },
+        {
+          "title": "النذير وما يلقي الشيطان والملك يومئذ لله",
+          "range": "49-57"
+        }
+      ]
+    },
+    {
+      "file": "06-almuhajirun-alkhitam.html",
+      "title": "المهاجرون ودلائل القدرة والختام",
+      "range": "58-78",
+      "color": "green",
+      "subsections": [
+        {
+          "title": "المهاجرون ونصر المظلوم",
+          "range": "58-62"
+        },
+        {
+          "title": "آيات القدرة والرحمة",
+          "range": "63-66"
+        },
+        {
+          "title": "لكل أمة منسك وكراهة المشركين للحق",
+          "range": "67-72"
+        },
+        {
+          "title": "مثل الذباب والأمر بالعبادة والجهاد",
+          "range": "73-78"
+        }
+      ]
+    }
+  ]
+}
