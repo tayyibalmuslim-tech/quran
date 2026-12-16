@@ -219,15 +219,11 @@ function getSurahId(){
 }
 
 // خريطة صريحة لمجلدات السور الجاهزة (لتجنب أخطاء توليد الأسماء تلقائياً)
-const SURAH_FOLDERS = {
-  2: 'surahs/002-baqarah'
-};
-
-function surahFolder(id, name_translit){
-  if(SURAH_FOLDERS[id]) return SURAH_FOLDERS[id];
-  // احتياطي للسور المستقبلية التي لم تُضف بعد لخريطة أعلاه
-  const padded = String(id).padStart(3,'0');
-  const slug = name_translit.toLowerCase().replace(/'/g,'').replace(/\s+/g,'-');
+// مسار مجلد السورة يُقرأ من data/surahs-list.json (حقل folder)؛ والاشتقاق من الاسم احتياط فقط
+function surahFolder(surah){
+  if(surah.folder) return surah.folder;
+  const padded = String(surah.id).padStart(3,'0');
+  const slug = surah.name_translit.toLowerCase().replace(/'/g,'').replace(/\s+/g,'-');
   return `surahs/${padded}-${slug}`;
 }
 
@@ -247,7 +243,7 @@ async function init(){
     document.getElementById('surah-name').textContent = 'سورة ' + surahBasic.name_ar;
     document.getElementById('surah-meta').textContent = `${surahBasic.type} · ${surahBasic.total_verses} آية`;
 
-    const folder = surahFolder(id, surahBasic.name_translit);
+    const folder = surahFolder(surahBasic);
     const infoRes = await fetch(`${folder}/info.json`);
     if(!infoRes.ok) throw new Error('لم يتم إعداد محتوى هذه السورة بعد');
     const info = await infoRes.json();

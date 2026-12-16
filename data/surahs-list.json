@@ -11,7 +11,8 @@
   "name_ar": "البقرة",
   "name_translit": "Al-Baqarah",
   "type": "مدنية",
-  "total_verses": 286
+  "total_verses": 286,
+  "folder": "surahs/002-baqarah"
  },
  {
   "id": 3,
@@ -95,7 +96,8 @@
   "name_ar": "ابراهيم",
   "name_translit": "Ibrahim",
   "type": "مكية",
-  "total_verses": 52
+  "total_verses": 52,
+  "folder": "surahs/014-ibrahim"
  },
  {
   "id": 15,
@@ -130,14 +132,16 @@
   "name_ar": "مريم",
   "name_translit": "Maryam",
   "type": "مكية",
-  "total_verses": 98
+  "total_verses": 98,
+  "folder": "surahs/019-maryam"
  },
  {
   "id": 20,
   "name_ar": "طه",
   "name_translit": "Taha",
   "type": "مكية",
-  "total_verses": 135
+  "total_verses": 135,
+  "folder": "surahs/020-taha"
  },
  {
   "id": 21,
@@ -340,7 +344,8 @@
   "name_ar": "الحجرات",
   "name_translit": "Al-Hujurat",
   "type": "مدنية",
-  "total_verses": 18
+  "total_verses": 18,
+  "folder": "surahs/049-al-hujurat"
  },
  {
   "id": 50,
@@ -466,119 +471,136 @@
   "name_ar": "الملك",
   "name_translit": "Al-Mulk",
   "type": "مكية",
-  "total_verses": 30
+  "total_verses": 30,
+  "folder": "surahs/067-al-mulk"
  },
  {
   "id": 68,
   "name_ar": "القلم",
   "name_translit": "Al-Qalam",
   "type": "مكية",
-  "total_verses": 52
+  "total_verses": 52,
+  "folder": "surahs/068-al-qalam"
  },
  {
   "id": 69,
   "name_ar": "الحاقة",
   "name_translit": "Al-Haqqah",
   "type": "مكية",
-  "total_verses": 52
+  "total_verses": 52,
+  "folder": "surahs/069-al-haqqah"
  },
  {
   "id": 70,
   "name_ar": "المعارج",
   "name_translit": "Al-Ma'arij",
   "type": "مكية",
-  "total_verses": 44
+  "total_verses": 44,
+  "folder": "surahs/070-al-maarij"
  },
  {
   "id": 71,
   "name_ar": "نوح",
   "name_translit": "Nuh",
   "type": "مكية",
-  "total_verses": 28
+  "total_verses": 28,
+  "folder": "surahs/071-nuh"
  },
  {
   "id": 72,
   "name_ar": "الجن",
   "name_translit": "Al-Jinn",
   "type": "مكية",
-  "total_verses": 28
+  "total_verses": 28,
+  "folder": "surahs/072-al-jinn"
  },
  {
   "id": 73,
   "name_ar": "المزمل",
   "name_translit": "Al-Muzzammil",
   "type": "مكية",
-  "total_verses": 20
+  "total_verses": 20,
+  "folder": "surahs/073-al-muzzammil"
  },
  {
   "id": 74,
   "name_ar": "المدثر",
   "name_translit": "Al-Muddaththir",
   "type": "مكية",
-  "total_verses": 56
+  "total_verses": 56,
+  "folder": "surahs/074-al-muddaththir"
  },
  {
   "id": 75,
   "name_ar": "القيامة",
   "name_translit": "Al-Qiyamah",
   "type": "مكية",
-  "total_verses": 40
+  "total_verses": 40,
+  "folder": "surahs/075-al-qiyamah"
  },
  {
   "id": 76,
   "name_ar": "الانسان",
   "name_translit": "Al-Insan",
   "type": "مدنية",
-  "total_verses": 31
+  "total_verses": 31,
+  "folder": "surahs/076-al-insan"
  },
  {
   "id": 77,
   "name_ar": "المرسلات",
   "name_translit": "Al-Mursalat",
   "type": "مكية",
-  "total_verses": 50
+  "total_verses": 50,
+  "folder": "surahs/077-al-mursalat"
  },
  {
   "id": 78,
   "name_ar": "النبإ",
   "name_translit": "An-Naba",
   "type": "مكية",
-  "total_verses": 40
+  "total_verses": 40,
+  "folder": "surahs/078-al-naba"
  },
  {
   "id": 79,
   "name_ar": "النازعات",
   "name_translit": "An-Nazi'at",
   "type": "مكية",
-  "total_verses": 46
+  "total_verses": 46,
+  "folder": "surahs/079-al-naziat"
  },
  {
   "id": 80,
   "name_ar": "عبس",
   "name_translit": "'Abasa",
   "type": "مكية",
-  "total_verses": 42
+  "total_verses": 42,
+  "folder": "surahs/080-abasa"
  },
  {
   "id": 81,
   "name_ar": "التكوير",
   "name_translit": "At-Takwir",
   "type": "مكية",
-  "total_verses": 29
+  "total_verses": 29,
+  "folder": "surahs/081-at-takwir"
  },
  {
   "id": 82,
   "name_ar": "الإنفطار",
   "name_translit": "Al-Infitar",
   "type": "مكية",
-  "total_verses": 19
+  "total_verses": 19,
+  "folder": "surahs/082-al-infitar"
  },
  {
   "id": 83,
   "name_ar": "المطففين",
   "name_translit": "Al-Mutaffifin",
   "type": "مكية",
-  "total_verses": 36
+  "total_verses": 36,
+  "folder": "surahs/083-al-mutaffifin"
  },
  {
   "id": 84,
@@ -669,7 +691,8 @@
   "name_ar": "العلق",
   "name_translit": "Al-'Alaq",
   "type": "مكية",
-  "total_verses": 19
+  "total_verses": 19,
+  "folder": "surahs/096-al-alaq"
  },
  {
   "id": 97,
