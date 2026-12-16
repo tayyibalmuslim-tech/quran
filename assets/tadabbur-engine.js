@@ -473,11 +473,58 @@
     function hasNoteUI(el){ return !!el.querySelector('.note-editor'); }
     function unitsOf(el){ return [...el.querySelectorAll('.tafsir-ayah')]; }
 
+    /* بلوك نص الآيات يحمل معاني المفردات (.wq) داخله. حفظه كـ innerHTML كان يعيد معاني قديمة
+       فوق نسخة أحدث من الصفحة بعد إضافة معانٍ جديدة. لذلك يُحفظ فيه موضع كل تظليل في النص:
+       { v:3, n: طول النص, r:[[بداية, نهاية, الوسم, الصنف], …] } ويُعاد رسمه فوق الصفحة الحالية. */
+    function isVerseBlock(el){ return el.classList.contains('verses-text'); }
+    function rangesOf(root){
+      const out = [];
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      let pos = 0, n;
+      while((n = walker.nextNode())){
+        const len = n.textContent.length;
+        let m = n.parentNode;
+        while(m && m !== root && !(m.tagName && /^(MARK|DEL)$/.test(m.tagName))) m = m.parentNode;
+        if(m && m !== root && len){
+          const tag = m.tagName.toLowerCase(), cls = m.className || '';
+          const last = out[out.length-1];
+          if(last && last[1] === pos && last[2] === tag && last[3] === cls) last[1] = pos + len;
+          else out.push([pos, pos + len, tag, cls]);
+        }
+        pos += len;
+      }
+      return out;
+    }
+    function pointAt(root, offset){
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      let pos = 0, n, last = null;
+      while((n = walker.nextNode())){
+        const len = n.textContent.length;
+        if(offset <= pos + len && len) return [n, offset - pos];
+        pos += len; last = n;
+      }
+      return last ? [last, last.textContent.length] : null;
+    }
+    function applyRanges(el, ranges){
+      (ranges || []).forEach(([a, b, tag, cls])=>{
+        if(!(a >= 0 && b > a && b <= el.textContent.length) || !/^(mark|del)$/.test(tag)) return;
+        const s = pointAt(el, a), e = pointAt(el, b);
+        if(!s || !e) return;
+        try{
+          const r = document.createRange();
+          r.setStart(s[0], s[1]); r.setEnd(e[0], e[1]);
+          wrapRange(r, tag, String(cls || '').replace(/[^\w -]/g, ''));
+        }catch(err){ /* موضع لا يناسب النص الحالي: يُترك */ }
+      });
+    }
+
     function saveHighlights(){
       const data = {};
       blocks.forEach(el=>{
         if(!el.querySelector('mark, del')) return;
-        if(hasNoteUI(el)){
+        if(isVerseBlock(el)){
+          data[el.dataset.hlId] = { v:3, n: el.textContent.length, r: rangesOf(el) };
+        } else if(hasNoteUI(el)){
           const u = {};
           unitsOf(el).forEach((unit, i)=>{ if(unit.querySelector('mark, del')) u[i] = unit.innerHTML; });
           if(Object.keys(u).length) data[el.dataset.hlId] = { v:2, u };
@@ -500,8 +547,19 @@
         const saved = data[el.dataset.hlId];
         if(!saved) return;
         if(typeof saved === 'object' && saved.v === 2){ applyUnits(el, saved.u); return; }
+        if(typeof saved === 'object' && saved.v === 3){ applyRanges(el, saved.r); return; }
         if(typeof saved !== 'string') return;
-        if(hasNoteUI(el)){
+        if(isVerseBlock(el)){
+          // صيغة قديمة: نأخذ مواضع التظليل وحدها ونرسمها فوق نص الآيات الحالي بمعانيه الأحدث
+          const tpl = document.createElement('template');
+          tpl.innerHTML = saved;
+          if(tpl.content.textContent === el.textContent){
+            applyRanges(el, rangesOf(tpl.content));
+            migrated = true;
+          } else {
+            el.innerHTML = saved; // نص مختلف: نحافظ على تظليل صاحب الحساب كما كان
+          }
+        } else if(hasNoteUI(el)){
           // صيغة قديمة: نأخذ نص الآيات المظلَّل وحده ونترك واجهة الملاحظات الحالية كما هي
           const tpl = document.createElement('template');
           tpl.innerHTML = saved;

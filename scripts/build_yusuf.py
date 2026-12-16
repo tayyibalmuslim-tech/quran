@@ -81,7 +81,12 @@ annotated = {n: annotate(n) for i, m in built_axes for s in m['subsections']
              for n in range(int(s['range'].split('-')[0]), int(s['range'].split('-')[1])+1)}
 
 pages = FOLDER/'mahawir-pages'; pages.mkdir(parents=True, exist_ok=True)
-info = dict(id=SURAH, name_ar=NAME, type=TYPE, total_verses=111, mahawir=[m for i, m in built_axes])
+# صفحة المقدمة تُبنى مع المحور الأول (مكانها قبله في التنقل)
+INTRO = 1 in built
+intro_file = '00-muqaddimat-alsurah.html'
+info = dict(id=SURAH, name_ar=NAME, type=TYPE, total_verses=111)
+if INTRO: info['muqaddimah'] = dict(file=intro_file, title='مقدمة السورة')
+info['mahawir'] = [m for i, m in built_axes]
 (FOLDER/'info.json').write_text(json.dumps(info, ensure_ascii=False, indent=2) + '\n')
 
 # مكونات الصفحة من سورة طه المبنية (المرجع المعتمد بعد البقرة)
@@ -93,7 +98,7 @@ prefix = re.sub(r'data-mahwar="[^"]+"', 'data-mahwar="{mahwar}"', prefix)
 assert 'طه' not in prefix and 'data-surah="20"' not in prefix
 editor = re.search(r'<div class="note-editor">.*?<div class="note-editor-actions">.*?</div>\s*</div>', reference, re.S)[0]
 ending = reference[reference.index('<div id="selectionMenu">'):]
-source = '<a href="https://dorar.net/tafseer/12/7" target="_blank" rel="noopener">مصدر معاني المفردات: موسوعة التفسير (الدرر السنية) — سورة يوسف</a>'
+source = '<a href="https://dorar.net/tafseer/12/7" target="_blank" rel="noopener">معاني المفردات: صياغة تحريرية بمساعدة الذكاء الاصطناعي على ضوء موسوعة التفسير (الدرر السنية) والتفسير الميسر والسعدي — تُراجع</a>'
 
 def note(group, placeholder):
     e = re.sub(r'data-placeholder="[^"]*"', f'data-placeholder="{placeholder}"', editor)
@@ -104,7 +109,9 @@ def nav_html(pos):
     prev = built_axes[pos-1][1]['file'] if pos > 0 else None
     nxt = built_axes[pos+1][1]['file'] if pos+1 < len(built_axes) else None
     out = '<div class="nav-links">'
-    out += f'<a href="{prev}">→ المحور السابق</a>' if prev else f'<a href="../../../surah.html?id={SURAH}">→ فهرس سورة {NAME}</a>'
+    if prev: out += f'<a href="{prev}">→ المحور السابق</a>'
+    elif INTRO and built_axes[pos][0] == 0: out += f'<a href="{intro_file}">→ مقدمة السورة</a>'
+    else: out += f'<a href="../../../surah.html?id={SURAH}">→ فهرس سورة {NAME}</a>'
     out += f'<a href="{nxt}">المحور التالي ←</a>' if nxt else f'<a href="../../../surah.html?id={SURAH}">فهرس سورة {NAME} ←</a>'
     return out + '</div>'
 
@@ -133,5 +140,24 @@ for pos, (i, m) in enumerate(built_axes):
     head = prefix.replace('{title}', m['title']).replace('{mahwar}', m['file'][:-5])
     page = head + f'<header><span class="mahwar-badge">المحور {num(i+1)} من {num(total)}</span><h1>{m["title"]}</h1><p class="range">الآيات {num(a)}–{num(b)}</p></header>\n<main>\n' + '\n'.join(blocks) + '\n' + nav + f'\n</main>\n<footer>سورة {NAME} — مصحف التدبر<br>' + source + '</footer>\n' + ending
     target.write_text(page); written.append(m['file'])
+
+# ---------- صفحة المقدمة ----------
+def box(title, body):
+    return f'<section class="sub-block"><div class="sub-header"><span class="sub-title">{title}</span></div><div class="field"><div class="field-value">{body}</div></div></section>\n'
+if INTRO:
+    target = pages/intro_file
+    if target.exists() and not FORCE:
+        kept.append(intro_file)
+    else:
+        words = sum(len(v.split()) for v in verses)
+        intro = '<div class="info-grid">' + ''.join(f'<div class="info-card"><div class="info-label">{k}</div><div class="info-value">{v}</div></div>' for k, v in [('نوع السورة', TYPE), ('ترتيبها في المصحف', num(SURAH)), ('عدد آياتها', num(111)), ('كلمات النص المعتمد', num(words))]) + '</div>\n'
+        intro += box('التعريف بالسورة', '<p>سورة يوسف سورة مكية، ترتيبها الثانية عشرة في المصحف، وعدد آياتها مائة وإحدى عشرة آية. سُميت باسم نبي الله يوسف عليه السلام، لأنها قصت خبره كاملًا من رؤياه صغيرًا إلى تحققها، ولم يرد اسمه في غيرها إلا في موضعين: سورة الأنعام وسورة غافر.</p><p>تفتتح السورة بالتنويه بالقرآن العربي المبين، وأن الله يقص على نبيه أحسن القصص، ثم تسرد القصة متصلة في سورة واحدة على غير عادة القرآن في تفريق القصص، وتختم بأن في قصصهم عبرة لأولي الألباب.</p>')
+        intro += box('فضل السورة', '<div class="field-value empty">لم يُدرج هنا حديث في فضل خاص للسورة؛ يُضاف بعد التحقق من صحته ومصدره.</div>')
+        intro += box('أبرز موضوعات السورة', 'تعرض السورة رؤيا يوسف ووصية أبيه، ثم حسد إخوته وكيدهم وإلقاءه في الجب وبيعه، ثم تمكينه في بيت العزيز وابتلاءه بالمراودة واعتصامه بالله واختياره السجن. وفي السجن يدعو إلى التوحيد ويعبر الرؤى، ثم يعبر رؤيا الملك فتظهر براءته ويُمكَّن في الأرض. وتتوالى رحلات إخوته إلى مصر، وحزن يعقوب وصبره الجميل ورجاؤه، حتى التعارف والعفو وتحقق الرؤيا. وتتجلى فيها سنن الله: أن العاقبة للمتقين الصابرين، وأن الله غالب على أمره، لطيف لما يشاء.')
+        intro += box('تدبراتي الشخصية', note(f'muqaddimah-{SURAH}-tadabbur', 'اكتب ملاحظتك العامة على السورة...'))
+        head = prefix.replace('{title}', f'مقدمة سورة {NAME}').replace('{mahwar}', intro_file[:-5])
+        first = built_axes[0][1]['file']
+        page = head + f'<header><span class="mahwar-badge">مقدمة السورة</span><h1>مقدمة سورة {NAME}</h1><p class="range">قبل المحور الأول</p></header>\n<main>\n' + intro + f'\n<div class="nav-links"><a href="{first}">ابدأ المحور الأول ←</a></div>\n</main>\n<footer>سورة {NAME} — مصحف التدبر<br>' + source + '</footer>\n' + ending
+        target.write_text(page); written.append(intro_file)
 
 print(f'Built: {written or "—"}; kept (nav only): {kept or "—"}; info.json mahawir: {[m["file"] for i, m in built_axes]}')
