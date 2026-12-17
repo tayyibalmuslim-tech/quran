@@ -207,7 +207,8 @@
   "name_ar": "القصص",
   "name_translit": "Al-Qasas",
   "type": "مكية",
-  "total_verses": 88
+  "total_verses": 88,
+  "folder": "surahs/028-al-qasas"
  },
  {
   "id": 29,

@@ -1,0 +1,136 @@
+{
+  "id": 28,
+  "name_ar": "القصص",
+  "type": "مكية",
+  "total_verses": 88,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-uluww-firawn.html",
+      "title": "علو فرعون وولادة موسى",
+      "range": "1-13",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "علو فرعون ووعد المستضعفين",
+          "range": "1-6"
+        },
+        {
+          "title": "إلقاء موسى في اليم ورده إلى أمه",
+          "range": "7-13"
+        }
+      ]
+    },
+    {
+      "file": "02-musa-fi-almadina.html",
+      "title": "موسى في المدينة وخروجه",
+      "range": "14-21",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "قتل القبطي والاستغفار",
+          "range": "14-17"
+        },
+        {
+          "title": "الاستصراخ الثاني والخروج خائفًا",
+          "range": "18-21"
+        }
+      ]
+    },
+    {
+      "file": "03-musa-fi-madyan.html",
+      "title": "موسى في مدين",
+      "range": "22-28",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "السقي والدعاء والدعوة",
+          "range": "22-25"
+        },
+        {
+          "title": "عقد الإجارة والنكاح",
+          "range": "26-28"
+        }
+      ]
+    },
+    {
+      "file": "04-altaklif-walmuwajaha.html",
+      "title": "التكليف والمواجهة",
+      "range": "29-42",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "النداء والآيتان وطلب هارون",
+          "range": "29-35"
+        },
+        {
+          "title": "تكذيب فرعون وصرحه وهلاكه",
+          "range": "36-42"
+        }
+      ]
+    },
+    {
+      "file": "05-iqamat-alhujja.html",
+      "title": "القرآن وإقامة الحجة",
+      "range": "43-61",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "إخبار الغيب دليل الرسالة",
+          "range": "43-47"
+        },
+        {
+          "title": "اعتراضهم على القرآن والتحدي",
+          "range": "48-51"
+        },
+        {
+          "title": "مؤمنو أهل الكتاب والهداية",
+          "range": "52-57"
+        },
+        {
+          "title": "إهلاك القرى وحقيقة متاع الدنيا",
+          "range": "58-61"
+        }
+      ]
+    },
+    {
+      "file": "06-mashahid-alqiyama.html",
+      "title": "مشاهد القيامة ونعمة الليل والنهار",
+      "range": "62-75",
+      "color": "green",
+      "subsections": [
+        {
+          "title": "سؤال الشركاء وتبرؤ المضلين",
+          "range": "62-67"
+        },
+        {
+          "title": "اختيار الله وآية الليل والنهار",
+          "range": "68-75"
+        }
+      ]
+    },
+    {
+      "file": "07-qarun-walkhitam.html",
+      "title": "قارون والختام",
+      "range": "76-88",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "قارون ونصح قومه",
+          "range": "76-78"
+        },
+        {
+          "title": "خروج قارون والخسف",
+          "range": "79-82"
+        },
+        {
+          "title": "الدار الآخرة ووصايا الختام",
+          "range": "83-88"
+        }
+      ]
+    }
+  ]
+}

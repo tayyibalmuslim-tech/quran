@@ -31,6 +31,12 @@ def norm(s):
     return ''.join(c for c in s if not unicodedata.category(c).startswith('M') and c not in '۞۩اۥۦ').strip()
 
 
+def strict(s):
+    """مثل norm لكن يُبقي الهمزة: يمنع أن يطابق مفتاحٌ كلمةً أخرى تفترق عنه بالهمزة وحدها (ماء/ما، أكفر/كفر)."""
+    s = ''.join(c for c in s if not unicodedata.category(c).startswith('M'))
+    return s.translate(str.maketrans({'ٱ': '', 'ا': '', 'ى': '', 'ـ': '', 'ۥ': '', 'ۦ': '', 'أ': 'ء', 'إ': 'ء', 'ؤ': 'ء', 'ئ': 'ء', 'آ': 'ء'}))
+
+
 TOKEN = re.compile(r'[^\sۖۗۘۙۚۛ۞۩]+')
 _quran = None
 
@@ -91,6 +97,8 @@ def annotate(verses, glossary, n):
         for i in range(len(tokens)-len(parts)+1):
             chunk = tokens[i:i+len(parts)]
             if [norm(t.group()) for t in chunk] == [norm(p) for p in parts]:
+                assert [strict(t.group()) for t in chunk] == [strict(p) for p in parts], \
+                    f'{n}: key {word!r} also matches {" ".join(t.group() for t in chunk)!r}; use a longer key'
                 matches.append((chunk[0].start(), chunk[-1].end(), meaning))
         if not matches:
             raise ValueError(f'{n}: cannot locate {word!r}; tokens: ' + ' '.join(norm(t.group()) for t in tokens))
