@@ -1,0 +1,124 @@
+{
+  "id": 23,
+  "name_ar": "المؤمنون",
+  "type": "مكية",
+  "total_verses": 118,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-sifat-almuflihin.html",
+      "title": "صفات المفلحين ودلائل الخلق",
+      "range": "1-22",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "صفات المؤمنين المفلحين",
+          "range": "1-11"
+        },
+        {
+          "title": "أطوار خلق الإنسان",
+          "range": "12-16"
+        },
+        {
+          "title": "نعم السماء والأرض والأنعام",
+          "range": "17-22"
+        }
+      ]
+    },
+    {
+      "file": "02-alrusul-waaqwamuhum.html",
+      "title": "الرسل وأقوامهم",
+      "range": "23-50",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "نوح وقومه",
+          "range": "23-30"
+        },
+        {
+          "title": "القرن الآخر ورسولهم",
+          "range": "31-41"
+        },
+        {
+          "title": "تتابع الرسل وموسى وابن مريم",
+          "range": "42-50"
+        }
+      ]
+    },
+    {
+      "file": "03-umma-wahida.html",
+      "title": "أمة واحدة والمسارعون في الخيرات",
+      "range": "51-62",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "أمة واحدة وتفرق الأحزاب",
+          "range": "51-56"
+        },
+        {
+          "title": "صفات المسارعين في الخيرات",
+          "range": "57-62"
+        }
+      ]
+    },
+    {
+      "file": "04-ghamrat-almukadhdhibin.html",
+      "title": "غمرة المكذبين وإقامة الحجة",
+      "range": "63-77",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "غمرة المترفين وجؤارهم",
+          "range": "63-67"
+        },
+        {
+          "title": "أسباب الإعراض ونقضها",
+          "range": "68-77"
+        }
+      ]
+    },
+    {
+      "file": "05-dalail-altawhid.html",
+      "title": "دلائل التوحيد والبعث",
+      "range": "78-98",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "النعم وإنكار البعث",
+          "range": "78-83"
+        },
+        {
+          "title": "حجة الربوبية على التوحيد",
+          "range": "84-92"
+        },
+        {
+          "title": "دعاء النبي ودفع السيئة",
+          "range": "93-98"
+        }
+      ]
+    },
+    {
+      "file": "06-alqiyama-walkhitam.html",
+      "title": "الموت والقيامة والختام",
+      "range": "99-118",
+      "color": "green",
+      "subsections": [
+        {
+          "title": "حسرة المحتضر والموازين",
+          "range": "99-104"
+        },
+        {
+          "title": "حوار أهل النار",
+          "range": "105-111"
+        },
+        {
+          "title": "مدة اللبث وحكمة الخلق",
+          "range": "112-118"
+        }
+      ]
+    }
+  ]
+}
