@@ -1,0 +1,100 @@
+{
+  "id": 34,
+  "name_ar": "سبإ",
+  "type": "مكية",
+  "total_verses": 54,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alhamd-walbath.html",
+      "title": "الحمد والبعث",
+      "range": "1-9",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "حمد الله وعلمه وجزاء الفريقين",
+          "range": "1-5"
+        },
+        {
+          "title": "العلماء والمكذبون بالبعث",
+          "range": "6-9"
+        }
+      ]
+    },
+    {
+      "file": "02-al-dawud-wasaba.html",
+      "title": "آل داود وسبأ",
+      "range": "10-21",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "داود وسليمان",
+          "range": "10-14"
+        },
+        {
+          "title": "سبأ وتمزقهم",
+          "range": "15-21"
+        }
+      ]
+    },
+    {
+      "file": "03-ibtal-alshuraka.html",
+      "title": "إبطال الشركاء",
+      "range": "22-30",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "عجز الشركاء والشفاعة والرزق",
+          "range": "22-27"
+        },
+        {
+          "title": "عموم الرسالة وميعاد الساعة",
+          "range": "28-30"
+        }
+      ]
+    },
+    {
+      "file": "04-almustakbirun-walmustadafun.html",
+      "title": "حوار المستكبرين والمستضعفين",
+      "range": "31-42",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "تخاصم الأتباع والمتبوعين",
+          "range": "31-33"
+        },
+        {
+          "title": "المترفون والأموال والأولاد",
+          "range": "34-39"
+        },
+        {
+          "title": "تبرؤ الملائكة",
+          "range": "40-42"
+        }
+      ]
+    },
+    {
+      "file": "05-altakdhib-walkhitam.html",
+      "title": "التكذيب والختام",
+      "range": "43-54",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "تكذيب القرآن",
+          "range": "43-45"
+        },
+        {
+          "title": "الدعوة إلى التفكر",
+          "range": "46-50"
+        },
+        {
+          "title": "فزعهم والحيلولة بينهم وبين ما يشتهون",
+          "range": "51-54"
+        }
+      ]
+    }
+  ]
+}
