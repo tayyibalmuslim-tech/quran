@@ -175,7 +175,8 @@
   "name_ar": "النور",
   "name_translit": "An-Nur",
   "type": "مدنية",
-  "total_verses": 64
+  "total_verses": 64,
+  "folder": "surahs/024-an-nur"
  },
  {
   "id": 25,
