@@ -247,7 +247,8 @@
   "name_ar": "الأحزاب",
   "name_translit": "Al-Ahzab",
   "type": "مدنية",
-  "total_verses": 73
+  "total_verses": 73,
+  "folder": "surahs/033-al-ahzab"
  },
  {
   "id": 34,
