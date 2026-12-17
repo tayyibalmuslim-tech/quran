@@ -1,0 +1,108 @@
+{
+  "id": 25,
+  "name_ar": "الفرقان",
+  "type": "مكية",
+  "total_verses": 77,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-tanzil-alfurqan.html",
+      "title": "تنزيل الفرقان وشبهات المكذبين",
+      "range": "1-20",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "تعظيم المنزل وافتراء المشركين",
+          "range": "1-6"
+        },
+        {
+          "title": "الاعتراض على بشرية الرسول وجزاء المكذبين",
+          "range": "7-16"
+        },
+        {
+          "title": "تبرؤ المعبودين وبشرية المرسلين",
+          "range": "17-20"
+        }
+      ]
+    },
+    {
+      "file": "02-mashahid-alqiyama.html",
+      "title": "مشاهد القيامة وندم الظالم",
+      "range": "21-34",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "طلب رؤية الملائكة ويوم رؤيتهم",
+          "range": "21-26"
+        },
+        {
+          "title": "عض الظالم يديه وهجر القرآن",
+          "range": "27-31"
+        },
+        {
+          "title": "حكمة تنجيم القرآن",
+          "range": "32-34"
+        }
+      ]
+    },
+    {
+      "file": "03-masari-almukadhdhibin.html",
+      "title": "مصارع المكذبين",
+      "range": "35-44",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "موسى ونوح وعاد وثمود",
+          "range": "35-40"
+        },
+        {
+          "title": "الاستهزاء واتخاذ الهوى إلهًا",
+          "range": "41-44"
+        }
+      ]
+    },
+    {
+      "file": "04-ayat-alkawn.html",
+      "title": "آيات الله في الكون",
+      "range": "45-62",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "الظل والليل والرياح والمطر",
+          "range": "45-50"
+        },
+        {
+          "title": "البحران والنسب والتوكل",
+          "range": "51-58"
+        },
+        {
+          "title": "الاستواء والسجود للرحمن والبروج",
+          "range": "59-62"
+        }
+      ]
+    },
+    {
+      "file": "05-ibad-alrahman.html",
+      "title": "عباد الرحمن",
+      "range": "63-77",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "تواضعهم وقيامهم وإنفاقهم",
+          "range": "63-67"
+        },
+        {
+          "title": "اجتناب الكبائر والتوبة",
+          "range": "68-71"
+        },
+        {
+          "title": "صفاتهم وجزاؤهم والختام",
+          "range": "72-77"
+        }
+      ]
+    }
+  ]
+}
