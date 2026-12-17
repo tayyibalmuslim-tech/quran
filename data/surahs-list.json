@@ -191,7 +191,8 @@
   "name_ar": "الشعراء",
   "name_translit": "Ash-Shu'ara",
   "type": "مكية",
-  "total_verses": 227
+  "total_verses": 227,
+  "folder": "surahs/026-ash-shuara"
  },
  {
   "id": 27,

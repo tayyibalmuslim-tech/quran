@@ -1,0 +1,144 @@
+{
+  "id": 26,
+  "name_ar": "الشعراء",
+  "type": "مكية",
+  "total_verses": 227,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-hirs-alnabi.html",
+      "title": "حرص النبي وإعراض المكذبين",
+      "range": "1-9",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "آيات الكتاب وإعراض المكذبين",
+          "range": "1-9"
+        }
+      ]
+    },
+    {
+      "file": "02-musa-wafiraun.html",
+      "title": "موسى وفرعون: الحوار والمعجزات",
+      "range": "10-37",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "تكليف موسى وحواره الأول مع فرعون",
+          "range": "10-22"
+        },
+        {
+          "title": "حوار الربوبية والمعجزتان",
+          "range": "23-37"
+        }
+      ]
+    },
+    {
+      "file": "03-alsahara-walnajat.html",
+      "title": "موسى: السحرة والنجاة",
+      "range": "38-68",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "جمع السحرة وإيمانهم",
+          "range": "38-51"
+        },
+        {
+          "title": "الخروج والنجاة والإغراق",
+          "range": "52-68"
+        }
+      ]
+    },
+    {
+      "file": "04-ibrahim.html",
+      "title": "إبراهيم",
+      "range": "69-104",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "حجاج إبراهيم وصفات ربه",
+          "range": "69-82"
+        },
+        {
+          "title": "دعاء إبراهيم",
+          "range": "83-89"
+        },
+        {
+          "title": "الجنة والجحيم واختصام الغاوين",
+          "range": "90-104"
+        }
+      ]
+    },
+    {
+      "file": "05-nuh-wahud.html",
+      "title": "نوح وهود",
+      "range": "105-140",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "نوح وقومه",
+          "range": "105-122"
+        },
+        {
+          "title": "هود وعاد",
+          "range": "123-140"
+        }
+      ]
+    },
+    {
+      "file": "06-salih-walut.html",
+      "title": "صالح ولوط",
+      "range": "141-175",
+      "color": "green",
+      "subsections": [
+        {
+          "title": "صالح وثمود",
+          "range": "141-159"
+        },
+        {
+          "title": "لوط وقومه",
+          "range": "160-175"
+        }
+      ]
+    },
+    {
+      "file": "07-shuayb-waltanzil.html",
+      "title": "شعيب وتنزيل القرآن",
+      "range": "176-212",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "شعيب وأصحاب الأيكة",
+          "range": "176-191"
+        },
+        {
+          "title": "تنزيل القرآن بلسان عربي",
+          "range": "192-201"
+        },
+        {
+          "title": "استعجال العذاب وعزل الشياطين",
+          "range": "202-212"
+        }
+      ]
+    },
+    {
+      "file": "08-alwasaya-walshuara.html",
+      "title": "وصايا النبي والشعراء",
+      "range": "213-227",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "إنذار العشيرة والتوكل",
+          "range": "213-220"
+        },
+        {
+          "title": "من تنزل عليهم الشياطين والشعراء",
+          "range": "221-227"
+        }
+      ]
+    }
+  ]
+}
