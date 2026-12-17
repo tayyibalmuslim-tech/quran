@@ -1,0 +1,104 @@
+{
+  "id": 36,
+  "name_ar": "يس",
+  "type": "مكية",
+  "total_verses": 83,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alrisala-walmadawun.html",
+      "title": "الرسالة وأصناف المدعوين",
+      "range": "1-12",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "القسم بالقرآن على صدق الرسالة",
+          "range": "1-6"
+        },
+        {
+          "title": "المعرضون والمنتفعون بالإنذار",
+          "range": "7-12"
+        }
+      ]
+    },
+    {
+      "file": "02-ashab-alqarya.html",
+      "title": "أصحاب القرية",
+      "range": "13-32",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "الرسل الثلاثة وتكذيب القرية",
+          "range": "13-19"
+        },
+        {
+          "title": "الرجل الساعي من أقصى المدينة",
+          "range": "20-27"
+        },
+        {
+          "title": "الصيحة والحسرة على العباد",
+          "range": "28-32"
+        }
+      ]
+    },
+    {
+      "file": "03-ayat-alkawn.html",
+      "title": "آيات الله في الكون",
+      "range": "33-47",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "الأرض الميتة والأزواج",
+          "range": "33-36"
+        },
+        {
+          "title": "الليل والشمس والقمر",
+          "range": "37-40"
+        },
+        {
+          "title": "الفلك والإعراض عن الآيات",
+          "range": "41-47"
+        }
+      ]
+    },
+    {
+      "file": "04-mashahid-alqiyama.html",
+      "title": "مشاهد القيامة",
+      "range": "48-68",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "الصيحة والنفخ والبعث",
+          "range": "48-54"
+        },
+        {
+          "title": "أصحاب الجنة",
+          "range": "55-58"
+        },
+        {
+          "title": "امتياز المجرمين وختم الأفواه",
+          "range": "59-68"
+        }
+      ]
+    },
+    {
+      "file": "05-dalil-albath-walkhitam.html",
+      "title": "دليل البعث والختام",
+      "range": "69-83",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "القرآن ونعمة الأنعام وبطلان الآلهة",
+          "range": "69-76"
+        },
+        {
+          "title": "دليل البعث والختام",
+          "range": "77-83"
+        }
+      ]
+    }
+  ]
+}
