@@ -1,0 +1,80 @@
+{
+  "id": 31,
+  "name_ar": "لقمان",
+  "type": "مكية",
+  "total_verses": 34,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-almuhsinun.html",
+      "title": "المحسنون ولهو الحديث",
+      "range": "1-11",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "صفات المحسنين",
+          "range": "1-5"
+        },
+        {
+          "title": "مشتري لهو الحديث وجزاء المؤمنين",
+          "range": "6-9"
+        },
+        {
+          "title": "دلائل الخلق",
+          "range": "10-11"
+        }
+      ]
+    },
+    {
+      "file": "02-wasaya-luqman.html",
+      "title": "وصايا لقمان",
+      "range": "12-19",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "الحكمة والتوحيد وبر الوالدين",
+          "range": "12-15"
+        },
+        {
+          "title": "المراقبة والصلاة وآداب السلوك",
+          "range": "16-19"
+        }
+      ]
+    },
+    {
+      "file": "03-alniam-walistimsak.html",
+      "title": "النعم والتقليد والاستمساك",
+      "range": "20-28",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "النعم والتقليد والعروة الوثقى",
+          "range": "20-24"
+        },
+        {
+          "title": "إقرارهم بالخالق وكلمات الله",
+          "range": "25-28"
+        }
+      ]
+    },
+    {
+      "file": "04-mafatih-alghayb.html",
+      "title": "آيات الكون ومفاتح الغيب",
+      "range": "29-34",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "الليل والنهار والفلك",
+          "range": "29-32"
+        },
+        {
+          "title": "تقوى يوم القيامة ومفاتح الغيب",
+          "range": "33-34"
+        }
+      ]
+    }
+  ]
+}

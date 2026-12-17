@@ -1,4 +1,4 @@
-"""بانٍ عام لسور مصحف التدبر (المؤمنون ← العنكبوت فما بعدها) على محرك build_hajj.py نفسه.
+"""بانٍ عام لسور مصحف التدبر (المؤمنون ← يس فما بعدها) على محرك build_hajj.py نفسه.
 
 كل سورة يعرّفها ملفان مرجعيان فقط، بلا كود خاص بها:
   project-docs/{key}-plan.md      الخطة: المجلد، وأسماء ملفات المحاور الثابتة، وجدول المحاور والفقرات، ونص المقدمة
@@ -16,7 +16,7 @@ import re, json, html, sys, unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 # السور المبنية بهذا البانِي، بالترتيب (المفتاح = اسم ملفي الخطة والقاموس)
-KEYS = ['muminun', 'nur', 'furqan', 'shuara', 'naml', 'qasas', 'ankabut']
+KEYS = ['muminun', 'nur', 'furqan', 'shuara', 'naml', 'qasas', 'ankabut', 'rum', 'luqman', 'sajda', 'ahzab', 'saba', 'fatir', 'yasin']
 COLORS = ['gold', 'coral', 'purple', 'teal', 'blue', 'green']
 INTRO_FILE = '00-muqaddimat-alsurah.html'
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
@@ -32,9 +32,11 @@ def norm(s):
 
 
 def strict(s):
-    """مثل norm لكن يُبقي الهمزة: يمنع أن يطابق مفتاحٌ كلمةً أخرى تفترق عنه بالهمزة وحدها (ماء/ما، أكفر/كفر)."""
+    """مثل norm لكن يُبقي الألف والهمزة: يمنع أن يطابق مفتاحٌ كلمةً أخرى تفترق عنه بهما وحدهما
+    (ماء/ما، أكفر/كفر، ولده/والده). الألف الخنجرية والوصل تُعدّ ألفًا كما في --dump."""
+    s = s.replace('ٰ', 'ا').replace('ٱ', 'ا')
     s = ''.join(c for c in s if not unicodedata.category(c).startswith('M'))
-    return s.translate(str.maketrans({'ٱ': '', 'ا': '', 'ى': '', 'ـ': '', 'ۥ': '', 'ۦ': '', 'أ': 'ء', 'إ': 'ء', 'ؤ': 'ء', 'ئ': 'ء', 'آ': 'ء'}))
+    return s.translate(str.maketrans({'ى': 'ا', 'ـ': '', 'ۥ': '', 'ۦ': '', 'أ': 'ء', 'إ': 'ء', 'ؤ': 'ء', 'ئ': 'ء', 'آ': 'ء'}))
 
 
 TOKEN = re.compile(r'[^\sۖۗۘۙۚۛ۞۩]+')
@@ -98,7 +100,7 @@ def annotate(verses, glossary, n):
             chunk = tokens[i:i+len(parts)]
             if [norm(t.group()) for t in chunk] == [norm(p) for p in parts]:
                 assert [strict(t.group()) for t in chunk] == [strict(p) for p in parts], \
-                    f'{n}: key {word!r} also matches {" ".join(t.group() for t in chunk)!r}; use a longer key'
+                    f'{n}: key {word!r} also matches {" ".join(t.group() for t in chunk)!r}; use the --dump spelling or a longer key'
                 matches.append((chunk[0].start(), chunk[-1].end(), meaning))
         if not matches:
             raise ValueError(f'{n}: cannot locate {word!r}; tokens: ' + ' '.join(norm(t.group()) for t in tokens))

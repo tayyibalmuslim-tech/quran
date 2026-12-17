@@ -1,0 +1,92 @@
+{
+  "id": 30,
+  "name_ar": "الروم",
+  "type": "مكية",
+  "total_verses": 60,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-nasr-alrum.html",
+      "title": "وعد الله بنصر الروم",
+      "range": "1-10",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "غلبة الروم ووعد الله",
+          "range": "1-7"
+        },
+        {
+          "title": "التفكر والسير في الأرض",
+          "range": "8-10"
+        }
+      ]
+    },
+    {
+      "file": "02-albath-walfariqan.html",
+      "title": "البعث وأحوال الفريقين",
+      "range": "11-19",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "قيام الساعة وتفرق الناس",
+          "range": "11-16"
+        },
+        {
+          "title": "التسبيح وإخراج الحي من الميت",
+          "range": "17-19"
+        }
+      ]
+    },
+    {
+      "file": "03-min-ayatihi.html",
+      "title": "من آياته",
+      "range": "20-32",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "من آياته",
+          "range": "20-27"
+        },
+        {
+          "title": "مثل الشركاء والفطرة",
+          "range": "28-32"
+        }
+      ]
+    },
+    {
+      "file": "04-alnas-bayn-alnima-walshidda.html",
+      "title": "الناس بين النعمة والشدة",
+      "range": "33-45",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "التقلب عند الضر والرحمة",
+          "range": "33-40"
+        },
+        {
+          "title": "ظهور الفساد واليوم الذي لا مرد له",
+          "range": "41-45"
+        }
+      ]
+    },
+    {
+      "file": "05-alriyah-walkhitam.html",
+      "title": "الرياح والإحياء والختام",
+      "range": "46-60",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "الرياح والمطر وآثار الرحمة",
+          "range": "46-53"
+        },
+        {
+          "title": "أطوار الإنسان ومشهد القيامة",
+          "range": "54-60"
+        }
+      ]
+    }
+  ]
+}

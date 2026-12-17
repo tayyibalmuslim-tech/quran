@@ -223,21 +223,24 @@
   "name_ar": "الروم",
   "name_translit": "Ar-Rum",
   "type": "مكية",
-  "total_verses": 60
+  "total_verses": 60,
+  "folder": "surahs/030-ar-rum"
  },
  {
   "id": 31,
   "name_ar": "لقمان",
   "name_translit": "Luqman",
   "type": "مكية",
-  "total_verses": 34
+  "total_verses": 34,
+  "folder": "surahs/031-luqman"
  },
  {
   "id": 32,
   "name_ar": "السجدة",
   "name_translit": "As-Sajdah",
   "type": "مكية",
-  "total_verses": 30
+  "total_verses": 30,
+  "folder": "surahs/032-as-sajda"
  },
  {
   "id": 33,
