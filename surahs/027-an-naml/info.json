@@ -1,0 +1,112 @@
+{
+  "id": 27,
+  "name_ar": "النمل",
+  "type": "مكية",
+  "total_verses": 93,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-huda-alquran-wamusa.html",
+      "title": "هدى القرآن وآيات موسى",
+      "range": "1-14",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "هدى وبشرى للمؤمنين",
+          "range": "1-6"
+        },
+        {
+          "title": "موسى والنار والآيات التسع",
+          "range": "7-14"
+        }
+      ]
+    },
+    {
+      "file": "02-sulayman-walhudhud.html",
+      "title": "سليمان والنملة والهدهد",
+      "range": "15-28",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "داود وسليمان والنملة",
+          "range": "15-19"
+        },
+        {
+          "title": "تفقد الهدهد وخبر سبأ",
+          "range": "20-28"
+        }
+      ]
+    },
+    {
+      "file": "03-malikat-saba.html",
+      "title": "سليمان وملكة سبأ",
+      "range": "29-44",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "الكتاب والمشورة والهدية",
+          "range": "29-37"
+        },
+        {
+          "title": "العرش والصرح وإسلام الملكة",
+          "range": "38-44"
+        }
+      ]
+    },
+    {
+      "file": "04-salih-walut.html",
+      "title": "صالح ولوط",
+      "range": "45-58",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "صالح والرهط التسعة",
+          "range": "45-53"
+        },
+        {
+          "title": "لوط وقومه",
+          "range": "54-58"
+        }
+      ]
+    },
+    {
+      "file": "05-adillat-altawhid.html",
+      "title": "أدلة التوحيد والبعث",
+      "range": "59-81",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "أإله مع الله",
+          "range": "59-64"
+        },
+        {
+          "title": "علم الغيب وإنكار البعث",
+          "range": "65-75"
+        },
+        {
+          "title": "القرآن والتوكل",
+          "range": "76-81"
+        }
+      ]
+    },
+    {
+      "file": "06-ashrat-alsaa.html",
+      "title": "أشراط الساعة والختام",
+      "range": "82-93",
+      "color": "green",
+      "subsections": [
+        {
+          "title": "الدابة والحشر",
+          "range": "82-86"
+        },
+        {
+          "title": "النفخ والجزاء والختام",
+          "range": "87-93"
+        }
+      ]
+    }
+  ]
+}
