@@ -12,7 +12,10 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const KINDS = {intro:'مقدمة السورة', tafsir:'التفسير', tadabbur:'تدبّر', gharib:'غريب', nuzul:'سبب النزول', aqwal:'أقوال المفسرين', qiraa:'قراءة', munasaba:'المناسبة', hidaya:'هداية'};
-  const MARKS = /[ـً-ٰٟۖ-ۭ]/g;
+  const MARKS = /[\u0640\u064B-\u065F\u0670\u06D6-\u06ED\u08F0-\u08F2]/g;
+  // التنوين المتتابع: الحروف البديلة القديمة (U+065E/U+0657/U+0656) تُعرض بالحروف الصحيحة (U+08F1/U+08F0/U+08F2)
+  const OLD_TANWEEN = {'\u065E':'\u08F1', '\u0657':'\u08F0', '\u0656':'\u08F2'};
+  const fixTanween = s => String(s).replace(/[\u065E\u0657\u0656]/g, c => OLD_TANWEEN[c]);
   const tagKey = t => String(t).normalize('NFC').replace(/^#+/, '').replace(MARKS, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase();
   const cleanTag = t => String(t).normalize('NFC').replace(/^#+/, '').replace(MARKS, '').replace(/[^\p{L}\p{N}_-]/gu, '').replace(/^[_-]+|[_-]+$/g, '');
   const en = value => String(value).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
@@ -143,7 +146,7 @@
     const allowed = new Set(['B','STRONG','I','EM','U','SPAN','FONT','BR','DIV','P']);
     const drop = new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','TEMPLATE','NOSCRIPT','SVG','MATH','TEXTAREA','SELECT']);
     (function copy(from,to){[...from.childNodes].forEach(child => {
-      if(child.nodeType === 3){to.appendChild(document.createTextNode(child.textContent));return;}
+      if(child.nodeType === 3){to.appendChild(document.createTextNode(fixTanween(child.textContent)));return;}
       if(child.nodeType !== 1 || drop.has(child.tagName.toUpperCase())) return;
       const target = allowed.has(child.tagName) ? document.createElement(child.tagName) : document.createElement('span');
       ['color','background-color','font-size','font-weight','font-style','text-decoration'].forEach(prop => {target.style.setProperty(prop, child.style.getPropertyValue(prop));});

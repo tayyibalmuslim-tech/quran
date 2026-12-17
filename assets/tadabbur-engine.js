@@ -37,7 +37,17 @@
      التنظيف: بلا تشكيل ولا تطويل، وحروف وأرقام و _ - فقط، وبلا تكرار.
      المفتاح (للمطابقة والبحث فقط، لا للعرض): يوحّد الألف والياء والتاء المربوطة،
      فلا يتفرّق «الأخوة» و«الاخوة» و«الصّبر» و«الصبر» في هاشتاجين. */
-  const TAG_MARKS = /[\u0640\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+  const TAG_MARKS = /[\u0640\u064B-\u065F\u0670\u06D6-\u06ED\u08F0-\u08F2]/g;
+
+  /* ---------- التنوين المتتابع في الرسم العثماني ----------
+     نص Tanzil كان يكتب التنوين المتتابع بحروف بديلة (U+065E و U+0657 و U+0656)،
+     وخط Amiri يرسمها بشكلها الحرفي (فتحة بنقطتين، ضمة مقلوبة، ألف تحتية) فتظهر علامات غريبة
+     فوق الهمزة والتاء وغيرهما. النص في المستودع صُحّح إلى الحروف المخصوصة U+08F1 و U+08F0 و U+08F2،
+     وهذه الدالة تصحّح أي تظليل أو ملاحظة محفوظة قبل التصحيح عند عرضها. */
+  const OLD_TANWEEN = {'\u065E':'\u08F1', '\u0657':'\u08F0', '\u0656':'\u08F2'};
+  function fixTanween(value){
+    return String(value == null ? '' : value).replace(/[\u065E\u0657\u0656]/g, c => OLD_TANWEEN[c]);
+  }
   function tagKey(tag){
     return String(tag).normalize('NFC').replace(/^#+/, '').replace(TAG_MARKS, '')
       .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase();
@@ -78,7 +88,9 @@
           child.setAttribute('style', safe);
         }
         sanitize(child);
-      } else if(child.nodeType !== 3){
+      } else if(child.nodeType === 3){
+        if(/[\u065E\u0657\u0656]/.test(child.nodeValue)) child.nodeValue = fixTanween(child.nodeValue);
+      } else {
         child.remove();
       }
     });
@@ -188,7 +200,7 @@
   /* ---------- واجهة المحرك للوحدات الأخرى (طبقة الشيوخ، بطاقات أنكي) ---------- */
   window.TadabburEngine = Object.assign(window.TadabburEngine || {}, {
     root: SITE_ROOT, surah: SURAH_ID, mahwar: MAHWAR_ID,
-    sanitize, cleanTags, tagKey, newNoteId, loadScript
+    sanitize, cleanTags, tagKey, newNoteId, loadScript, fixTanween
   });
 
   /* ---------- اقتراح الهاشتاجات أثناء الكتابة ----------
@@ -619,7 +631,7 @@
 
     function applyUnits(el, saved){
       const units = unitsOf(el);
-      Object.entries(saved || {}).forEach(([i, html])=>{ if(units[i]) units[i].innerHTML = html; });
+      Object.entries(saved || {}).forEach(([i, html])=>{ if(units[i]) units[i].innerHTML = fixTanween(html); });
     }
 
     function loadHighlights(){
@@ -634,12 +646,12 @@
         if(isVerseBlock(el)){
           // صيغة قديمة: نأخذ مواضع التظليل وحدها ونرسمها فوق نص الآيات الحالي بمعانيه الأحدث
           const tpl = document.createElement('template');
-          tpl.innerHTML = saved;
+          tpl.innerHTML = fixTanween(saved);
           if(tpl.content.textContent === el.textContent){
             applyRanges(el, rangesOf(tpl.content));
             migrated = true;
           } else {
-            el.innerHTML = saved; // نص مختلف: نحافظ على تظليل صاحب الحساب كما كان
+            el.innerHTML = fixTanween(saved); // نص مختلف: نحافظ على تظليل صاحب الحساب كما كان
           }
         } else if(hasNoteUI(el)){
           // صيغة قديمة: نأخذ نص الآيات المظلَّل وحده ونترك واجهة الملاحظات الحالية كما هي
@@ -650,7 +662,7 @@
           applyUnits(el, u);
           migrated = true;
         } else {
-          el.innerHTML = saved;
+          el.innerHTML = fixTanween(saved);
         }
       });
       if(migrated) saveHighlights(); // يحوّل السجل القديم المتضخم إلى الصيغة المختصرة
@@ -754,7 +766,7 @@
 
           const p = document.createElement('div');
           p.className = 'note-text';
-          p.innerHTML = entry.html;
+          p.innerHTML = fixTanween(entry.html);
 
           const actionsRow = document.createElement('div');
           actionsRow.className = 'note-item-actions';
@@ -946,7 +958,7 @@
       const editor = wrap.querySelector('.note-editor');
       const editable = editor.querySelector('.note-editable');
       const items = notesData[group] || [];
-      editable.innerHTML = (editIndex !== undefined && editIndex !== null) ? (items[editIndex] ? items[editIndex].html : '') : '';
+      editable.innerHTML = (editIndex !== undefined && editIndex !== null) ? (items[editIndex] ? fixTanween(items[editIndex].html) : '') : '';
       editor.querySelector('.note-tags-input').value = editIndex != null ? (items[editIndex]?.tags || []).map(tag => '#' + tag).join(' ') : '';
       editor.dataset.editIndex = (editIndex !== undefined && editIndex !== null) ? editIndex : '';
       editor.classList.add('open');
@@ -1304,7 +1316,7 @@
 
     function normalize(text){
       return text
-        .replace(/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0670]/g, '')
+        .replace(/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0670\u08F0-\u08F2]/g, '')
         .replace(/[إأآٱا]/g, 'ا')
         .replace(/ى/g, 'ي')
         .replace(/ة/g, 'ه')
