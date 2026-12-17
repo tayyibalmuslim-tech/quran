@@ -1,0 +1,100 @@
+{
+  "id": 29,
+  "name_ar": "العنكبوت",
+  "type": "مكية",
+  "total_verses": 69,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-sunnat-alibtila.html",
+      "title": "سنة الابتلاء",
+      "range": "1-13",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "فتنة الإيمان وجزاء المجاهدين",
+          "range": "1-7"
+        },
+        {
+          "title": "بر الوالدين وفتنة المترددين",
+          "range": "8-13"
+        }
+      ]
+    },
+    {
+      "file": "02-nuh-wa-ibrahim.html",
+      "title": "نوح وإبراهيم",
+      "range": "14-27",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "نوح ودعوة إبراهيم",
+          "range": "14-18"
+        },
+        {
+          "title": "دليل البدء والإعادة",
+          "range": "19-23"
+        },
+        {
+          "title": "نجاة إبراهيم وهجرته",
+          "range": "24-27"
+        }
+      ]
+    },
+    {
+      "file": "03-lut-wamasari-almukadhdhibin.html",
+      "title": "لوط ومصارع المكذبين",
+      "range": "28-40",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "لوط وقومه",
+          "range": "28-35"
+        },
+        {
+          "title": "شعيب وعاد وثمود وقارون وفرعون",
+          "range": "36-40"
+        }
+      ]
+    },
+    {
+      "file": "04-mathal-alankabut.html",
+      "title": "مثل العنكبوت وصدق القرآن",
+      "range": "41-55",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "مثل العنكبوت والتلاوة والصلاة",
+          "range": "41-45"
+        },
+        {
+          "title": "مجادلة أهل الكتاب وأمية النبي",
+          "range": "46-51"
+        },
+        {
+          "title": "استعجال العذاب",
+          "range": "52-55"
+        }
+      ]
+    },
+    {
+      "file": "05-alhijra-walkhitam.html",
+      "title": "الهجرة والتوكل والختام",
+      "range": "56-69",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "الهجرة والموت والتوكل",
+          "range": "56-60"
+        },
+        {
+          "title": "إقرارهم بالربوبية وحقيقة الدنيا",
+          "range": "61-69"
+        }
+      ]
+    }
+  ]
+}

@@ -167,49 +167,56 @@
   "name_ar": "المؤمنون",
   "name_translit": "Al-Mu'minun",
   "type": "مكية",
-  "total_verses": 118
+  "total_verses": 118,
+  "folder": "surahs/023-al-muminun"
  },
  {
   "id": 24,
   "name_ar": "النور",
   "name_translit": "An-Nur",
   "type": "مدنية",
-  "total_verses": 64
+  "total_verses": 64,
+  "folder": "surahs/024-an-nur"
  },
  {
   "id": 25,
   "name_ar": "الفرقان",
   "name_translit": "Al-Furqan",
   "type": "مكية",
-  "total_verses": 77
+  "total_verses": 77,
+  "folder": "surahs/025-al-furqan"
  },
  {
   "id": 26,
   "name_ar": "الشعراء",
   "name_translit": "Ash-Shu'ara",
   "type": "مكية",
-  "total_verses": 227
+  "total_verses": 227,
+  "folder": "surahs/026-ash-shuara"
  },
  {
   "id": 27,
   "name_ar": "النمل",
   "name_translit": "An-Naml",
   "type": "مكية",
-  "total_verses": 93
+  "total_verses": 93,
+  "folder": "surahs/027-an-naml"
  },
  {
   "id": 28,
   "name_ar": "القصص",
   "name_translit": "Al-Qasas",
   "type": "مكية",
-  "total_verses": 88
+  "total_verses": 88,
+  "folder": "surahs/028-al-qasas"
  },
  {
   "id": 29,
   "name_ar": "العنكبوت",
   "name_translit": "Al-'Ankabut",
   "type": "مكية",
-  "total_verses": 69
+  "total_verses": 69,
+  "folder": "surahs/029-al-ankabut"
  },
  {
   "id": 30,

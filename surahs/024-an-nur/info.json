@@ -1,0 +1,116 @@
+{
+  "id": 24,
+  "name_ar": "النور",
+  "type": "مدنية",
+  "total_verses": 64,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alhudud.html",
+      "title": "حد الزنا والقذف واللعان",
+      "range": "1-10",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "فرض السورة وحد الزنا",
+          "range": "1-3"
+        },
+        {
+          "title": "حد القذف واللعان",
+          "range": "4-10"
+        }
+      ]
+    },
+    {
+      "file": "02-hadithat-alifk.html",
+      "title": "حادثة الإفك",
+      "range": "11-26",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "الإفك وتأديب المؤمنين",
+          "range": "11-18"
+        },
+        {
+          "title": "إشاعة الفاحشة والعفو وبراءة الطيبين",
+          "range": "19-26"
+        }
+      ]
+    },
+    {
+      "file": "03-adab-albuyut.html",
+      "title": "آداب البيوت والعفة",
+      "range": "27-34",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "الاستئذان ودخول البيوت",
+          "range": "27-29"
+        },
+        {
+          "title": "غض البصر والحجاب",
+          "range": "30-31"
+        },
+        {
+          "title": "النكاح والاستعفاف والمكاتبة",
+          "range": "32-34"
+        }
+      ]
+    },
+    {
+      "file": "04-mathal-alnur.html",
+      "title": "مثل النور وأعمال الكافرين",
+      "range": "35-46",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "مثل نور الله وعمار المساجد",
+          "range": "35-38"
+        },
+        {
+          "title": "مثلا أعمال الكافرين",
+          "range": "39-40"
+        },
+        {
+          "title": "آيات الله في الكون",
+          "range": "41-46"
+        }
+      ]
+    },
+    {
+      "file": "05-altaa-walistikhlaf.html",
+      "title": "الطاعة ووعد الاستخلاف",
+      "range": "47-57",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "المنافقون والمؤمنون في التحاكم",
+          "range": "47-52"
+        },
+        {
+          "title": "الطاعة ووعد الاستخلاف",
+          "range": "53-57"
+        }
+      ]
+    },
+    {
+      "file": "06-adab-alistidhan.html",
+      "title": "آداب الاستئذان والمجالس",
+      "range": "58-64",
+      "color": "green",
+      "subsections": [
+        {
+          "title": "استئذان المماليك والأطفال والقواعد",
+          "range": "58-60"
+        },
+        {
+          "title": "الأكل من البيوت وأدب الأمر الجامع",
+          "range": "61-64"
+        }
+      ]
+    }
+  ]
+}
