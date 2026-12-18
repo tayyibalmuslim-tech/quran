@@ -223,49 +223,56 @@
   "name_ar": "الروم",
   "name_translit": "Ar-Rum",
   "type": "مكية",
-  "total_verses": 60
+  "total_verses": 60,
+  "folder": "surahs/030-ar-rum"
  },
  {
   "id": 31,
   "name_ar": "لقمان",
   "name_translit": "Luqman",
   "type": "مكية",
-  "total_verses": 34
+  "total_verses": 34,
+  "folder": "surahs/031-luqman"
  },
  {
   "id": 32,
   "name_ar": "السجدة",
   "name_translit": "As-Sajdah",
   "type": "مكية",
-  "total_verses": 30
+  "total_verses": 30,
+  "folder": "surahs/032-as-sajda"
  },
  {
   "id": 33,
   "name_ar": "الأحزاب",
   "name_translit": "Al-Ahzab",
   "type": "مدنية",
-  "total_verses": 73
+  "total_verses": 73,
+  "folder": "surahs/033-al-ahzab"
  },
  {
   "id": 34,
   "name_ar": "سبإ",
   "name_translit": "Saba",
   "type": "مكية",
-  "total_verses": 54
+  "total_verses": 54,
+  "folder": "surahs/034-saba"
  },
  {
   "id": 35,
   "name_ar": "فاطر",
   "name_translit": "Fatir",
   "type": "مكية",
-  "total_verses": 45
+  "total_verses": 45,
+  "folder": "surahs/035-fatir"
  },
  {
   "id": 36,
   "name_ar": "يس",
   "name_translit": "Ya-Sin",
   "type": "مكية",
-  "total_verses": 83
+  "total_verses": 83,
+  "folder": "surahs/036-yasin"
  },
  {
   "id": 37,

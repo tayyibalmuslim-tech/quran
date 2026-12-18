@@ -1,0 +1,80 @@
+{
+  "id": 35,
+  "name_ar": "فاطر",
+  "type": "مكية",
+  "total_verses": 45,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-fatir-alsamawat.html",
+      "title": "فاطر السماوات ونداءات الناس",
+      "range": "1-8",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "الحمد وسعة الرحمة ونعمة الرزق",
+          "range": "1-4"
+        },
+        {
+          "title": "الوعد الحق وعداوة الشيطان",
+          "range": "5-8"
+        }
+      ]
+    },
+    {
+      "file": "02-dalail-alqudra.html",
+      "title": "دلائل القدرة والفقر إلى الله",
+      "range": "9-18",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "الرياح والعزة والخلق والبحران",
+          "range": "9-14"
+        },
+        {
+          "title": "فقر الناس إلى الله والوزر الفردي",
+          "range": "15-18"
+        }
+      ]
+    },
+    {
+      "file": "03-alkhashya-walulama.html",
+      "title": "الاستواء والخشية والعلماء",
+      "range": "19-28",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "لا يستوي الأعمى والبصير",
+          "range": "19-26"
+        },
+        {
+          "title": "اختلاف الألوان وخشية العلماء",
+          "range": "27-28"
+        }
+      ]
+    },
+    {
+      "file": "04-warathat-alkitab.html",
+      "title": "ورثة الكتاب والختام",
+      "range": "29-45",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "التالون لكتاب الله وورثته",
+          "range": "29-35"
+        },
+        {
+          "title": "أهل النار والاستخلاف",
+          "range": "36-39"
+        },
+        {
+          "title": "عجز الشركاء ومكر المستكبرين",
+          "range": "40-45"
+        }
+      ]
+    }
+  ]
+}
