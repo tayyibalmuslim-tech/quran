@@ -40,6 +40,37 @@ body.tdb-verses-only .pm-notes{display:none}
 .wq:hover,.wq.on{background:rgba(168,134,59,.16);border-radius:4px}
 .wq::after{content:attr(data-m);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:9px;width:max-content;max-width:min(280px,78vw);background:var(--ink);color:#FBF8F1;font-family:Tajawal,sans-serif;font-size:13px;font-weight:400;line-height:1.75;white-space:normal;text-align:center;padding:8px 11px;border-radius:9px;box-shadow:0 6px 20px rgba(0,0,0,.24);pointer-events:none;z-index:60}
 .wq::before{content:'';position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:3px;border:6px solid transparent;border-top-color:var(--ink);pointer-events:none;z-index:60}
+.pm-tools .sg-open{font-size:17px}
+.sg-form,.sg-panel{margin:12px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.sg-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
+.sg-lab{font-weight:700;font-size:14px;min-width:62px}
+.sg-chip{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:14px}
+.sg-chip:has(input:checked){border-color:var(--gold);background:rgba(168,134,59,.14)}
+.sg-chip input{accent-color:var(--gold-deep)}
+.sg-field{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.sg-field input,.sg-field select{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);max-width:min(330px,70vw)}
+.sg-field input[type=number]{width:90px}
+.sg-hint{font-size:13px;color:var(--ink-soft);margin:4px 0}
+.sg-err{color:#b3261e;font-size:14px;margin:4px 0}
+.sg-err:empty{display:none}
+.sg-form button,.sg-panel button{font:inherit;font-size:14px;padding:6px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.sg-go,.sg-ok{background:var(--gold-deep)!important;color:#fff;border-color:var(--gold-deep)!important}
+.sg-end{color:#b3261e}
+.sg-title{font-weight:700;font-size:15px}
+.sg-bar{height:12px;border-radius:999px;background:#EDE6D6;overflow:hidden;margin:9px 0}
+.sg-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--ayah));border-radius:999px;transition:width .4s}
+.sg-info{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.sg-where{color:var(--ink-soft)}
+.sg-cheer{color:var(--ayah);font-size:16px}
+.sg-panel.done{border-color:var(--ayah);background:#F1F8F2}
+.sg-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.sg-clock{font-variant-numeric:tabular-nums;font-weight:700;min-width:56px}
+.sg-log{list-style:none;padding:0;margin:0}
+.sg-log li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:7px 0;font-size:14px}
+.sg-log li.ok{border-inline-start:4px solid var(--ayah)}
+.sg-log-type{font-weight:700}.sg-hifz{color:#23733f}.sg-muraja{color:#2A5C87}.sg-qiraa{color:#7C6329}.sg-tafsir{color:#8A3B5C}
+.sg-log-desc{flex:1 1 220px}
+.sg-log-time{color:var(--ink-soft);font-size:13px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media (max-width:600px){.pm-verses{font-size:22px}.pm-card{padding:14px}}
 </style>
@@ -47,10 +78,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 <body>
 <header><nav><a href="index.html">← فهرس السور</a><a href="hashtags.html"># الهاشتاجات</a></nav>
 <h1>🔖 متابعتي</h1>
-<p>الفقرات التي علّمتها بجانب عناوينها في المحاور، بنص آياتها وملاحظاتك عليها. السهمان ينقلان العلامة إلى الفقرة السابقة أو التالية في ترتيب المصحف، والزر العائم أسفل الصفحة يُظهر الملاحظات أو يخفيها.</p>
+<p>الفقرات التي علّمتها بجانب عناوينها في المحاور، بنص آياتها وملاحظاتك عليها. السهمان ينقلان العلامة إلى الفقرة السابقة أو التالية في ترتيب المصحف، وزر 🎯 يضع «هدف الجلسة» بالصفحات أو الفقرات أو الأرباع أو الأحزاب أو الأجزاء، فكل ضغطة على ← تعني أنك أنهيت الفقرة، والزر العائم أسفل الصفحة يُظهر الملاحظات أو يخفيها.</p>
 </header>
 <main><p id="status" role="status">جارٍ تحميل العلامات…</p><div id="marks"></div></main>
 <script type="module" src="assets/firebase-sync.js"></script>
 <script src="assets/paragraph-marks.js"></script>
+<script src="assets/session-goals.js"></script>
 <script>window.TadabburMarks.initMarksPage('');</script>
 </body></html>

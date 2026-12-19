@@ -104,7 +104,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  // الإزالة
  await wait(()=>md.querySelector('.pm-qiraa .pm-card'));
  await sleep(400);
- md.querySelector('.pm-qiraa .pm-tools button:nth-child(3)').click();
+ md.querySelector('.pm-qiraa .pm-tools button:last-child').click();
  await wait(()=>JSON.parse(mw.localStorage.getItem('quran-tadabbur-marks')).data.qiraa.length===0);
  await sleep(500);
  assert.equal(mw.hacked,undefined);

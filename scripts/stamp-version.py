@@ -14,7 +14,7 @@ BUILD = re.sub(r'[^\w.-]', '', sys.argv[1] if len(sys.argv) > 1 else '')[:16]
 assert BUILD, 'build id required'
 
 # 1) رقم النشر داخل الملفات التي تحمّل غيرها أثناء العمل
-for name in ['tadabbur-engine.js', 'note-hashtags.js', 'paragraph-marks.js']:
+for name in ['tadabbur-engine.js', 'note-hashtags.js', 'paragraph-marks.js', 'session-goals.js']:
     p = ROOT/'assets'/name
     s = p.read_text()
     assert "const BUILD = '';" in s, f'{name}: BUILD placeholder missing'
