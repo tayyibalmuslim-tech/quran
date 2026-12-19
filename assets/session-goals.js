@@ -16,7 +16,7 @@
 (function(){
   'use strict';
   /* رقم النشر: تضعه خطوة النشر (scripts/stamp-version.py) */
-  const BUILD = 'ci';
+  const BUILD = '';
   const KEY = 'quran-tadabbur-goals';
   const HISTORY_MAX = 200;
   const AR = '٠١٢٣٤٥٦٧٨٩';
