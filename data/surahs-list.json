@@ -423,21 +423,24 @@
   "name_ar": "الرحمن",
   "name_translit": "Ar-Rahman",
   "type": "مدنية",
-  "total_verses": 78
+  "total_verses": 78,
+  "folder": "surahs/055-ar-rahman"
  },
  {
   "id": 56,
   "name_ar": "الواقعة",
   "name_translit": "Al-Waqi'ah",
   "type": "مكية",
-  "total_verses": 96
+  "total_verses": 96,
+  "folder": "surahs/056-al-waqia"
  },
  {
   "id": 57,
   "name_ar": "الحديد",
   "name_translit": "Al-Hadid",
   "type": "مدنية",
-  "total_verses": 29
+  "total_verses": 29,
+  "folder": "surahs/057-al-hadid"
  },
  {
   "id": 58,

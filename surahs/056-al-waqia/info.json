@@ -1,0 +1,68 @@
+{
+  "id": 56,
+  "name_ar": "الواقعة",
+  "type": "مكية",
+  "total_verses": 96,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alazwaj-althalatha.html",
+      "title": "الأصناف الثلاثة",
+      "range": "1-56",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "وقوع الواقعة والأزواج الثلاثة",
+          "range": "1-12"
+        },
+        {
+          "title": "نعيم السابقين",
+          "range": "13-26"
+        },
+        {
+          "title": "أصحاب اليمين",
+          "range": "27-40"
+        },
+        {
+          "title": "أصحاب الشمال",
+          "range": "41-56"
+        }
+      ]
+    },
+    {
+      "file": "02-dalail-alqudra.html",
+      "title": "دلائل القدرة",
+      "range": "57-74",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "الخلق والموت والنشأة",
+          "range": "57-62"
+        },
+        {
+          "title": "الزرع والماء والنار",
+          "range": "63-74"
+        }
+      ]
+    },
+    {
+      "file": "03-alquran-walihtidar.html",
+      "title": "القرآن والاحتضار",
+      "range": "75-96",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "القسم بمواقع النجوم والقرآن",
+          "range": "75-82"
+        },
+        {
+          "title": "الاحتضار ومصير الأصناف",
+          "range": "83-96"
+        }
+      ]
+    }
+  ]
+}
