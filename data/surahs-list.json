@@ -60,7 +60,8 @@
   "name_ar": "الأنفال",
   "name_translit": "Al-Anfal",
   "type": "مدنية",
-  "total_verses": 75
+  "total_verses": 75,
+  "folder": "surahs/008-al-anfal"
  },
  {
   "id": 9,
