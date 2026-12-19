@@ -68,14 +68,16 @@
   "name_ar": "يونس",
   "name_translit": "Yunus",
   "type": "مكية",
-  "total_verses": 109
+  "total_verses": 109,
+  "folder": "surahs/010-yunus"
  },
  {
   "id": 11,
   "name_ar": "هود",
   "name_translit": "Hud",
   "type": "مكية",
-  "total_verses": 123
+  "total_verses": 123,
+  "folder": "surahs/011-hud"
  },
  {
   "id": 12,
@@ -90,7 +92,8 @@
   "name_ar": "الرعد",
   "name_translit": "Ar-Ra'd",
   "type": "مدنية",
-  "total_verses": 43
+  "total_verses": 43,
+  "folder": "surahs/013-ar-rad"
  },
  {
   "id": 14,
@@ -105,14 +108,16 @@
   "name_ar": "الحجر",
   "name_translit": "Al-Hijr",
   "type": "مكية",
-  "total_verses": 99
+  "total_verses": 99,
+  "folder": "surahs/015-al-hijr"
  },
  {
   "id": 16,
   "name_ar": "النحل",
   "name_translit": "An-Nahl",
   "type": "مكية",
-  "total_verses": 128
+  "total_verses": 128,
+  "folder": "surahs/016-an-nahl"
  },
  {
   "id": 17,

@@ -1,0 +1,160 @@
+{
+  "id": 10,
+  "name_ar": "يونس",
+  "type": "مكية",
+  "total_verses": 109,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alwahy-wadalail-alkhalq.html",
+      "title": "الوحي ودلائل الخلق والبعث",
+      "range": "1-10",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "العجب من الوحي وتقرير الربوبية",
+          "range": "1-4"
+        },
+        {
+          "title": "آيات الكون وجزاء الفريقين",
+          "range": "5-10"
+        }
+      ]
+    },
+    {
+      "file": "02-alinsan-bayn-alshidda-walrakha.html",
+      "title": "الإنسان بين الشدة والرخاء",
+      "range": "11-25",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "حلم الله وحال الإنسان في الضر",
+          "range": "11-14"
+        },
+        {
+          "title": "طلب تبديل القرآن وعبادة الشفعاء",
+          "range": "15-20"
+        },
+        {
+          "title": "راكبو البحر بين الإخلاص والبغي",
+          "range": "21-23"
+        },
+        {
+          "title": "مثل الحياة الدنيا ودار السلام",
+          "range": "24-25"
+        }
+      ]
+    },
+    {
+      "file": "03-aljazaa-wamuhajjat-almushrikin.html",
+      "title": "الجزاء ومحاجة المشركين",
+      "range": "26-36",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "جزاء المحسنين والمسيئين وتبرؤ الشركاء",
+          "range": "26-30"
+        },
+        {
+          "title": "أسئلة الربوبية وعجز الشركاء",
+          "range": "31-36"
+        }
+      ]
+    },
+    {
+      "file": "04-altahaddi-wawad-aladhab.html",
+      "title": "القرآن والتحدي ووعد العذاب",
+      "range": "37-56",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "التحدي بالقرآن وأصناف السامعين",
+          "range": "37-44"
+        },
+        {
+          "title": "الحشر وقضاء الأمم وآجالها",
+          "range": "45-49"
+        },
+        {
+          "title": "استعجال العذاب وحقيقة الوعد",
+          "range": "50-56"
+        }
+      ]
+    },
+    {
+      "file": "05-mawizat-alquran-wawliya-allah.html",
+      "title": "موعظة القرآن وأولياء الله",
+      "range": "57-70",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "الموعظة والفرح بفضل الله ورقابته",
+          "range": "57-61"
+        },
+        {
+          "title": "أولياء الله وبشراهم",
+          "range": "62-65"
+        },
+        {
+          "title": "بطلان الشركاء ودعوى الولد",
+          "range": "66-70"
+        }
+      ]
+    },
+    {
+      "file": "06-qisas-nuh-wamusa.html",
+      "title": "قصص نوح وموسى",
+      "range": "71-93",
+      "color": "green",
+      "subsections": [
+        {
+          "title": "نوح والرسل من بعده",
+          "range": "71-74"
+        },
+        {
+          "title": "موسى وفرعون والسحرة",
+          "range": "75-82"
+        },
+        {
+          "title": "إيمان الذرية ودعاء موسى",
+          "range": "83-89"
+        },
+        {
+          "title": "غرق فرعون ونجاة بدنه",
+          "range": "90-93"
+        }
+      ]
+    },
+    {
+      "file": "07-alyaqin-wanajat-almuminin.html",
+      "title": "اليقين ونجاة المؤمنين",
+      "range": "94-103",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "لا شك في الحق",
+          "range": "94-97"
+        },
+        {
+          "title": "قوم يونس ومشيئة الإيمان",
+          "range": "98-103"
+        }
+      ]
+    },
+    {
+      "file": "08-ilan-altawhid.html",
+      "title": "إعلان التوحيد وختام السورة",
+      "range": "104-109",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "البراءة من الشرك والأمر بالصبر",
+          "range": "104-109"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": 15,
+  "name_ar": "الحجر",
+  "type": "مكية",
+  "total_verses": 99,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-hifz-aldhikr.html",
+      "title": "حفظ الذكر واستهزاء المكذبين",
+      "range": "1-15",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "تهديد الكافرين وآجال الأمم",
+          "range": "1-5"
+        },
+        {
+          "title": "استهزاء المكذبين وحفظ الذكر",
+          "range": "6-15"
+        }
+      ]
+    },
+    {
+      "file": "02-ayat-alsama-walard.html",
+      "title": "آيات الله في السماء والأرض",
+      "range": "16-25",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "البروج والأرض الممدودة",
+          "range": "16-20"
+        },
+        {
+          "title": "خزائن الله والإحياء والحشر",
+          "range": "21-25"
+        }
+      ]
+    },
+    {
+      "file": "03-khalq-alinsan-waiblis.html",
+      "title": "خلق الإنسان وعداوة إبليس",
+      "range": "26-44",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "خلق آدم وإباء إبليس",
+          "range": "26-35"
+        },
+        {
+          "title": "إنظار إبليس ومصير أتباعه",
+          "range": "36-44"
+        }
+      ]
+    },
+    {
+      "file": "04-jaza-almuttaqin-wadayf-ibrahim.html",
+      "title": "جزاء المتقين وضيف إبراهيم",
+      "range": "45-60",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "نعيم المتقين وسعة الرحمة",
+          "range": "45-50"
+        },
+        {
+          "title": "ضيف إبراهيم والبشرى",
+          "range": "51-60"
+        }
+      ]
+    },
+    {
+      "file": "05-halak-alumam-almukadhdhiba.html",
+      "title": "هلاك قوم لوط والأمم المكذبة",
+      "range": "61-84",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "لوط والرسل وفجور قومه",
+          "range": "61-72"
+        },
+        {
+          "title": "هلاك قوم لوط وأصحاب الأيكة",
+          "range": "73-79"
+        },
+        {
+          "title": "أصحاب الحجر",
+          "range": "80-84"
+        }
+      ]
+    },
+    {
+      "file": "06-alsab-almathani.html",
+      "title": "السبع المثاني وتثبيت الرسول",
+      "range": "85-99",
+      "color": "green",
+      "subsections": [
+        {
+          "title": "الصفح الجميل والسبع المثاني",
+          "range": "85-93"
+        },
+        {
+          "title": "الصدع بالأمر والعبادة حتى اليقين",
+          "range": "94-99"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": 11,
+  "name_ar": "هود",
+  "type": "مكية",
+  "total_verses": 123,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-ihkam-alkitab.html",
+      "title": "إحكام الكتاب وأصول الدعوة",
+      "range": "1-24",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "الكتاب المحكم والدعوة إلى التوحيد والتوبة",
+          "range": "1-4"
+        },
+        {
+          "title": "علم الله ورزقه وابتلاء الإنسان",
+          "range": "5-11"
+        },
+        {
+          "title": "تثبيت الرسول والتحدي بعشر سور",
+          "range": "12-17"
+        },
+        {
+          "title": "المفترون والمخبتون ومثل الفريقين",
+          "range": "18-24"
+        }
+      ]
+    },
+    {
+      "file": "02-qissat-nuh.html",
+      "title": "قصة نوح",
+      "range": "25-49",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "دعوة نوح وجدال الملأ",
+          "range": "25-31"
+        },
+        {
+          "title": "استعجال العذاب وصنع الفلك",
+          "range": "32-39"
+        },
+        {
+          "title": "الطوفان وغرق الابن",
+          "range": "40-44"
+        },
+        {
+          "title": "نداء نوح ربه في ابنه والهبوط بسلام",
+          "range": "45-49"
+        }
+      ]
+    },
+    {
+      "file": "03-qissat-hud.html",
+      "title": "قصة هود مع عاد",
+      "range": "50-60",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "دعوة هود وتحديه قومه",
+          "range": "50-57"
+        },
+        {
+          "title": "نجاة هود وهلاك عاد",
+          "range": "58-60"
+        }
+      ]
+    },
+    {
+      "file": "04-qissat-salih.html",
+      "title": "قصة صالح مع ثمود",
+      "range": "61-68",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "دعوة صالح والناقة",
+          "range": "61-65"
+        },
+        {
+          "title": "نجاة صالح وهلاك ثمود",
+          "range": "66-68"
+        }
+      ]
+    },
+    {
+      "file": "05-ibrahim-walut.html",
+      "title": "إبراهيم ولوط",
+      "range": "69-83",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "بشرى إبراهيم وجداله في قوم لوط",
+          "range": "69-76"
+        },
+        {
+          "title": "لوط وضيفه وهلاك قومه",
+          "range": "77-83"
+        }
+      ]
+    },
+    {
+      "file": "06-qissat-shuayb.html",
+      "title": "قصة شعيب مع مدين",
+      "range": "84-95",
+      "color": "green",
+      "subsections": [
+        {
+          "title": "دعوة شعيب إلى العدل في الكيل والميزان",
+          "range": "84-90"
+        },
+        {
+          "title": "تهديد القوم ونجاة شعيب",
+          "range": "91-95"
+        }
+      ]
+    },
+    {
+      "file": "07-musa-waibar-alqasas.html",
+      "title": "موسى وعبر القصص",
+      "range": "96-111",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "موسى وفرعون",
+          "range": "96-99"
+        },
+        {
+          "title": "أخذ القرى الظالمة ومشهد يوم القيامة",
+          "range": "100-108"
+        },
+        {
+          "title": "بطلان عبادتهم وتوفية الأعمال",
+          "range": "109-111"
+        }
+      ]
+    },
+    {
+      "file": "08-alistiqama.html",
+      "title": "الاستقامة وختام السورة",
+      "range": "112-123",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "الاستقامة والصلاة والصبر",
+          "range": "112-115"
+        },
+        {
+          "title": "أولو البقية واختلاف الناس",
+          "range": "116-119"
+        },
+        {
+          "title": "حكمة القصص والتوكل",
+          "range": "120-123"
+        }
+      ]
+    }
+  ]
+}

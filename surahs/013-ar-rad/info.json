@@ -1,0 +1,84 @@
+{
+  "id": 13,
+  "name_ar": "الرعد",
+  "type": "مدنية",
+  "total_verses": 43,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-ayat-alkhalq-walbath.html",
+      "title": "آيات الخلق والبعث",
+      "range": "1-7",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "الكتاب الحق وآيات السماء والأرض",
+          "range": "1-4"
+        },
+        {
+          "title": "إنكار البعث واستعجال العذاب",
+          "range": "5-7"
+        }
+      ]
+    },
+    {
+      "file": "02-ilm-allah-waqudratuh.html",
+      "title": "علم الله وقدرته",
+      "range": "8-18",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "علم الله الشامل والمعقبات",
+          "range": "8-11"
+        },
+        {
+          "title": "البرق والرعد وسجود الكائنات",
+          "range": "12-15"
+        },
+        {
+          "title": "محاجة المشركين ومثل الحق والباطل",
+          "range": "16-18"
+        }
+      ]
+    },
+    {
+      "file": "03-uluw-alalbab.html",
+      "title": "أولو الألباب وناقضو العهد",
+      "range": "19-29",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "صفات أولي الألباب وجزاؤهم",
+          "range": "19-24"
+        },
+        {
+          "title": "ناقضو العهد وطمأنينة القلوب",
+          "range": "25-29"
+        }
+      ]
+    },
+    {
+      "file": "04-alquran-watathbit-alrasul.html",
+      "title": "القرآن وتثبيت الرسول",
+      "range": "30-43",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "الرسالة وقرآن تسير به الجبال",
+          "range": "30-34"
+        },
+        {
+          "title": "مثل الجنة وحكم القرآن",
+          "range": "35-39"
+        },
+        {
+          "title": "البلاغ وشهادة الله",
+          "range": "40-43"
+        }
+      ]
+    }
+  ]
+}
