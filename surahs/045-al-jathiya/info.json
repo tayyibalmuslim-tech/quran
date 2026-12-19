@@ -1,0 +1,64 @@
+{
+  "id": 45,
+  "name_ar": "الجاثية",
+  "type": "مكية",
+  "total_verses": 37,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-ayat-allah-walmustakbirun.html",
+      "title": "آيات الله والمستكبرون",
+      "range": "1-15",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "آيات الله في الكون",
+          "range": "1-6"
+        },
+        {
+          "title": "الأفاك الأثيم",
+          "range": "7-11"
+        },
+        {
+          "title": "التسخير والعفو",
+          "range": "12-15"
+        }
+      ]
+    },
+    {
+      "file": "02-alsharia-waittiba-alhawa.html",
+      "title": "الشريعة واتباع الهوى",
+      "range": "16-26",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "بنو إسرائيل والشريعة",
+          "range": "16-20"
+        },
+        {
+          "title": "تفاوت الفريقين واتباع الهوى والدهرية",
+          "range": "21-26"
+        }
+      ]
+    },
+    {
+      "file": "03-aljuthuw-walkhitam.html",
+      "title": "الجثو والختام",
+      "range": "27-37",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "الأمم الجاثية والكتاب",
+          "range": "27-35"
+        },
+        {
+          "title": "الحمد والكبرياء",
+          "range": "36-37"
+        }
+      ]
+    }
+  ]
+}
