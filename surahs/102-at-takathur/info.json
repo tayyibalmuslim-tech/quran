@@ -1,0 +1,28 @@
+{
+  "id": 102,
+  "name_ar": "التكاثر",
+  "type": "مكية",
+  "total_verses": 8,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alhakum-altakathur.html",
+      "title": "ألهاكم التكاثر",
+      "range": "1-8",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "الانشغال بالتكاثر حتى الموت",
+          "range": "1-2"
+        },
+        {
+          "title": "الوعيد ورؤية الجحيم والسؤال عن النعيم",
+          "range": "3-8"
+        }
+      ]
+    }
+  ]
+}

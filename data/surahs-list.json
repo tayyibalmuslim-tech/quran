@@ -783,104 +783,119 @@
   "name_ar": "العاديات",
   "name_translit": "Al-'Adiyat",
   "type": "مكية",
-  "total_verses": 11
+  "total_verses": 11,
+  "folder": "surahs/100-al-adiyat"
  },
  {
   "id": 101,
   "name_ar": "القارعة",
   "name_translit": "Al-Qari'ah",
   "type": "مكية",
-  "total_verses": 11
+  "total_verses": 11,
+  "folder": "surahs/101-al-qaria"
  },
  {
   "id": 102,
   "name_ar": "التكاثر",
   "name_translit": "At-Takathur",
   "type": "مكية",
-  "total_verses": 8
+  "total_verses": 8,
+  "folder": "surahs/102-at-takathur"
  },
  {
   "id": 103,
   "name_ar": "العصر",
   "name_translit": "Al-'Asr",
   "type": "مكية",
-  "total_verses": 3
+  "total_verses": 3,
+  "folder": "surahs/103-al-asr"
  },
  {
   "id": 104,
   "name_ar": "الهمزة",
   "name_translit": "Al-Humazah",
   "type": "مكية",
-  "total_verses": 9
+  "total_verses": 9,
+  "folder": "surahs/104-al-humaza"
  },
  {
   "id": 105,
   "name_ar": "الفيل",
   "name_translit": "Al-Fil",
   "type": "مكية",
-  "total_verses": 5
+  "total_verses": 5,
+  "folder": "surahs/105-al-fil"
  },
  {
   "id": 106,
   "name_ar": "قريش",
   "name_translit": "Quraysh",
   "type": "مكية",
-  "total_verses": 4
+  "total_verses": 4,
+  "folder": "surahs/106-quraysh"
  },
  {
   "id": 107,
   "name_ar": "الماعون",
   "name_translit": "Al-Ma'un",
   "type": "مكية",
-  "total_verses": 7
+  "total_verses": 7,
+  "folder": "surahs/107-al-maun"
  },
  {
   "id": 108,
   "name_ar": "الكوثر",
   "name_translit": "Al-Kawthar",
   "type": "مكية",
-  "total_verses": 3
+  "total_verses": 3,
+  "folder": "surahs/108-al-kawthar"
  },
  {
   "id": 109,
   "name_ar": "الكافرون",
   "name_translit": "Al-Kafirun",
   "type": "مكية",
-  "total_verses": 6
+  "total_verses": 6,
+  "folder": "surahs/109-al-kafirun"
  },
  {
   "id": 110,
   "name_ar": "النصر",
   "name_translit": "An-Nasr",
   "type": "مدنية",
-  "total_verses": 3
+  "total_verses": 3,
+  "folder": "surahs/110-an-nasr"
  },
  {
   "id": 111,
   "name_ar": "المسد",
   "name_translit": "Al-Masad",
   "type": "مكية",
-  "total_verses": 5
+  "total_verses": 5,
+  "folder": "surahs/111-al-masad"
  },
  {
   "id": 112,
   "name_ar": "الإخلاص",
   "name_translit": "Al-Ikhlas",
   "type": "مكية",
-  "total_verses": 4
+  "total_verses": 4,
+  "folder": "surahs/112-al-ikhlas"
  },
  {
   "id": 113,
   "name_ar": "الفلق",
   "name_translit": "Al-Falaq",
   "type": "مكية",
-  "total_verses": 5
+  "total_verses": 5,
+  "folder": "surahs/113-al-falaq"
  },
  {
   "id": 114,
   "name_ar": "الناس",
   "name_translit": "An-Nas",
   "type": "مكية",
-  "total_verses": 6
+  "total_verses": 6,
+  "folder": "surahs/114-an-nas"
  }
 ]

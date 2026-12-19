@@ -1,0 +1,24 @@
+{
+  "id": 111,
+  "name_ar": "المسد",
+  "type": "مكية",
+  "total_verses": 5,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-abu-lahab.html",
+      "title": "أبو لهب وامرأته",
+      "range": "1-5",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "هلاك أبي لهب وامرأته",
+          "range": "1-5"
+        }
+      ]
+    }
+  ]
+}

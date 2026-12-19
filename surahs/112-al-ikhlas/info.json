@@ -1,0 +1,24 @@
+{
+  "id": 112,
+  "name_ar": "الإخلاص",
+  "type": "مكية",
+  "total_verses": 4,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-altawhid.html",
+      "title": "التوحيد",
+      "range": "1-4",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "أحدية الله وصمديته",
+          "range": "1-4"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": 101,
+  "name_ar": "القارعة",
+  "type": "مكية",
+  "total_verses": 11,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alqaria.html",
+      "title": "القارعة",
+      "range": "1-11",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "هول القارعة",
+          "range": "1-5"
+        },
+        {
+          "title": "الموازين والمصير",
+          "range": "6-11"
+        }
+      ]
+    }
+  ]
+}

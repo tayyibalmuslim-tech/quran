@@ -1,0 +1,28 @@
+{
+  "id": 104,
+  "name_ar": "الهمزة",
+  "type": "مكية",
+  "total_verses": 9,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alhumaza.html",
+      "title": "الهمزة اللمزة",
+      "range": "1-9",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "الهماز اللماز الجامع للمال",
+          "range": "1-3"
+        },
+        {
+          "title": "الحطمة",
+          "range": "4-9"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": 100,
+  "name_ar": "العاديات",
+  "type": "مكية",
+  "total_verses": 11,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-kunud-alinsan.html",
+      "title": "جحود الإنسان",
+      "range": "1-11",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "القسم بخيل المجاهدين",
+          "range": "1-5"
+        },
+        {
+          "title": "كنود الإنسان وحبه للمال",
+          "range": "6-11"
+        }
+      ]
+    }
+  ]
+}

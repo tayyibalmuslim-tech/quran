@@ -1,0 +1,24 @@
+{
+  "id": 109,
+  "name_ar": "الكافرون",
+  "type": "مكية",
+  "total_verses": 6,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-albaraa.html",
+      "title": "البراءة من الشرك",
+      "range": "1-6",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "المفاصلة في العبادة",
+          "range": "1-6"
+        }
+      ]
+    }
+  ]
+}

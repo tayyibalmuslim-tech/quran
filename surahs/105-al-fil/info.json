@@ -1,0 +1,24 @@
+{
+  "id": 105,
+  "name_ar": "الفيل",
+  "type": "مكية",
+  "total_verses": 5,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-ashab-alfil.html",
+      "title": "أصحاب الفيل",
+      "range": "1-5",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "إهلاك أصحاب الفيل",
+          "range": "1-5"
+        }
+      ]
+    }
+  ]
+}
