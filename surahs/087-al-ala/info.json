@@ -1,0 +1,44 @@
+{
+  "id": 87,
+  "name_ar": "الأعلى",
+  "type": "مكية",
+  "total_verses": 19,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-tasbih-alrabb.html",
+      "title": "تسبيح الرب ونعمه",
+      "range": "1-8",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "سبح اسم ربك الأعلى",
+          "range": "1-5"
+        },
+        {
+          "title": "إقراء النبي وتيسيره لليسرى",
+          "range": "6-8"
+        }
+      ]
+    },
+    {
+      "file": "02-aldhikra-waltazkiya.html",
+      "title": "التذكير والتزكية",
+      "range": "9-19",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "التذكير ومن ينتفع به",
+          "range": "9-13"
+        },
+        {
+          "title": "فلاح من تزكى وإيثار الدنيا",
+          "range": "14-19"
+        }
+      ]
+    }
+  ]
+}

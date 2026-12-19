@@ -662,35 +662,40 @@
   "name_ar": "البروج",
   "name_translit": "Al-Buruj",
   "type": "مكية",
-  "total_verses": 22
+  "total_verses": 22,
+  "folder": "surahs/085-al-buruj"
  },
  {
   "id": 86,
   "name_ar": "الطارق",
   "name_translit": "At-Tariq",
   "type": "مكية",
-  "total_verses": 17
+  "total_verses": 17,
+  "folder": "surahs/086-at-tariq"
  },
  {
   "id": 87,
   "name_ar": "الأعلى",
   "name_translit": "Al-A'la",
   "type": "مكية",
-  "total_verses": 19
+  "total_verses": 19,
+  "folder": "surahs/087-al-ala"
  },
  {
   "id": 88,
   "name_ar": "الغاشية",
   "name_translit": "Al-Ghashiyah",
   "type": "مكية",
-  "total_verses": 26
+  "total_verses": 26,
+  "folder": "surahs/088-al-ghashiya"
  },
  {
   "id": 89,
   "name_ar": "الفجر",
   "name_translit": "Al-Fajr",
   "type": "مكية",
-  "total_verses": 30
+  "total_verses": 30,
+  "folder": "surahs/089-al-fajr"
  },
  {
   "id": 90,

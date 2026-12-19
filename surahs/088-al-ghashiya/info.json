@@ -1,0 +1,44 @@
+{
+  "id": 88,
+  "name_ar": "الغاشية",
+  "type": "مكية",
+  "total_verses": 26,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-ahl-alnar-waljanna.html",
+      "title": "أهل النار وأهل الجنة",
+      "range": "1-16",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "الغاشية والوجوه الخاشعة",
+          "range": "1-7"
+        },
+        {
+          "title": "الوجوه الناعمة",
+          "range": "8-16"
+        }
+      ]
+    },
+    {
+      "file": "02-dalail-alqudra.html",
+      "title": "دلائل القدرة والتذكير",
+      "range": "17-26",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "النظر في الإبل والسماء والجبال والأرض",
+          "range": "17-20"
+        },
+        {
+          "title": "التذكير والإياب والحساب",
+          "range": "21-26"
+        }
+      ]
+    }
+  ]
+}
