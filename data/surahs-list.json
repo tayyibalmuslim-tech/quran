@@ -319,14 +319,16 @@
   "name_ar": "الشورى",
   "name_translit": "Ash-Shuraa",
   "type": "مكية",
-  "total_verses": 53
+  "total_verses": 53,
+  "folder": "surahs/042-ash-shura"
  },
  {
   "id": 43,
   "name_ar": "الزخرف",
   "name_translit": "Az-Zukhruf",
   "type": "مكية",
-  "total_verses": 89
+  "total_verses": 89,
+  "folder": "surahs/043-az-zukhruf"
  },
  {
   "id": 44,

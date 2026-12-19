@@ -1,0 +1,76 @@
+{
+  "id": 42,
+  "name_ar": "الشورى",
+  "type": "مكية",
+  "total_verses": 53,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alwahy-wawahdat-aldin.html",
+      "title": "الوحي ووحدة الدين",
+      "range": "1-16",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "الوحي وعظمة الله وإنذار أم القرى",
+          "range": "1-9"
+        },
+        {
+          "title": "وحدة الدين والأمر بالاستقامة",
+          "range": "10-16"
+        }
+      ]
+    },
+    {
+      "file": "02-alsaa-walrizq-waltawba.html",
+      "title": "الساعة والرزق والتوبة",
+      "range": "17-29",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "الكتاب والميزان وحرث الآخرة",
+          "range": "17-23"
+        },
+        {
+          "title": "التوبة وبسط الرزق والآيات",
+          "range": "24-29"
+        }
+      ]
+    },
+    {
+      "file": "03-sifat-almuminin.html",
+      "title": "صفات المؤمنين",
+      "range": "30-43",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "المصائب والسفن",
+          "range": "30-35"
+        },
+        {
+          "title": "صفات المؤمنين والعفو والانتصار",
+          "range": "36-43"
+        }
+      ]
+    },
+    {
+      "file": "04-masir-alzalimin-walwahy.html",
+      "title": "مصير الظالمين والوحي",
+      "range": "44-53",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "حال الظالمين والاستجابة لله",
+          "range": "44-48"
+        },
+        {
+          "title": "هبة الذرية وطرق الوحي",
+          "range": "49-53"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": 43,
+  "name_ar": "الزخرف",
+  "type": "مكية",
+  "total_verses": 89,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alquran-wanaim-allah.html",
+      "title": "القرآن ونعم الله وافتراءات المشركين",
+      "range": "1-25",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "القرآن العربي ومصير المستهزئين",
+          "range": "1-8"
+        },
+        {
+          "title": "الخلق ودعاء الركوب",
+          "range": "9-14"
+        },
+        {
+          "title": "نسبة البنات والتقليد",
+          "range": "15-25"
+        }
+      ]
+    },
+    {
+      "file": "02-ibrahim-waqiyam-aldunya.html",
+      "title": "إبراهيم ومتاع الدنيا",
+      "range": "26-45",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "كلمة إبراهيم وقسمة الرحمة وزخرف الدنيا",
+          "range": "26-35"
+        },
+        {
+          "title": "قرين الشيطان وتسلية النبي",
+          "range": "36-45"
+        }
+      ]
+    },
+    {
+      "file": "03-musa-wafiraun.html",
+      "title": "موسى وفرعون",
+      "range": "46-56",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "موسى وفرعون",
+          "range": "46-56"
+        }
+      ]
+    },
+    {
+      "file": "04-isa-walsaa.html",
+      "title": "عيسى والساعة والجزاء",
+      "range": "57-80",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "مثل ابن مريم",
+          "range": "57-66"
+        },
+        {
+          "title": "الأخلاء وأهل الجنة",
+          "range": "67-73"
+        },
+        {
+          "title": "أهل النار",
+          "range": "74-80"
+        }
+      ]
+    },
+    {
+      "file": "05-altawhid-walkhitam.html",
+      "title": "التوحيد والختام",
+      "range": "81-89",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "التوحيد والختام",
+          "range": "81-89"
+        }
+      ]
+    }
+  ]
+}
