@@ -655,7 +655,8 @@
   "name_ar": "الإنشقاق",
   "name_translit": "Al-Inshiqaq",
   "type": "مكية",
-  "total_verses": 25
+  "total_verses": 25,
+  "folder": "surahs/084-al-inshiqaq"
  },
  {
   "id": 85,
