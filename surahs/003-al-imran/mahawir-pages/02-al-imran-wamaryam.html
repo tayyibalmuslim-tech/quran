@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آل عمران ومريم وعيسى — سورة آل عمران</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Tajawal:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4EFE4;
+    --ink:#2B2620;
+    --ink-soft:#6B6355;
+    --gold:#A8863B;
+    --gold-deep:#7C6329;
+    --line:#D9CFB8;
+    --card:#FBF8F1;
+    --mahwar-bg:#EEEDFE;
+    --mahwar-text:#3C3489;
+    --verse-green:#2E7D4F;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Tajawal', sans-serif;
+    min-height:100vh;
+  }
+  .top-nav{
+    padding:16px 24px;
+    border-bottom:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .nav-links{ display:flex; gap:16px; font-size:14px; }
+  .nav-links a{ color:var(--gold-deep); text-decoration:none; }
+  .nav-links a:hover{ text-decoration:underline; }
+  header{
+    text-align:center;
+    padding:36px 20px 24px;
+  }
+  .mahwar-badge{
+    display:inline-block;
+    background:var(--mahwar-bg);
+    color:var(--mahwar-text);
+    font-size:13px;
+    padding:5px 14px;
+    border-radius:20px;
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:'Amiri', serif;
+    font-size:34px;
+    font-weight:700;
+    color:var(--gold-deep);
+  }
+  .range{
+    margin-top:8px;
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  main{
+    max-width:760px;
+    margin:0 auto;
+    padding:12px 20px 80px;
+  }
+  .sub-block{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    margin-bottom:20px;
+    padding:22px 24px;
+  }
+  .sub-header{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:12px;
+    margin-bottom:16px;
+  }
+  .sub-title{
+    font-family:'Amiri', serif;
+    font-size:21px;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .sub-range{
+    font-size:12px;
+    color:var(--gold-deep);
+    background:rgba(168,134,59,0.12);
+    padding:4px 10px;
+    border-radius:20px;
+  }
+  .field{ margin-bottom:14px; }
+  .field:last-child{ margin-bottom:0; }
+  .field-label{
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-bottom:5px;
+    font-weight:500;
+  }
+  .field-value{
+    font-size:15px;
+    line-height:1.9;
+    color:var(--ink);
+    white-space:pre-line;
+  }
+  .field-value.empty{
+    color:#B3A98F;
+    font-style:italic;
+    font-size:13px;
+  }
+  .info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
+    gap:10px;
+    margin-bottom:20px;
+  }
+  .info-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px;
+    text-align:center;
+  }
+  .info-card .info-label{ font-size:12px; color:var(--ink-soft); margin-bottom:6px; }
+  .info-card .info-value{ font-family:'Amiri', serif; font-size:19px; font-weight:700; color:var(--gold-deep); }
+  .hadith-box{
+    background:var(--mahwar-bg);
+    border-right:3px solid var(--mahwar-text);
+    border-radius:8px;
+    padding:14px 16px;
+    margin-bottom:10px;
+    font-size:14.5px;
+    line-height:1.9;
+  }
+  .hadith-box .hadith-text{ font-family:'Amiri', serif; font-size:16px; color:var(--ink); }
+  .hadith-box .hadith-source{ margin-top:6px; font-size:12px; color:var(--ink-soft); }
+  .verses-text{
+    font-family:'Amiri', serif;
+    font-size:19px;
+    line-height:2.6;
+    color:var(--verse-green);
+  }
+  .ayah-num{
+    font-size:14px;
+    color:var(--gold-deep);
+    font-family:'Tajawal', sans-serif;
+  }
+  .wq{
+    position:relative;
+    cursor:pointer;
+    border-bottom:1px dashed rgba(168,134,59,.8);
+  }
+  .wq:hover, .wq.on{ background:rgba(168,134,59,.16); border-radius:4px; }
+  .wq::after{
+    content:attr(data-m);
+    position:absolute; bottom:100%; left:50%; transform:translateX(-50%);
+    margin-bottom:9px; width:max-content; max-width:min(280px, 78vw);
+    background:var(--ink); color:#FBF8F1;
+    font-family:'Tajawal', sans-serif; font-size:13px; font-weight:400;
+    line-height:1.75; white-space:normal; text-align:center;
+    padding:8px 11px; border-radius:9px;
+    box-shadow:0 6px 20px rgba(0,0,0,.24);
+    opacity:0; visibility:hidden; transition:opacity .15s ease;
+    pointer-events:none; z-index:60;
+  }
+  .wq::before{
+    content:''; position:absolute; bottom:100%; left:50%; transform:translateX(-50%);
+    margin-bottom:3px; border:6px solid transparent; border-top-color:var(--ink);
+    opacity:0; visibility:hidden; transition:opacity .15s ease;
+    pointer-events:none; z-index:60;
+  }
+  .wq:hover::after, .wq:hover::before,
+  .wq.on::after, .wq.on::before{ opacity:1; visibility:visible; }
+  .wq.flip-start::after{ left:0; transform:none; }
+  .wq.flip-end::after{ left:auto; right:0; transform:none; }
+
+  /* ↓↓↓ نمط قديم (glossary) — للسور المبنية قبل اعتماد معيار البقرة فقط، لا يُستخدم في الملفات الجديدة ↓↓↓ */
+  .glossary{ display:flex; flex-direction:column; gap:8px; }
+  .glossary-item{ display:flex; gap:8px; font-size:14px; line-height:1.8; flex-wrap:wrap; }
+  .glossary-word{
+    font-family:'Amiri', serif;
+    font-weight:700;
+    color:var(--verse-green);
+    flex-shrink:0;
+    white-space:nowrap;
+  }
+  .glossary-meaning{ color:var(--ink); }
+  .ayah-note-block{ margin-bottom:18px; padding-bottom:14px; border-bottom:1px dashed var(--line); }
+  .ayah-note-block:last-child{ border-bottom:none; margin-bottom:0; padding-bottom:0; }
+  .tafsir-ayah{
+    display:block;
+    font-family:'Amiri', serif;
+    font-size:17px;
+    color:var(--verse-green);
+    margin:16px 0 6px;
+    line-height:2;
+    position:sticky;
+    top:0;
+    z-index:5;
+    background:var(--card);
+    padding:10px 4px 8px;
+    box-shadow:0 4px 8px -4px rgba(43,38,32,0.12);
+  }
+  .tafsir-ayah:first-child{ margin-top:0; }
+  .tafsir-text{
+    font-size:14.5px;
+    line-height:1.9;
+    color:var(--ink);
+    margin-bottom:8px;
+  }
+  footer{
+    text-align:center;
+    padding:24px;
+    color:var(--ink-soft);
+    font-size:12px;
+    border-top:1px solid var(--line);
+  }
+</style>
+<link rel="stylesheet" href="../../../assets/tadabbur.css">
+<script src="../../../assets/quran-data.js"></script>
+<script type="module" src="../../../assets/firebase-sync.js"></script>
+<script defer src="../../../assets/tadabbur-engine.js"></script>
+<script defer src="../../../assets/tadabbur-toc.js"></script>
+</head>
+<body data-surah="3" data-mahwar="02-al-imran-wamaryam">
+<div style="background:#FFF3CD;border-bottom:2px solid #E0A800;color:#664D03;padding:10px 16px;font-family:Tahoma,sans-serif;font-size:13.5px;line-height:1.7;text-align:center;direction:rtl" role="note">⚠️ <strong>تنبيه:</strong> هذا المحتوى تم إعداده بمساعدة الذكاء الاصطناعي وقد يحتوي على أخطاء في الشرح والتحليل، يُرجى المراجعة والتحقق خاصة في المسائل الشرعية.</div>
+<div class="top-nav">
+<a href="../../../index.html" class="nav-links"><span>← كل السور</span></a>
+<div class="nav-links"><a href="../../../surah.html?id=3">سورة آل عمران</a></div>
+</div>
+<header><span class="mahwar-badge">المحور ٢ من ٨</span><h1>آل عمران ومريم وعيسى</h1><p class="range">الآيات ٣٣–٦٣</p></header>
+<main>
+<section class="sub-block" id="section-33-37">
+<div class="sub-header"><span class="sub-title">اصطفاء آل عمران ونذر امرأة عمران</span><span class="sub-range">٣٣–٣٧</span></div>
+<div class="field"><div class="field-label">نص الآيات — المس الكلمة المسطرة لمعناها</div><div class="field-value verses-text">﴿۞إِنَّ ٱللَّهَ <span class="wq" data-m="اختار.">ٱصۡطَفَىٰٓ</span> <span class="wq" data-m="أبا البشر عليه السلام.">ءَادَمَ</span> <span class="wq" data-m="ونوحا عليه السلام.">وَنُوحࣰا</span> <span class="wq" data-m="وذرية إبراهيم من الأنبياء.">وَءَالَ إِبۡرَٰهِيمَ</span> <span class="wq" data-m="وآل عمران ومنهم مريم وعيسى.">وَءَالَ عِمۡرَٰنَ</span> عَلَى <span class="wq" data-m="أهل زمانهم.">ٱلۡعَٰلَمِينَ</span> <span class="ayah-num">(٣٣)</span> <span class="wq" data-m="نسلا.">ذُرِّيَّةَۢ</span> <span class="wq" data-m="متناسلين ومتشابهين في الدين.">بَعۡضُهَا مِنۢ بَعۡضࣲ</span>ۗ وَٱللَّهُ <span class="wq" data-m="سميع لأقوال عباده.">سَمِيعٌ</span> <span class="wq" data-m="عليم بأحوالهم.">عَلِيمٌ</span> <span class="ayah-num">(٣٤)</span> إِذۡ قَالَتِ <span class="wq" data-m="زوجة عمران أم مريم.">ٱمۡرَأَتُ عِمۡرَٰنَ</span> رَبِّ إِنِّي <span class="wq" data-m="جعلت لك على نفسي.">نَذَرۡتُ لَكَ</span> <span class="wq" data-m="الحمل الذي في بطني.">مَا فِي بَطۡنِي</span> <span class="wq" data-m="خالصا لعبادتك وخدمة بيتك.">مُحَرَّرࣰا</span> <span class="wq" data-m="فاقبل مني نذري.">فَتَقَبَّلۡ مِنِّيٓ</span>ۖ إِنَّكَ أَنتَ <span class="wq" data-m="السميع لدعائي.">ٱلسَّمِيعُ</span> <span class="wq" data-m="العليم بنيتي.">ٱلۡعَلِيمُ</span> <span class="ayah-num">(٣٥)</span> فَلَمَّا <span class="wq" data-m="ولدتها.">وَضَعَتۡهَا</span> قَالَتۡ رَبِّ إِنِّي <span class="wq" data-m="ولدتها.">وَضَعۡتُهَآ</span> <span class="wq" data-m="بنتا.">أُنثَىٰ</span> وَٱللَّهُ <span class="wq" data-m="أعلم بالمولودة وشأنها.">أَعۡلَمُ بِمَا وَضَعَتۡ</span> <span class="wq" data-m="وليس الذكر في خدمة البيت كالأنثى.">وَلَيۡسَ ٱلذَّكَرُ كَٱلۡأُنثَىٰ</span>ۖ وَإِنِّي <span class="wq" data-m="جعلت اسمها.">سَمَّيۡتُهَا</span> مَرۡيَمَ وَإِنِّيٓ <span class="wq" data-m="أحصنها وأجيرها.">أُعِيذُهَا</span> بِكَ <span class="wq" data-m="ونسلها.">وَذُرِّيَّتَهَا</span> مِنَ <span class="wq" data-m="الشيطان المطرود من رحمة الله.">ٱلشَّيۡطَٰنِ ٱلرَّجِيمِ</span> <span class="ayah-num">(٣٦)</span> <span class="wq" data-m="فرضيها وقبلها.">فَتَقَبَّلَهَا</span> رَبُّهَا <span class="wq" data-m="قبولا حسنا.">بِقَبُولٍ حَسَنࣲ</span> <span class="wq" data-m="ورباها تربية حسنة.">وَأَنۢبَتَهَا نَبَاتًا حَسَنࣰا</span> <span class="wq" data-m="وجعل كافلها والقائم بأمرها.">وَكَفَّلَهَا</span> زَكَرِيَّاۖ كُلَّمَا <span class="wq" data-m="زارها.">دَخَلَ عَلَيۡهَا</span> زَكَرِيَّا <span class="wq" data-m="مكان العبادة.">ٱلۡمِحۡرَابَ</span> <span class="wq" data-m="رأى.">وَجَدَ</span> عِندَهَا <span class="wq" data-m="طعاما.">رِزۡقࣰا</span>ۖ قَالَ يَٰمَرۡيَمُ <span class="wq" data-m="من أين لك هذا.">أَنَّىٰ لَكِ هَٰذَا</span>ۖ قَالَتۡ هُوَ مِنۡ عِندِ ٱللَّهِۖ إِنَّ ٱللَّهَ <span class="wq" data-m="يعطي.">يَرۡزُقُ</span> مَن يَشَآءُ <span class="wq" data-m="بلا عد ولا تقدير من العباد.">بِغَيۡرِ حِسَابٍ</span> <span class="ayah-num">(٣٧)</span>﴾</div></div>
+<div class="field"><div class="field-label">التدبر</div><div class="field-value"><div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tadabbur-3-33-37">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب تدبرك..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div></div>
+<div class="field"><div class="field-label">المعنى التفصيلي</div><div class="field-value">
+<div class="ayah-note-block" data-note-group="tafsir-3-33"><span class="tafsir-ayah">۞إِنَّ ٱللَّهَ ٱصۡطَفَىٰٓ ءَادَمَ وَنُوحࣰا وَءَالَ إِبۡرَٰهِيمَ وَءَالَ عِمۡرَٰنَ عَلَى ٱلۡعَٰلَمِينَ (٣٣)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-33">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-34"><span class="tafsir-ayah">ذُرِّيَّةَۢ بَعۡضُهَا مِنۢ بَعۡضࣲۗ وَٱللَّهُ سَمِيعٌ عَلِيمٌ (٣٤)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-34">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-35"><span class="tafsir-ayah">إِذۡ قَالَتِ ٱمۡرَأَتُ عِمۡرَٰنَ رَبِّ إِنِّي نَذَرۡتُ لَكَ مَا فِي بَطۡنِي مُحَرَّرࣰا فَتَقَبَّلۡ مِنِّيٓۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلۡعَلِيمُ (٣٥)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-35">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-36"><span class="tafsir-ayah">فَلَمَّا وَضَعَتۡهَا قَالَتۡ رَبِّ إِنِّي وَضَعۡتُهَآ أُنثَىٰ وَٱللَّهُ أَعۡلَمُ بِمَا وَضَعَتۡ وَلَيۡسَ ٱلذَّكَرُ كَٱلۡأُنثَىٰۖ وَإِنِّي سَمَّيۡتُهَا مَرۡيَمَ وَإِنِّيٓ أُعِيذُهَا بِكَ وَذُرِّيَّتَهَا مِنَ ٱلشَّيۡطَٰنِ ٱلرَّجِيمِ (٣٦)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-36">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-37"><span class="tafsir-ayah">فَتَقَبَّلَهَا رَبُّهَا بِقَبُولٍ حَسَنࣲ وَأَنۢبَتَهَا نَبَاتًا حَسَنࣰا وَكَفَّلَهَا زَكَرِيَّاۖ كُلَّمَا دَخَلَ عَلَيۡهَا زَكَرِيَّا ٱلۡمِحۡرَابَ وَجَدَ عِندَهَا رِزۡقࣰاۖ قَالَ يَٰمَرۡيَمُ أَنَّىٰ لَكِ هَٰذَاۖ قَالَتۡ هُوَ مِنۡ عِندِ ٱللَّهِۖ إِنَّ ٱللَّهَ يَرۡزُقُ مَن يَشَآءُ بِغَيۡرِ حِسَابٍ (٣٧)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-37">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+</div></div>
+</section>
+<section class="sub-block" id="section-38-41">
+<div class="sub-header"><span class="sub-title">دعاء زكريا والبشارة بيحيى</span><span class="sub-range">٣٨–٤١</span></div>
+<div class="field"><div class="field-label">نص الآيات — المس الكلمة المسطرة لمعناها</div><div class="field-value verses-text">﴿<span class="wq" data-m="في ذلك الوقت والمكان.">هُنَالِكَ</span> <span class="wq" data-m="سأل.">دَعَا</span> زَكَرِيَّا رَبَّهُۥۖ قَالَ رَبِّ <span class="wq" data-m="أعطني.">هَبۡ لِي</span> <span class="wq" data-m="من عندك.">مِن لَّدُنكَ</span> <span class="wq" data-m="ولدا صالحا مباركا.">ذُرِّيَّةࣰ طَيِّبَةً</span>ۖ إِنَّكَ <span class="wq" data-m="مجيب الدعاء.">سَمِيعُ ٱلدُّعَآءِ</span> <span class="ayah-num">(٣٨)</span> <span class="wq" data-m="فخاطبته.">فَنَادَتۡهُ</span> ٱلۡمَلَـٰٓئِكَةُ وَهُوَ <span class="wq" data-m="واقف في صلاته.">قَآئِمࣱ يُصَلِّي</span> فِي <span class="wq" data-m="موضع العبادة.">ٱلۡمِحۡرَابِ</span> أَنَّ ٱللَّهَ <span class="wq" data-m="يخبرك بما يسرك.">يُبَشِّرُكَ</span> <span class="wq" data-m="بولد اسمه يحيى.">بِيَحۡيَىٰ</span> <span class="wq" data-m="مؤمنا.">مُصَدِّقَۢا</span> <span class="wq" data-m="بعيسى ابن مريم الذي خلق بكلمة كن.">بِكَلِمَةࣲ مِّنَ ٱللَّهِ</span> <span class="wq" data-m="وشريفا في قومه.">وَسَيِّدࣰا</span> <span class="wq" data-m="ومانعا نفسه من الشهوات.">وَحَصُورࣰا</span> <span class="wq" data-m="ونبيا يوحى إليه.">وَنَبِيࣰّا</span> مِّنَ <span class="wq" data-m="الصالحين القائمين بحق الله.">ٱلصَّـٰلِحِينَ</span> <span class="ayah-num">(٣٩)</span> قَالَ رَبِّ <span class="wq" data-m="كيف يكون لي.">أَنَّىٰ يَكُونُ لِي</span> <span class="wq" data-m="ولد.">غُلَٰمࣱ</span> وَقَدۡ <span class="wq" data-m="أدركتني الشيخوخة.">بَلَغَنِيَ ٱلۡكِبَرُ</span> وَٱمۡرَأَتِي <span class="wq" data-m="عقيم لا تلد.">عَاقِرࣱ</span>ۖ قَالَ <span class="wq" data-m="هكذا.">كَذَٰلِكَ</span> ٱللَّهُ <span class="wq" data-m="يصنع ما يريد.">يَفۡعَلُ مَا يَشَآءُ</span> <span class="ayah-num">(٤٠)</span> قَالَ رَبِّ ٱجۡعَل لِّيٓ <span class="wq" data-m="علامة على حمل امرأتي.">ءَايَةࣰ</span>ۖ قَالَ <span class="wq" data-m="علامتك.">ءَايَتُكَ</span> <span class="wq" data-m="ألا تقدر على كلام الناس.">أَلَّا تُكَلِّمَ ٱلنَّاسَ</span> <span class="wq" data-m="ثلاثة أيام بلياليها.">ثَلَٰثَةَ أَيَّامٍ</span> إِلَّا <span class="wq" data-m="إشارة.">رَمۡزࣰا</span>ۗ <span class="wq" data-m="وأكثر من ذكر ربك.">وَٱذۡكُر رَّبَّكَ</span> كَثِيرࣰا <span class="wq" data-m="ونزه الله وصل.">وَسَبِّحۡ</span> <span class="wq" data-m="في آخر النهار.">بِٱلۡعَشِيِّ</span> <span class="wq" data-m="وفي أوله.">وَٱلۡإِبۡكَٰرِ</span> <span class="ayah-num">(٤١)</span>﴾</div></div>
+<div class="field"><div class="field-label">التدبر</div><div class="field-value"><div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tadabbur-3-38-41">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب تدبرك..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div></div>
+<div class="field"><div class="field-label">المعنى التفصيلي</div><div class="field-value">
+<div class="ayah-note-block" data-note-group="tafsir-3-38"><span class="tafsir-ayah">هُنَالِكَ دَعَا زَكَرِيَّا رَبَّهُۥۖ قَالَ رَبِّ هَبۡ لِي مِن لَّدُنكَ ذُرِّيَّةࣰ طَيِّبَةًۖ إِنَّكَ سَمِيعُ ٱلدُّعَآءِ (٣٨)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-38">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-39"><span class="tafsir-ayah">فَنَادَتۡهُ ٱلۡمَلَـٰٓئِكَةُ وَهُوَ قَآئِمࣱ يُصَلِّي فِي ٱلۡمِحۡرَابِ أَنَّ ٱللَّهَ يُبَشِّرُكَ بِيَحۡيَىٰ مُصَدِّقَۢا بِكَلِمَةࣲ مِّنَ ٱللَّهِ وَسَيِّدࣰا وَحَصُورࣰا وَنَبِيࣰّا مِّنَ ٱلصَّـٰلِحِينَ (٣٩)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-39">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-40"><span class="tafsir-ayah">قَالَ رَبِّ أَنَّىٰ يَكُونُ لِي غُلَٰمࣱ وَقَدۡ بَلَغَنِيَ ٱلۡكِبَرُ وَٱمۡرَأَتِي عَاقِرࣱۖ قَالَ كَذَٰلِكَ ٱللَّهُ يَفۡعَلُ مَا يَشَآءُ (٤٠)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-40">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-41"><span class="tafsir-ayah">قَالَ رَبِّ ٱجۡعَل لِّيٓ ءَايَةࣰۖ قَالَ ءَايَتُكَ أَلَّا تُكَلِّمَ ٱلنَّاسَ ثَلَٰثَةَ أَيَّامٍ إِلَّا رَمۡزࣰاۗ وَٱذۡكُر رَّبَّكَ كَثِيرࣰا وَسَبِّحۡ بِٱلۡعَشِيِّ وَٱلۡإِبۡكَٰرِ (٤١)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-41">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+</div></div>
+</section>
+<section class="sub-block" id="section-42-51">
+<div class="sub-header"><span class="sub-title">اصطفاء مريم والبشارة بعيسى ومعجزاته</span><span class="sub-range">٤٢–٥١</span></div>
+<div class="field"><div class="field-label">نص الآيات — المس الكلمة المسطرة لمعناها</div><div class="field-value verses-text">﴿وَإِذۡ قَالَتِ ٱلۡمَلَـٰٓئِكَةُ يَٰمَرۡيَمُ إِنَّ ٱللَّهَ <span class="wq" data-m="اختارك.">ٱصۡطَفَىٰكِ</span> <span class="wq" data-m="ونزهك من الأدناس.">وَطَهَّرَكِ</span> وَٱصۡطَفَىٰكِ عَلَىٰ <span class="wq" data-m="نساء زمانك.">نِسَآءِ ٱلۡعَٰلَمِينَ</span> <span class="ayah-num">(٤٢)</span> يَٰمَرۡيَمُ <span class="wq" data-m="داومي على طاعة ربك.">ٱقۡنُتِي لِرَبِّكِ</span> <span class="wq" data-m="وصلي.">وَٱسۡجُدِي</span> <span class="wq" data-m="واخضعي في الصلاة.">وَٱرۡكَعِي</span> مَعَ <span class="wq" data-m="المصلين.">ٱلرَّـٰكِعِينَ</span> <span class="ayah-num">(٤٣)</span> <span class="wq" data-m="ذلك المذكور.">ذَٰلِكَ</span> مِنۡ <span class="wq" data-m="أخبار ما غاب عنك.">أَنۢبَآءِ ٱلۡغَيۡبِ</span> <span class="wq" data-m="نعلمكه بالوحي.">نُوحِيهِ إِلَيۡكَ</span>ۚ وَمَا كُنتَ <span class="wq" data-m="عندهم.">لَدَيۡهِمۡ</span> إِذۡ <span class="wq" data-m="يقترعون بأقلامهم.">يُلۡقُونَ أَقۡلَٰمَهُمۡ</span> أَيُّهُمۡ <span class="wq" data-m="يتولى رعاية.">يَكۡفُلُ</span> مَرۡيَمَ وَمَا كُنتَ <span class="wq" data-m="عندهم.">لَدَيۡهِمۡ</span> إِذۡ <span class="wq" data-m="يتنازعون في كفالتها.">يَخۡتَصِمُونَ</span> <span class="ayah-num">(٤٤)</span> إِذۡ قَالَتِ ٱلۡمَلَـٰٓئِكَةُ يَٰمَرۡيَمُ إِنَّ ٱللَّهَ <span class="wq" data-m="يخبرك بما يسرك.">يُبَشِّرُكِ</span> <span class="wq" data-m="بولد يكون بكلمة كن.">بِكَلِمَةࣲ مِّنۡهُ</span> ٱسۡمُهُ <span class="wq" data-m="لقب عيسى عليه السلام.">ٱلۡمَسِيحُ</span> <span class="wq" data-m="عيسى المنسوب إلى أمه مريم.">عِيسَى ٱبۡنُ مَرۡيَمَ</span> <span class="wq" data-m="ذا جاه وقدر.">وَجِيهࣰا</span> فِي <span class="wq" data-m="الحياة الدنيا.">ٱلدُّنۡيَا</span> <span class="wq" data-m="والدار الآخرة.">وَٱلۡأٓخِرَةِ</span> وَمِنَ <span class="wq" data-m="المقربين إلى الله.">ٱلۡمُقَرَّبِينَ</span> <span class="ayah-num">(٤٥)</span> <span class="wq" data-m="ويخاطب.">وَيُكَلِّمُ</span> ٱلنَّاسَ فِي <span class="wq" data-m="مضجع الصبي في رضاعه.">ٱلۡمَهۡدِ</span> <span class="wq" data-m="وفي سن الكهولة.">وَكَهۡلࣰا</span> وَمِنَ ٱلصَّـٰلِحِينَ <span class="ayah-num">(٤٦)</span> قَالَتۡ رَبِّ أَنَّىٰ يَكُونُ لِي وَلَدࣱ وَلَمۡ <span class="wq" data-m="يقربني رجل بزواج ولا غيره.">يَمۡسَسۡنِي بَشَرࣱ</span>ۖ قَالَ كَذَٰلِكِ ٱللَّهُ <span class="wq" data-m="يوجد.">يَخۡلُقُ</span> مَا يَشَآءُۚ إِذَا <span class="wq" data-m="أراد شيئا.">قَضَىٰٓ أَمۡرࣰا</span> فَإِنَّمَا يَقُولُ لَهُۥ <span class="wq" data-m="كن فيوجد.">كُن فَيَكُونُ</span> <span class="ayah-num">(٤٧)</span> <span class="wq" data-m="ويعلم عيسى.">وَيُعَلِّمُهُ</span> <span class="wq" data-m="الكتابة.">ٱلۡكِتَٰبَ</span> <span class="wq" data-m="والفقه والسداد.">وَٱلۡحِكۡمَةَ</span> <span class="wq" data-m="والكتاب المنزل على موسى.">وَٱلتَّوۡرَىٰةَ</span> <span class="wq" data-m="والكتاب المنزل عليه.">وَٱلۡإِنجِيلَ</span> <span class="ayah-num">(٤٨)</span> <span class="wq" data-m="ويجعله رسولا.">وَرَسُولًا</span> إِلَىٰ <span class="wq" data-m="ذرية يعقوب.">بَنِيٓ إِسۡرَـٰٓءِيلَ</span> أَنِّي قَدۡ <span class="wq" data-m="أتيتكم.">جِئۡتُكُم</span> <span class="wq" data-m="بعلامة على صدقي.">بِـَٔايَةࣲ</span> مِّن رَّبِّكُمۡ أَنِّيٓ <span class="wq" data-m="أصور.">أَخۡلُقُ</span> لَكُم مِّنَ ٱلطِّينِ <span class="wq" data-m="مثل صورة الطير.">كَهَيۡـَٔةِ ٱلطَّيۡرِ</span> <span class="wq" data-m="فأنفخ في ذلك المصور.">فَأَنفُخُ فِيهِ</span> فَيَكُونُ <span class="wq" data-m="طيرا حيا.">طَيۡرَۢا</span> <span class="wq" data-m="بأمر الله وقدرته.">بِإِذۡنِ ٱللَّهِ</span>ۖ <span class="wq" data-m="وأشفي.">وَأُبۡرِئُ</span> <span class="wq" data-m="الأعمى منذ ولادته.">ٱلۡأَكۡمَهَ</span> <span class="wq" data-m="والمصاب بالبرص في جلده.">وَٱلۡأَبۡرَصَ</span> <span class="wq" data-m="وأعيد الحياة للموتى.">وَأُحۡيِ ٱلۡمَوۡتَىٰ</span> <span class="wq" data-m="بأمر الله وقدرته.">بِإِذۡنِ ٱللَّهِ</span>ۖ <span class="wq" data-m="وأخبركم.">وَأُنَبِّئُكُم</span> بِمَا <span class="wq" data-m="تأكلونه.">تَأۡكُلُونَ</span> وَمَا <span class="wq" data-m="تخبئونه.">تَدَّخِرُونَ</span> فِي <span class="wq" data-m="منازلكم.">بُيُوتِكُمۡ</span>ۚ إِنَّ فِي ذَٰلِكَ <span class="wq" data-m="لعلامة.">لَأٓيَةࣰ</span> لَّكُمۡ إِن كُنتُم <span class="wq" data-m="مصدقين.">مُّؤۡمِنِينَ</span> <span class="ayah-num">(٤٩)</span> <span class="wq" data-m="وجئتكم موافقا ومؤيدا.">وَمُصَدِّقࣰا</span> <span class="wq" data-m="لما سبقني.">لِّمَا بَيۡنَ يَدَيَّ</span> مِنَ <span class="wq" data-m="الكتاب المنزل على موسى.">ٱلتَّوۡرَىٰةِ</span> <span class="wq" data-m="ولأبيح.">وَلِأُحِلَّ</span> لَكُم بَعۡضَ ٱلَّذِي <span class="wq" data-m="منع عليكم.">حُرِّمَ عَلَيۡكُمۡ</span>ۚ <span class="wq" data-m="وأتيتكم.">وَجِئۡتُكُم</span> <span class="wq" data-m="بعلامة على صدقي.">بِـَٔايَةࣲ</span> مِّن رَّبِّكُمۡ <span class="wq" data-m="فخافوا الله.">فَٱتَّقُواْ ٱللَّهَ</span> <span class="wq" data-m="وامتثلوا أمري.">وَأَطِيعُونِ</span> <span class="ayah-num">(٥٠)</span> إِنَّ ٱللَّهَ <span class="wq" data-m="خالقي وخالقكم ومالكنا جميعا.">رَبِّي وَرَبُّكُمۡ</span> <span class="wq" data-m="فأفردوه بالعبادة.">فَٱعۡبُدُوهُ</span>ۚ هَٰذَا <span class="wq" data-m="طريق قويم لا عوج فيه.">صِرَٰطࣱ مُّسۡتَقِيمࣱ</span> <span class="ayah-num">(٥١)</span>﴾</div></div>
+<div class="field"><div class="field-label">التدبر</div><div class="field-value"><div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tadabbur-3-42-51">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب تدبرك..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div></div>
+<div class="field"><div class="field-label">المعنى التفصيلي</div><div class="field-value">
+<div class="ayah-note-block" data-note-group="tafsir-3-42"><span class="tafsir-ayah">وَإِذۡ قَالَتِ ٱلۡمَلَـٰٓئِكَةُ يَٰمَرۡيَمُ إِنَّ ٱللَّهَ ٱصۡطَفَىٰكِ وَطَهَّرَكِ وَٱصۡطَفَىٰكِ عَلَىٰ نِسَآءِ ٱلۡعَٰلَمِينَ (٤٢)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-42">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-43"><span class="tafsir-ayah">يَٰمَرۡيَمُ ٱقۡنُتِي لِرَبِّكِ وَٱسۡجُدِي وَٱرۡكَعِي مَعَ ٱلرَّـٰكِعِينَ (٤٣)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-43">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-44"><span class="tafsir-ayah">ذَٰلِكَ مِنۡ أَنۢبَآءِ ٱلۡغَيۡبِ نُوحِيهِ إِلَيۡكَۚ وَمَا كُنتَ لَدَيۡهِمۡ إِذۡ يُلۡقُونَ أَقۡلَٰمَهُمۡ أَيُّهُمۡ يَكۡفُلُ مَرۡيَمَ وَمَا كُنتَ لَدَيۡهِمۡ إِذۡ يَخۡتَصِمُونَ (٤٤)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-44">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-45"><span class="tafsir-ayah">إِذۡ قَالَتِ ٱلۡمَلَـٰٓئِكَةُ يَٰمَرۡيَمُ إِنَّ ٱللَّهَ يُبَشِّرُكِ بِكَلِمَةࣲ مِّنۡهُ ٱسۡمُهُ ٱلۡمَسِيحُ عِيسَى ٱبۡنُ مَرۡيَمَ وَجِيهࣰا فِي ٱلدُّنۡيَا وَٱلۡأٓخِرَةِ وَمِنَ ٱلۡمُقَرَّبِينَ (٤٥)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-45">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-46"><span class="tafsir-ayah">وَيُكَلِّمُ ٱلنَّاسَ فِي ٱلۡمَهۡدِ وَكَهۡلࣰا وَمِنَ ٱلصَّـٰلِحِينَ (٤٦)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-46">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-47"><span class="tafsir-ayah">قَالَتۡ رَبِّ أَنَّىٰ يَكُونُ لِي وَلَدࣱ وَلَمۡ يَمۡسَسۡنِي بَشَرࣱۖ قَالَ كَذَٰلِكِ ٱللَّهُ يَخۡلُقُ مَا يَشَآءُۚ إِذَا قَضَىٰٓ أَمۡرࣰا فَإِنَّمَا يَقُولُ لَهُۥ كُن فَيَكُونُ (٤٧)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-47">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-48"><span class="tafsir-ayah">وَيُعَلِّمُهُ ٱلۡكِتَٰبَ وَٱلۡحِكۡمَةَ وَٱلتَّوۡرَىٰةَ وَٱلۡإِنجِيلَ (٤٨)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-48">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-49"><span class="tafsir-ayah">وَرَسُولًا إِلَىٰ بَنِيٓ إِسۡرَـٰٓءِيلَ أَنِّي قَدۡ جِئۡتُكُم بِـَٔايَةࣲ مِّن رَّبِّكُمۡ أَنِّيٓ أَخۡلُقُ لَكُم مِّنَ ٱلطِّينِ كَهَيۡـَٔةِ ٱلطَّيۡرِ فَأَنفُخُ فِيهِ فَيَكُونُ طَيۡرَۢا بِإِذۡنِ ٱللَّهِۖ وَأُبۡرِئُ ٱلۡأَكۡمَهَ وَٱلۡأَبۡرَصَ وَأُحۡيِ ٱلۡمَوۡتَىٰ بِإِذۡنِ ٱللَّهِۖ وَأُنَبِّئُكُم بِمَا تَأۡكُلُونَ وَمَا تَدَّخِرُونَ فِي بُيُوتِكُمۡۚ إِنَّ فِي ذَٰلِكَ لَأٓيَةࣰ لَّكُمۡ إِن كُنتُم مُّؤۡمِنِينَ (٤٩)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-49">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-50"><span class="tafsir-ayah">وَمُصَدِّقࣰا لِّمَا بَيۡنَ يَدَيَّ مِنَ ٱلتَّوۡرَىٰةِ وَلِأُحِلَّ لَكُم بَعۡضَ ٱلَّذِي حُرِّمَ عَلَيۡكُمۡۚ وَجِئۡتُكُم بِـَٔايَةࣲ مِّن رَّبِّكُمۡ فَٱتَّقُواْ ٱللَّهَ وَأَطِيعُونِ (٥٠)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-50">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-51"><span class="tafsir-ayah">إِنَّ ٱللَّهَ رَبِّي وَرَبُّكُمۡ فَٱعۡبُدُوهُۚ هَٰذَا صِرَٰطࣱ مُّسۡتَقِيمࣱ (٥١)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-51">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+</div></div>
+</section>
+<section class="sub-block" id="section-52-58">
+<div class="sub-header"><span class="sub-title">الحواريون ورفع عيسى</span><span class="sub-range">٥٢–٥٨</span></div>
+<div class="field"><div class="field-label">نص الآيات — المس الكلمة المسطرة لمعناها</div><div class="field-value verses-text">﴿۞فَلَمَّآ <span class="wq" data-m="علم وتيقن.">أَحَسَّ</span> عِيسَىٰ مِنۡهُمُ <span class="wq" data-m="إصرارهم على الجحود.">ٱلۡكُفۡرَ</span> قَالَ مَنۡ <span class="wq" data-m="أعواني.">أَنصَارِيٓ</span> إِلَى ٱللَّهِۖ قَالَ <span class="wq" data-m="أصفياء عيسى وخلصاؤه.">ٱلۡحَوَارِيُّونَ</span> نَحۡنُ <span class="wq" data-m="أعوان دين الله.">أَنصَارُ ٱللَّهِ</span> <span class="wq" data-m="صدقنا بالله.">ءَامَنَّا بِٱللَّهِ</span> <span class="wq" data-m="واشهد لنا.">وَٱشۡهَدۡ</span> بِأَنَّا <span class="wq" data-m="منقادون لله.">مُسۡلِمُونَ</span> <span class="ayah-num">(٥٢)</span> رَبَّنَآ ءَامَنَّا بِمَآ <span class="wq" data-m="أنزلت من الإنجيل.">أَنزَلۡتَ</span> <span class="wq" data-m="واقتدينا.">وَٱتَّبَعۡنَا</span> <span class="wq" data-m="رسولك عيسى.">ٱلرَّسُولَ</span> <span class="wq" data-m="فاجعلنا.">فَٱكۡتُبۡنَا</span> مَعَ <span class="wq" data-m="الذين شهدوا لك بالوحدانية ولرسلك بالصدق.">ٱلشَّـٰهِدِينَ</span> <span class="ayah-num">(٥٣)</span> <span class="wq" data-m="ودبروا لقتل عيسى خفية.">وَمَكَرُواْ</span> <span class="wq" data-m="ودبر الله لهم خفية جزاء مكرهم فرفعه وألقى شبهه على غيره.">وَمَكَرَ ٱللَّهُ</span>ۖ وَٱللَّهُ <span class="wq" data-m="أقوى المدبرين وأحكمهم.">خَيۡرُ ٱلۡمَٰكِرِينَ</span> <span class="ayah-num">(٥٤)</span> إِذۡ قَالَ ٱللَّهُ يَٰعِيسَىٰٓ إِنِّي <span class="wq" data-m="قابضك.">مُتَوَفِّيكَ</span> <span class="wq" data-m="ورافع بدنك وروحك إلي.">وَرَافِعُكَ إِلَيَّ</span> <span class="wq" data-m="ومخلصك.">وَمُطَهِّرُكَ</span> مِنَ ٱلَّذِينَ كَفَرُواْ <span class="wq" data-m="ومصير.">وَجَاعِلُ</span> ٱلَّذِينَ <span class="wq" data-m="آمنوا بك على الحق.">ٱتَّبَعُوكَ</span> <span class="wq" data-m="أعلى وأظهر حجة.">فَوۡقَ</span> ٱلَّذِينَ كَفَرُوٓاْ إِلَىٰ <span class="wq" data-m="يوم البعث.">يَوۡمِ ٱلۡقِيَٰمَةِ</span>ۖ ثُمَّ إِلَيَّ <span class="wq" data-m="رجوعكم.">مَرۡجِعُكُمۡ</span> <span class="wq" data-m="فأقضي.">فَأَحۡكُمُ</span> بَيۡنَكُمۡ فِيمَا كُنتُمۡ فِيهِ <span class="wq" data-m="تتنازعون.">تَخۡتَلِفُونَ</span> <span class="ayah-num">(٥٥)</span> فَأَمَّا ٱلَّذِينَ كَفَرُواْ <span class="wq" data-m="فأعاقبهم.">فَأُعَذِّبُهُمۡ</span> <span class="wq" data-m="عقابا قويا.">عَذَابࣰا شَدِيدࣰا</span> فِي <span class="wq" data-m="الحياة الدنيا.">ٱلدُّنۡيَا</span> <span class="wq" data-m="والدار الآخرة.">وَٱلۡأٓخِرَةِ</span> وَمَا لَهُم مِّن <span class="wq" data-m="أنصار يمنعونهم.">نَّـٰصِرِينَ</span> <span class="ayah-num">(٥٦)</span> وَأَمَّا ٱلَّذِينَ <span class="wq" data-m="صدقوا.">ءَامَنُواْ</span> <span class="wq" data-m="وعملوا الأعمال الصالحة.">وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ</span> <span class="wq" data-m="فيعطيهم كاملا.">فَيُوَفِّيهِمۡ</span> <span class="wq" data-m="ثواب أعمالهم.">أُجُورَهُمۡ</span>ۗ وَٱللَّهُ <span class="wq" data-m="يبغض المعتدين.">لَا يُحِبُّ ٱلظَّـٰلِمِينَ</span> <span class="ayah-num">(٥٧)</span> ذَٰلِكَ <span class="wq" data-m="نقرؤه.">نَتۡلُوهُ</span> عَلَيۡكَ مِنَ <span class="wq" data-m="الحجج والدلائل.">ٱلۡأٓيَٰتِ</span> <span class="wq" data-m="والقرآن المحكم.">وَٱلذِّكۡرِ ٱلۡحَكِيمِ</span> <span class="ayah-num">(٥٨)</span>﴾</div></div>
+<div class="field"><div class="field-label">التدبر</div><div class="field-value"><div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tadabbur-3-52-58">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب تدبرك..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div></div>
+<div class="field"><div class="field-label">المعنى التفصيلي</div><div class="field-value">
+<div class="ayah-note-block" data-note-group="tafsir-3-52"><span class="tafsir-ayah">۞فَلَمَّآ أَحَسَّ عِيسَىٰ مِنۡهُمُ ٱلۡكُفۡرَ قَالَ مَنۡ أَنصَارِيٓ إِلَى ٱللَّهِۖ قَالَ ٱلۡحَوَارِيُّونَ نَحۡنُ أَنصَارُ ٱللَّهِ ءَامَنَّا بِٱللَّهِ وَٱشۡهَدۡ بِأَنَّا مُسۡلِمُونَ (٥٢)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-52">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-53"><span class="tafsir-ayah">رَبَّنَآ ءَامَنَّا بِمَآ أَنزَلۡتَ وَٱتَّبَعۡنَا ٱلرَّسُولَ فَٱكۡتُبۡنَا مَعَ ٱلشَّـٰهِدِينَ (٥٣)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-53">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-54"><span class="tafsir-ayah">وَمَكَرُواْ وَمَكَرَ ٱللَّهُۖ وَٱللَّهُ خَيۡرُ ٱلۡمَٰكِرِينَ (٥٤)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-54">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-55"><span class="tafsir-ayah">إِذۡ قَالَ ٱللَّهُ يَٰعِيسَىٰٓ إِنِّي مُتَوَفِّيكَ وَرَافِعُكَ إِلَيَّ وَمُطَهِّرُكَ مِنَ ٱلَّذِينَ كَفَرُواْ وَجَاعِلُ ٱلَّذِينَ ٱتَّبَعُوكَ فَوۡقَ ٱلَّذِينَ كَفَرُوٓاْ إِلَىٰ يَوۡمِ ٱلۡقِيَٰمَةِۖ ثُمَّ إِلَيَّ مَرۡجِعُكُمۡ فَأَحۡكُمُ بَيۡنَكُمۡ فِيمَا كُنتُمۡ فِيهِ تَخۡتَلِفُونَ (٥٥)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-55">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-56"><span class="tafsir-ayah">فَأَمَّا ٱلَّذِينَ كَفَرُواْ فَأُعَذِّبُهُمۡ عَذَابࣰا شَدِيدࣰا فِي ٱلدُّنۡيَا وَٱلۡأٓخِرَةِ وَمَا لَهُم مِّن نَّـٰصِرِينَ (٥٦)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-56">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-57"><span class="tafsir-ayah">وَأَمَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ فَيُوَفِّيهِمۡ أُجُورَهُمۡۗ وَٱللَّهُ لَا يُحِبُّ ٱلظَّـٰلِمِينَ (٥٧)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-57">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-58"><span class="tafsir-ayah">ذَٰلِكَ نَتۡلُوهُ عَلَيۡكَ مِنَ ٱلۡأٓيَٰتِ وَٱلذِّكۡرِ ٱلۡحَكِيمِ (٥٨)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-58">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+</div></div>
+</section>
+<section class="sub-block" id="section-59-63">
+<div class="sub-header"><span class="sub-title">مثل عيسى كآدم والمباهلة</span><span class="sub-range">٥٩–٦٣</span></div>
+<div class="field"><div class="field-label">نص الآيات — المس الكلمة المسطرة لمعناها</div><div class="field-value verses-text">﴿إِنَّ <span class="wq" data-m="شأن.">مَثَلَ</span> <span class="wq" data-m="عيسى في خلقه بلا أب.">عِيسَىٰ</span> عِندَ ٱللَّهِ <span class="wq" data-m="كشأن.">كَمَثَلِ</span> <span class="wq" data-m="آدم الذي خلق بلا أب ولا أم.">ءَادَمَ</span>ۖ خَلَقَهُۥ مِن <span class="wq" data-m="تراب الأرض.">تُرَابࣲ</span> ثُمَّ قَالَ لَهُۥ <span class="wq" data-m="كن فكان.">كُن فَيَكُونُ</span> <span class="ayah-num">(٥٩)</span> <span class="wq" data-m="هذا هو الحق في أمر عيسى.">ٱلۡحَقُّ</span> مِن رَّبِّكَ فَلَا تَكُن مِّنَ <span class="wq" data-m="الشاكين.">ٱلۡمُمۡتَرِينَ</span> <span class="ayah-num">(٦٠)</span> فَمَنۡ <span class="wq" data-m="جادلك.">حَآجَّكَ</span> <span class="wq" data-m="في شأن عيسى.">فِيهِ</span> مِنۢ بَعۡدِ مَا <span class="wq" data-m="أتاك من الوحي.">جَآءَكَ مِنَ ٱلۡعِلۡمِ</span> فَقُلۡ <span class="wq" data-m="أقبلوا.">تَعَالَوۡاْ</span> <span class="wq" data-m="نحضر.">نَدۡعُ</span> أَبۡنَآءَنَا وَأَبۡنَآءَكُمۡ وَنِسَآءَنَا وَنِسَآءَكُمۡ وَأَنفُسَنَا وَأَنفُسَكُمۡ ثُمَّ <span class="wq" data-m="نتضرع إلى الله بالدعاء.">نَبۡتَهِلۡ</span> <span class="wq" data-m="فنطلب أن يجعل.">فَنَجۡعَل</span> <span class="wq" data-m="طرد الله وإبعاده من رحمته.">لَّعۡنَتَ ٱللَّهِ</span> عَلَى <span class="wq" data-m="الكاذبين منا ومنكم.">ٱلۡكَٰذِبِينَ</span> <span class="ayah-num">(٦١)</span> إِنَّ هَٰذَا لَهُوَ <span class="wq" data-m="الخبر الصادق في شأن عيسى.">ٱلۡقَصَصُ ٱلۡحَقُّ</span>ۚ وَمَا مِنۡ <span class="wq" data-m="معبود بحق.">إِلَٰهٍ</span> إِلَّا ٱللَّهُۚ وَإِنَّ ٱللَّهَ لَهُوَ <span class="wq" data-m="الغالب.">ٱلۡعَزِيزُ</span> <span class="wq" data-m="الحكيم في تدبيره.">ٱلۡحَكِيمُ</span> <span class="ayah-num">(٦٢)</span> فَإِن <span class="wq" data-m="أعرضوا.">تَوَلَّوۡاْ</span> فَإِنَّ ٱللَّهَ <span class="wq" data-m="عليم بهم وسيجازيهم.">عَلِيمُۢ</span> <span class="wq" data-m="بالمفسدين في الأرض.">بِٱلۡمُفۡسِدِينَ</span> <span class="ayah-num">(٦٣)</span>﴾</div></div>
+<div class="field"><div class="field-label">التدبر</div><div class="field-value"><div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tadabbur-3-59-63">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب تدبرك..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div></div>
+<div class="field"><div class="field-label">المعنى التفصيلي</div><div class="field-value">
+<div class="ayah-note-block" data-note-group="tafsir-3-59"><span class="tafsir-ayah">إِنَّ مَثَلَ عِيسَىٰ عِندَ ٱللَّهِ كَمَثَلِ ءَادَمَۖ خَلَقَهُۥ مِن تُرَابࣲ ثُمَّ قَالَ لَهُۥ كُن فَيَكُونُ (٥٩)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-59">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-60"><span class="tafsir-ayah">ٱلۡحَقُّ مِن رَّبِّكَ فَلَا تَكُن مِّنَ ٱلۡمُمۡتَرِينَ (٦٠)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-60">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-61"><span class="tafsir-ayah">فَمَنۡ حَآجَّكَ فِيهِ مِنۢ بَعۡدِ مَا جَآءَكَ مِنَ ٱلۡعِلۡمِ فَقُلۡ تَعَالَوۡاْ نَدۡعُ أَبۡنَآءَنَا وَأَبۡنَآءَكُمۡ وَنِسَآءَنَا وَنِسَآءَكُمۡ وَأَنفُسَنَا وَأَنفُسَكُمۡ ثُمَّ نَبۡتَهِلۡ فَنَجۡعَل لَّعۡنَتَ ٱللَّهِ عَلَى ٱلۡكَٰذِبِينَ (٦١)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-61">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-62"><span class="tafsir-ayah">إِنَّ هَٰذَا لَهُوَ ٱلۡقَصَصُ ٱلۡحَقُّۚ وَمَا مِنۡ إِلَٰهٍ إِلَّا ٱللَّهُۚ وَإِنَّ ٱللَّهَ لَهُوَ ٱلۡعَزِيزُ ٱلۡحَكِيمُ (٦٢)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-62">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+<div class="ayah-note-block" data-note-group="tafsir-3-63"><span class="tafsir-ayah">فَإِن تَوَلَّوۡاْ فَإِنَّ ٱللَّهَ عَلِيمُۢ بِٱلۡمُفۡسِدِينَ (٦٣)</span>
+<div class="notes-list"></div>
+<button type="button" class="note-add-btn" data-note-group="tafsir-3-63">➕ إضافة</button>
+<div class="note-editor">
+  <div class="note-toolbar">
+    <button type="button" data-cmd="bold" title="غامق">B</button>
+    <button type="button" data-cmd="italic" title="مائل">I</button>
+    <button type="button" data-cmd="underline" title="تسطير">U</button>
+    <span class="toolbar-sep"></span>
+    <select data-cmd="fontSize" title="حجم الخط">
+      <option value="2">صغير</option>
+      <option value="3" selected>عادي</option>
+      <option value="4">متوسط</option>
+      <option value="5">كبير</option>
+      <option value="6">كبير جداً</option>
+    </select>
+    <button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>
+    <span class="toolbar-sep"></span>
+    <button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>
+  </div>
+  <div class="note-editable" contenteditable="true" data-placeholder="اكتب المعنى التفصيلي للآية..."></div>
+  <div class="note-editor-actions"><button class="note-save-btn">إضافة</button><button class="note-cancel-btn">إلغاء</button></div>
+</div></div>
+</div></div>
+</section>
+<div class="nav-links"><a href="01-altawhid-walkitab.html">→ المحور السابق</a><a href="03-muhajjat-ahl-alkitab.html">المحور التالي ←</a></div>
+</main>
+<footer>سورة آل عمران — مصحف التدبر<br><a href="https://dorar.net/tafseer/3" target="_blank" rel="noopener">معاني المفردات: صياغة تحريرية بمساعدة الذكاء الاصطناعي على ضوء التفسير الميسر وتفسيري السعدي وابن كثير — تُراجع</a></footer>
+<div id="selectionMenu">
+  <button class="dot-yellow" data-action="hl-yellow" title="هايلايت أصفر"></button>
+  <button class="dot-green" data-action="hl-green" title="هايلايت أخضر"></button>
+  <button class="dot-pink" data-action="hl-pink" title="هايلايت وردي"></button>
+  <button class="dot-blue" data-action="hl-blue" title="هايلايت أزرق"></button>
+  <button class="dot-strike" data-action="strike" title="شطب">S</button>
+  <button class="dot-remove" data-action="remove" title="إزالة التنسيق">✕</button>
+</div>
+
+<div class="verse-modal-overlay" id="verseModalOverlay">
+  <div class="verse-modal">
+    <div class="verse-modal-header">
+      <h3>➕ إضافة آية</h3>
+      <button class="verse-modal-close" id="verseModalClose">✕</button>
+    </div>
+    <div class="verse-tabs">
+      <button class="verse-tab active" data-tab="search">🔍 بحث</button>
+      <button class="verse-tab" data-tab="range">📑 مجموعة آيات</button>
+    </div>
+
+    <div class="verse-tab-panel" id="tabSearch">
+      <div class="verse-search-box">
+        <input type="text" id="verseSearchInput" placeholder="اكتب جزء من الآية، أو اسم السورة، أو 'البقرة 255'...">
+        <div class="verse-search-hint">مثال: "الرحمن الرحيم" أو "البقرة 255" أو "يس"</div>
+      </div>
+      <div class="verse-results" id="verseResults">
+        <div class="verse-no-results">اكتب في الأعلى للبحث عن آية</div>
+      </div>
+    </div>
+
+    <div class="verse-tab-panel" id="tabRange" style="display:none;">
+      <div class="verse-range-box">
+        <select id="rangeSurahSelect"></select>
+        <div class="verse-range-inputs">
+          <div class="verse-range-field">
+            <label>من آية</label>
+            <input type="number" id="rangeFromInput" min="1" value="1">
+          </div>
+          <div class="verse-range-field">
+            <label>إلى آية</label>
+            <input type="number" id="rangeToInput" min="1" value="1">
+          </div>
+        </div>
+        <button class="verse-range-add-btn" id="rangeAddBtn">➕ إضافة المجموعة</button>
+        <div class="verse-range-preview" id="rangePreview"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== الملف المشترك: كل منطق الهايلايت + الملاحظات + البحث عن آيات (نفسه في كل المحاور) ===== -->
+
+<script>
+/* معاني المفردات: إظهار بالوقوف (سطح المكتب) أو بالضغط (الجوال) */
+(function(){
+  function place(el){
+    el.classList.remove('flip-start','flip-end');
+    var r = el.getBoundingClientRect(), w = Math.min(280, innerWidth*0.78);
+    var c = r.left + r.width/2;
+    if(c - w/2 < 8) el.classList.add('flip-start');
+    else if(c + w/2 > innerWidth - 8) el.classList.add('flip-end');
+  }
+  document.addEventListener('mouseover', function(e){
+    var t = e.target.closest && e.target.closest('.wq');
+    if(t) place(t);
+  });
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('.wq') : null;
+    document.querySelectorAll('.wq.on').forEach(function(el){ if(el !== t) el.classList.remove('on'); });
+    if(t){ place(t); t.classList.toggle('on'); }
+  });
+})();
+</script>
+</body>
+</html>

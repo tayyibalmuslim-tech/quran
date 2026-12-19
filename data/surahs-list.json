@@ -4,7 +4,8 @@
   "name_ar": "الفاتحة",
   "name_translit": "Al-Fatihah",
   "type": "مكية",
-  "total_verses": 7
+  "total_verses": 7,
+  "folder": "surahs/001-al-fatiha"
  },
  {
   "id": 2,
@@ -19,21 +20,24 @@
   "name_ar": "آل عمران",
   "name_translit": "Ali 'Imran",
   "type": "مدنية",
-  "total_verses": 200
+  "total_verses": 200,
+  "folder": "surahs/003-al-imran"
  },
  {
   "id": 4,
   "name_ar": "النساء",
   "name_translit": "An-Nisa",
   "type": "مدنية",
-  "total_verses": 176
+  "total_verses": 176,
+  "folder": "surahs/004-an-nisa"
  },
  {
   "id": 5,
   "name_ar": "المائدة",
   "name_translit": "Al-Ma'idah",
   "type": "مدنية",
-  "total_verses": 120
+  "total_verses": 120,
+  "folder": "surahs/005-al-maida"
  },
  {
   "id": 6,

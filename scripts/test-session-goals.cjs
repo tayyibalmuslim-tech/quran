@@ -108,9 +108,16 @@ const en=s=>String(s).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
  await wait(()=>card('tafsir')?.querySelector('.sg-open'));
  f=await open('tafsir');pick(f,'juz');pick(f,'range');
  assert.equal(f.elements.from.options.length,30);
- f.elements.from.value='4';f.elements.to.value='4';go(f);
- await wait(()=>/لم تُضَف/.test(card('tafsir').querySelector('.sg-err').textContent));
- assert(!store().active['tafsir:12']);
+ // أول جزء لم تُبنَ أي سورة فيه (يُحسب من البيانات حتى لا يكسره بناء سور جديدة)؛ ولو اكتمل المصحف يُتخطى الفحص
+ const Q=new Function('window',fs.readFileSync(path.join(root,'data/quarters.js'),'utf8')+';return window.HIZB_QUARTERS;')({});
+ const built=new Set(JSON.parse(fs.readFileSync(path.join(root,'data/surahs-list.json'),'utf8')).filter(s=>s.folder).map(s=>s.id));
+ const juzSurahs=j=>{const a=Q[(j-1)*8][0],n=Q[j*8];const b=n?(n[1]===1?n[0]-1:n[0]):114;return Array.from({length:b-a+1},(_,i)=>a+i);};
+ const freeJuz=Array.from({length:30},(_,i)=>i+1).find(j=>juzSurahs(j).every(s=>!built.has(s)));
+ if(freeJuz){
+  f.elements.from.value=String(freeJuz);f.elements.to.value=String(freeJuz);go(f);
+  await wait(()=>/لم تُضَف/.test(card('tafsir').querySelector('.sg-err').textContent));
+  assert(!store().active['tafsir:12']);
+ }
  // الأرباع ٢٤٠ والأحزاب ٦٠ والفقرات بمجموعات السور
  pick(f,'quarter');assert.equal(f.elements.from.options.length,240);
  pick(f,'hizb');assert.equal(f.elements.from.options.length,60);

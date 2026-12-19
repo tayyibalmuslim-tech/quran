@@ -1,0 +1,28 @@
+{
+  "id": 1,
+  "name_ar": "الفاتحة",
+  "type": "مكية",
+  "total_verses": 7,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-umm-alkitab.html",
+      "title": "أم الكتاب",
+      "range": "1-7",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "البسملة والثناء على الله",
+          "range": "1-4"
+        },
+        {
+          "title": "العبادة والاستعانة وسؤال الهداية",
+          "range": "5-7"
+        }
+      ]
+    }
+  ]
+}
