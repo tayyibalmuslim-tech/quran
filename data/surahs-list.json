@@ -503,14 +503,16 @@
   "name_ar": "الطلاق",
   "name_translit": "At-Talaq",
   "type": "مدنية",
-  "total_verses": 12
+  "total_verses": 12,
+  "folder": "surahs/065-at-talaq"
  },
  {
   "id": 66,
   "name_ar": "التحريم",
   "name_translit": "At-Tahrim",
   "type": "مدنية",
-  "total_verses": 12
+  "total_verses": 12,
+  "folder": "surahs/066-at-tahrim"
  },
  {
   "id": 67,

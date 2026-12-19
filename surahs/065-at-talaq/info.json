@@ -1,0 +1,44 @@
+{
+  "id": 65,
+  "name_ar": "الطلاق",
+  "type": "مدنية",
+  "total_verses": 12,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-ahkam-altalaq.html",
+      "title": "أحكام الطلاق والعدة",
+      "range": "1-7",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "الطلاق للعدة والإمساك أو الفراق",
+          "range": "1-3"
+        },
+        {
+          "title": "عدد الآيسات والصغيرات والحوامل",
+          "range": "4-5"
+        },
+        {
+          "title": "السكنى والنفقة والرضاع",
+          "range": "6-7"
+        }
+      ]
+    },
+    {
+      "file": "02-ibrat-alqura.html",
+      "title": "عبرة القرى العاتية والختام",
+      "range": "8-12",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "مصير القرى العاتية والرسول المبين",
+          "range": "8-12"
+        }
+      ]
+    }
+  ]
+}
