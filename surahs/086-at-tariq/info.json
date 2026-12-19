@@ -1,0 +1,40 @@
+{
+  "id": 86,
+  "name_ar": "الطارق",
+  "type": "مكية",
+  "total_verses": 17,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alhafiz-walbaath.html",
+      "title": "الحافظ والخلق والبعث",
+      "range": "1-10",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "القسم بالسماء والطارق",
+          "range": "1-4"
+        },
+        {
+          "title": "الخلق من ماء دافق والرجع",
+          "range": "5-10"
+        }
+      ]
+    },
+    {
+      "file": "02-alqawl-alfasl.html",
+      "title": "القول الفصل وكيد الكافرين",
+      "range": "11-17",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "القرآن قول فصل وإمهال الكافرين",
+          "range": "11-17"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": 89,
+  "name_ar": "الفجر",
+  "type": "مكية",
+  "total_verses": 30,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alqasam-walumam.html",
+      "title": "القسم ومصارع الطغاة",
+      "range": "1-14",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "القسم بالفجر والليالي العشر",
+          "range": "1-5"
+        },
+        {
+          "title": "عاد وثمود وفرعون",
+          "range": "6-14"
+        }
+      ]
+    },
+    {
+      "file": "02-alibtila-walqiyama.html",
+      "title": "الابتلاء والقيامة والنفس المطمئنة",
+      "range": "15-30",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "ظن الإنسان في الابتلاء",
+          "range": "15-20"
+        },
+        {
+          "title": "دك الأرض ومجيء جهنم",
+          "range": "21-26"
+        },
+        {
+          "title": "النفس المطمئنة",
+          "range": "27-30"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": 84,
+  "name_ar": "الإنشقاق",
+  "type": "مكية",
+  "total_verses": 25,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-mashahid-alqiyama.html",
+      "title": "مشاهد القيامة والحساب",
+      "range": "1-15",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "انشقاق السماء ومد الأرض",
+          "range": "1-5"
+        },
+        {
+          "title": "الكدح والكتاب باليمين ووراء الظهر",
+          "range": "6-15"
+        }
+      ]
+    },
+    {
+      "file": "02-mawqif-almukadhdhibin.html",
+      "title": "القسم وموقف المكذبين",
+      "range": "16-25",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "القسم بالشفق والليل والقمر",
+          "range": "16-19"
+        },
+        {
+          "title": "عجب من عدم إيمانهم",
+          "range": "20-25"
+        }
+      ]
+    }
+  ]
+}

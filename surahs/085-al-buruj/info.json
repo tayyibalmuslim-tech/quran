@@ -1,0 +1,44 @@
+{
+  "id": 85,
+  "name_ar": "البروج",
+  "type": "مكية",
+  "total_verses": 22,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-ashab-alukhdud.html",
+      "title": "أصحاب الأخدود",
+      "range": "1-11",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "القسم وقصة أصحاب الأخدود",
+          "range": "1-9"
+        },
+        {
+          "title": "جزاء الفاتنين والمؤمنين",
+          "range": "10-11"
+        }
+      ]
+    },
+    {
+      "file": "02-batsh-allah.html",
+      "title": "بطش الله وصفاته",
+      "range": "12-22",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "بطش الله وأسماؤه",
+          "range": "12-16"
+        },
+        {
+          "title": "حديث الجنود والقرآن المجيد",
+          "range": "17-22"
+        }
+      ]
+    }
+  ]
+}
