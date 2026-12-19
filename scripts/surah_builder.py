@@ -17,6 +17,7 @@ import re, json, html, sys, unicodedata
 ROOT = Path(__file__).resolve().parents[1]
 # السور المبنية بهذا البانِي، بالترتيب (المفتاح = اسم ملفي الخطة والقاموس)
 KEYS = [
+    'yunus',
     'muminun', 'nur', 'furqan', 'shuara', 'naml', 'qasas', 'ankabut', 'rum', 'luqman', 'sajda',
     'ahzab', 'saba', 'fatir', 'yasin', 'saffat', 'sad', 'zumar', 'ghafir', 'fussilat', 'shura',
     'zukhruf', 'dukhan', 'jathiya', 'ahqaf', 'muhammad', 'fath', 'qaf', 'dhariyat', 'tur', 'najm',
