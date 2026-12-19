@@ -30,6 +30,9 @@ async function check(key){
   const dom=await fixture(dir+file),w=dom.window,d=w.document;
   assert.equal(d.body.dataset.surah,String(id));
   d.querySelectorAll('.tafsir-ayah').forEach(t=>{const m=t.textContent.match(/\(([٠-٩]+)\)\s*$/);seen.push(+m[1].replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)));});
+  // لا بسملة قبل الآية الأولى (التوبة بلا بسملة، والبانِي لا يضيفها لأي سورة)
+  if(file===info.mahawir[0].file){const plainText=x=>x.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/ٱ/g,'ا'),t=plainText(d.querySelector('main').textContent),b=t.search(/بسم الله/);
+   assert(b<0||b>t.indexOf('﴿'),'no basmala before the first verse '+key);assert(!/بسم الله/.test(plainText(d.querySelector('header').textContent)),'no basmala in header '+key);}
   // معنى المفردة يظهر باللمس ولا يخرج عن النص
   const wq=d.querySelector('.wq');if(wq){wq.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));assert(wq.classList.contains('on'),'tap shows meaning '+file);assert(wq.dataset.m.endsWith('.'));}
   w.close();

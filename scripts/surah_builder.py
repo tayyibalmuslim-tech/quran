@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # السور المبنية بهذا البانِي، بالترتيب (المفتاح = اسم ملفي الخطة والقاموس)
 KEYS = [
     'fatiha', 'imran', 'nisa', 'maida',
+    'anam', 'araf', 'anfal', 'tawbah',
     'yunus', 'hud', 'rad', 'hijr', 'nahl',
     'muminun', 'nur', 'furqan', 'shuara', 'naml', 'qasas', 'ankabut', 'rum', 'luqman', 'sajda',
     'ahzab', 'saba', 'fatir', 'yasin', 'saffat', 'sad', 'zumar', 'ghafir', 'fussilat', 'shura',
@@ -194,7 +195,9 @@ def build(key, force=False):
         if target.exists() and not force:
             # الصفحة منشورة: نحدّث التنقل وحده (خارج منطقة الهايلايت) ولا نمس نص الآيات
             text = target.read_text()
-            text = re.sub(r'<div class="nav-links">.*?</div>', nav, text, count=1, flags=re.S)
+            # التنقل السفلي وحده (قبل </main>)، لا رابط السورة في الشريط العلوي
+            text, hits = re.subn(r'<div class="nav-links">(?:(?!</div>).)*</div>(?=\n</main>)', lambda _: nav, text, count=1, flags=re.S)
+            assert hits == 1, f'{target}: bottom nav not found'
             target.write_text(text)
             kept.append(m['file'])
             continue

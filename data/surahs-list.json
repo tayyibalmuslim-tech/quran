@@ -44,28 +44,32 @@
   "name_ar": "الأنعام",
   "name_translit": "Al-An'am",
   "type": "مكية",
-  "total_verses": 165
+  "total_verses": 165,
+  "folder": "surahs/006-al-anam"
  },
  {
   "id": 7,
   "name_ar": "الأعراف",
   "name_translit": "Al-A'raf",
   "type": "مكية",
-  "total_verses": 206
+  "total_verses": 206,
+  "folder": "surahs/007-al-araf"
  },
  {
   "id": 8,
   "name_ar": "الأنفال",
   "name_translit": "Al-Anfal",
   "type": "مدنية",
-  "total_verses": 75
+  "total_verses": 75,
+  "folder": "surahs/008-al-anfal"
  },
  {
   "id": 9,
   "name_ar": "التوبة",
   "name_translit": "At-Tawbah",
   "type": "مدنية",
-  "total_verses": 129
+  "total_verses": 129,
+  "folder": "surahs/009-at-tawbah"
  },
  {
   "id": 10,
