@@ -36,7 +36,8 @@
   "name_ar": "المائدة",
   "name_translit": "Al-Ma'idah",
   "type": "مدنية",
-  "total_verses": 120
+  "total_verses": 120,
+  "folder": "surahs/005-al-maida"
  },
  {
   "id": 6,
