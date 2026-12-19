@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # السور المبنية بهذا البانِي، بالترتيب (المفتاح = اسم ملفي الخطة والقاموس)
 KEYS = [
     'fatiha', 'imran', 'nisa', 'maida',
-    'anam',
+    'anam', 'araf',
     'yunus', 'hud', 'rad', 'hijr', 'nahl',
     'muminun', 'nur', 'furqan', 'shuara', 'naml', 'qasas', 'ankabut', 'rum', 'luqman', 'sajda',
     'ahzab', 'saba', 'fatir', 'yasin', 'saffat', 'sad', 'zumar', 'ghafir', 'fussilat', 'shura',
