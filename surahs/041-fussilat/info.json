@@ -1,0 +1,80 @@
+{
+  "id": 41,
+  "name_ar": "فصلت",
+  "type": "مكية",
+  "total_verses": 54,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alquran-wakhalq-alkawn.html",
+      "title": "القرآن وخلق الكون",
+      "range": "1-12",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "القرآن المفصل وإعراض المشركين",
+          "range": "1-8"
+        },
+        {
+          "title": "خلق الأرض والسماء",
+          "range": "9-12"
+        }
+      ]
+    },
+    {
+      "file": "02-ad-wathamud-washahadat-aljawarih.html",
+      "title": "عاد وثمود وشهادة الجوارح",
+      "range": "13-29",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "صاعقة عاد وثمود",
+          "range": "13-18"
+        },
+        {
+          "title": "شهادة الجوارح",
+          "range": "19-25"
+        },
+        {
+          "title": "اللغو في القرآن وجزاؤه",
+          "range": "26-29"
+        }
+      ]
+    },
+    {
+      "file": "03-almustaqimun-waldawa.html",
+      "title": "المستقيمون والدعوة",
+      "range": "30-40",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "المستقيمون والدعوة والدفع بالتي هي أحسن",
+          "range": "30-36"
+        },
+        {
+          "title": "آيات الله والملحدون",
+          "range": "37-40"
+        }
+      ]
+    },
+    {
+      "file": "04-izzat-alquran-watabiat-alinsan.html",
+      "title": "عزة القرآن وطبيعة الإنسان",
+      "range": "41-54",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "الكتاب العزيز",
+          "range": "41-46"
+        },
+        {
+          "title": "علم الساعة وتقلب الإنسان والآفاق",
+          "range": "47-54"
+        }
+      ]
+    }
+  ]
+}
