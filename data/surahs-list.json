@@ -92,7 +92,8 @@
   "name_ar": "الرعد",
   "name_translit": "Ar-Ra'd",
   "type": "مدنية",
-  "total_verses": 43
+  "total_verses": 43,
+  "folder": "surahs/013-ar-rad"
  },
  {
   "id": 14,
