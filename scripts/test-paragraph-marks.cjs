@@ -77,7 +77,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const m=await fixture('marks.html',seed);const mw=m.dom.window,md=mw.document;
  await wait(()=>md.querySelectorAll('.pm-card').length===3);
  const sections=[...md.querySelectorAll('.pm-section h2')].map(h=>h.textContent);
- assert.deepEqual(sections,['حفظ (٢ من ٢)','مراجعة (٠ من ٢)','قراءة (١ من ١)','تفسير (٠ من ١)']);
+ assert.deepEqual(sections,['حفظ (٢ من ٢)','مراجعة (٠ من ٢)','قراءة (١ من ١)','تفسير (٠ من ١)','📜 سجل الجلسات (٠)']);
  const qiraa=md.querySelector('.pm-qiraa .pm-card');
  assert(qiraa.querySelector('.pm-verses .wq'),'verses come with word meanings');
  assert.match(qiraa.querySelector('.pm-verses').textContent,/أَفۡلَحَ/);
