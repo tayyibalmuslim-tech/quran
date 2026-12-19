@@ -1,0 +1,172 @@
+{
+  "id": 16,
+  "name_ar": "النحل",
+  "type": "مكية",
+  "total_verses": 128,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-amr-allah-waniam-alkhalq.html",
+      "title": "أمر الله ونعم الخلق",
+      "range": "1-23",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "أمر الله والتوحيد وخلق الإنسان",
+          "range": "1-4"
+        },
+        {
+          "title": "نعمة الأنعام والدواب",
+          "range": "5-9"
+        },
+        {
+          "title": "الماء والزرع والتسخير والبحر",
+          "range": "10-16"
+        },
+        {
+          "title": "الخالق والمخلوق وإحاطة العلم",
+          "range": "17-23"
+        }
+      ]
+    },
+    {
+      "file": "02-almustakbirun-walmuttaqun.html",
+      "title": "المستكبرون والمتقون",
+      "range": "24-34",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "أساطير الأولين ومصير المستكبرين",
+          "range": "24-29"
+        },
+        {
+          "title": "جزاء المتقين وعاقبة الظالمين",
+          "range": "30-34"
+        }
+      ]
+    },
+    {
+      "file": "03-hujaj-almushrikin-walhijra.html",
+      "title": "حجج المشركين والبعث والهجرة",
+      "range": "35-50",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "الاحتجاج بالمشيئة وإنكار البعث",
+          "range": "35-40"
+        },
+        {
+          "title": "المهاجرون وأهل الذكر وأمن المكر",
+          "range": "41-47"
+        },
+        {
+          "title": "سجود الكائنات",
+          "range": "48-50"
+        }
+      ]
+    },
+    {
+      "file": "04-altawhid-wajahiliyyat-almushrikin.html",
+      "title": "التوحيد وجاهلية المشركين",
+      "range": "51-64",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "إله واحد واللجوء إليه في الضر",
+          "range": "51-56"
+        },
+        {
+          "title": "نسبة البنات ووأد الأنثى",
+          "range": "57-62"
+        },
+        {
+          "title": "تزيين الشيطان وبيان الكتاب",
+          "range": "63-64"
+        }
+      ]
+    },
+    {
+      "file": "05-ayat-alnima-walamthal.html",
+      "title": "آيات النعمة والأمثال",
+      "range": "65-83",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "المطر واللبن والثمرات والنحل",
+          "range": "65-69"
+        },
+        {
+          "title": "العمر والرزق والأزواج",
+          "range": "70-74"
+        },
+        {
+          "title": "مثلا العبد المملوك والأبكم",
+          "range": "75-77"
+        },
+        {
+          "title": "نعم الحواس والمساكن والظلال",
+          "range": "78-83"
+        }
+      ]
+    },
+    {
+      "file": "06-mashahid-alqiyama-wajawami-alamr.html",
+      "title": "مشاهد القيامة وجوامع الأمر",
+      "range": "84-100",
+      "color": "green",
+      "subsections": [
+        {
+          "title": "الشهداء يوم القيامة",
+          "range": "84-89"
+        },
+        {
+          "title": "العدل والإحسان والوفاء بالعهد",
+          "range": "90-96"
+        },
+        {
+          "title": "الحياة الطيبة والاستعاذة",
+          "range": "97-100"
+        }
+      ]
+    },
+    {
+      "file": "07-alquran-walikrah.html",
+      "title": "القرآن والإكراه والكفر بالنعمة",
+      "range": "101-119",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "تبديل الآية وروح القدس",
+          "range": "101-105"
+        },
+        {
+          "title": "المكره والمرتد والمهاجرون",
+          "range": "106-111"
+        },
+        {
+          "title": "القرية الكافرة بالنعمة والحلال والحرام",
+          "range": "112-119"
+        }
+      ]
+    },
+    {
+      "file": "08-millat-ibrahim-wadab-aldawa.html",
+      "title": "ملة إبراهيم وأدب الدعوة",
+      "range": "120-128",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "إبراهيم أمة قانتا",
+          "range": "120-124"
+        },
+        {
+          "title": "الدعوة بالحكمة والصبر",
+          "range": "125-128"
+        }
+      ]
+    }
+  ]
+}
