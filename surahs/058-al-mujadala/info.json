@@ -1,0 +1,56 @@
+{
+  "id": 58,
+  "name_ar": "المجادلة",
+  "type": "مدنية",
+  "total_verses": 22,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alzihar.html",
+      "title": "الظهار",
+      "range": "1-6",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "المجادِلة وحكم الظهار وكفارته",
+          "range": "1-6"
+        }
+      ]
+    },
+    {
+      "file": "02-alnajwa.html",
+      "title": "النجوى وآداب المجالس",
+      "range": "7-13",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "علم الله بالنجوى",
+          "range": "7-10"
+        },
+        {
+          "title": "التفسح والصدقة قبل المناجاة",
+          "range": "11-13"
+        }
+      ]
+    },
+    {
+      "file": "03-hizb-allah.html",
+      "title": "حزب الشيطان وحزب الله",
+      "range": "14-22",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "المنافقون الموالون للمغضوب عليهم",
+          "range": "14-19"
+        },
+        {
+          "title": "غلبة الله ورسله وحزب الله",
+          "range": "20-22"
+        }
+      ]
+    }
+  ]
+}

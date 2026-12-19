@@ -447,21 +447,24 @@
   "name_ar": "المجادلة",
   "name_translit": "Al-Mujadila",
   "type": "مدنية",
-  "total_verses": 22
+  "total_verses": 22,
+  "folder": "surahs/058-al-mujadala"
  },
  {
   "id": 59,
   "name_ar": "الحشر",
   "name_translit": "Al-Hashr",
   "type": "مدنية",
-  "total_verses": 24
+  "total_verses": 24,
+  "folder": "surahs/059-al-hashr"
  },
  {
   "id": 60,
   "name_ar": "الممتحنة",
   "name_translit": "Al-Mumtahanah",
   "type": "مدنية",
-  "total_verses": 13
+  "total_verses": 13,
+  "folder": "surahs/060-al-mumtahana"
  },
  {
   "id": 61,
