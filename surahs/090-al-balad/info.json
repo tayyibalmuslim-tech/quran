@@ -1,0 +1,44 @@
+{
+  "id": 90,
+  "name_ar": "البلد",
+  "type": "مكية",
+  "total_verses": 20,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alinsan-fi-kabad.html",
+      "title": "الإنسان في كبد",
+      "range": "1-10",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "القسم بالبلد وخلق الإنسان في كبد",
+          "range": "1-4"
+        },
+        {
+          "title": "غرور الإنسان ونعم الله عليه",
+          "range": "5-10"
+        }
+      ]
+    },
+    {
+      "file": "02-aleqaba.html",
+      "title": "اقتحام العقبة",
+      "range": "11-20",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "العقبة وما هي",
+          "range": "11-16"
+        },
+        {
+          "title": "أصحاب الميمنة وأصحاب المشأمة",
+          "range": "17-20"
+        }
+      ]
+    }
+  ]
+}

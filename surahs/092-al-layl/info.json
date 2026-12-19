@@ -1,0 +1,44 @@
+{
+  "id": 92,
+  "name_ar": "الليل",
+  "type": "مكية",
+  "total_verses": 21,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-saykum-lashatta.html",
+      "title": "اختلاف السعي",
+      "range": "1-11",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "القسم بالليل والنهار والخلق",
+          "range": "1-4"
+        },
+        {
+          "title": "المعطي المتقي والباخل المستغني",
+          "range": "5-11"
+        }
+      ]
+    },
+    {
+      "file": "02-alnar-walatqa.html",
+      "title": "النار ومن يُجنَّبها",
+      "range": "12-21",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "الهدى والإنذار بالنار",
+          "range": "12-16"
+        },
+        {
+          "title": "الأتقى الذي يؤتي ماله يتزكى",
+          "range": "17-21"
+        }
+      ]
+    }
+  ]
+}

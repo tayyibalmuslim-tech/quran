@@ -1,0 +1,24 @@
+{
+  "id": 114,
+  "name_ar": "الناس",
+  "type": "مكية",
+  "total_verses": 6,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alistiadha-min-alwaswas.html",
+      "title": "الاستعاذة من الوسواس",
+      "range": "1-6",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "الاستعاذة برب الناس وملكهم وإلههم",
+          "range": "1-6"
+        }
+      ]
+    }
+  ]
+}

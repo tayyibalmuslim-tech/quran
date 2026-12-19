@@ -1,0 +1,28 @@
+{
+  "id": 98,
+  "name_ar": "البينة",
+  "type": "مدنية",
+  "total_verses": 8,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-albayyina.html",
+      "title": "البينة",
+      "range": "1-8",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "البينة واختلاف أهل الكتاب",
+          "range": "1-5"
+        },
+        {
+          "title": "شر البرية وخير البرية",
+          "range": "6-8"
+        }
+      ]
+    }
+  ]
+}

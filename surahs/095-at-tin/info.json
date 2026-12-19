@@ -1,0 +1,28 @@
+{
+  "id": 95,
+  "name_ar": "التين",
+  "type": "مكية",
+  "total_verses": 8,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-ahsan-taqwim.html",
+      "title": "أحسن تقويم",
+      "range": "1-8",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "القسم وخلق الإنسان في أحسن تقويم",
+          "range": "1-6"
+        },
+        {
+          "title": "التكذيب بالدين وأحكم الحاكمين",
+          "range": "7-8"
+        }
+      ]
+    }
+  ]
+}

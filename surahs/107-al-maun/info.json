@@ -1,0 +1,28 @@
+{
+  "id": 107,
+  "name_ar": "الماعون",
+  "type": "مكية",
+  "total_verses": 7,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-almukadhdhib-bildin.html",
+      "title": "المكذب بالدين",
+      "range": "1-7",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "صفات المكذب بالدين",
+          "range": "1-3"
+        },
+        {
+          "title": "الساهون عن صلاتهم",
+          "range": "4-7"
+        }
+      ]
+    }
+  ]
+}

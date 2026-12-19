@@ -1,0 +1,40 @@
+{
+  "id": 91,
+  "name_ar": "الشمس",
+  "type": "مكية",
+  "total_verses": 15,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-tazkiyat-alnafs.html",
+      "title": "تزكية النفس",
+      "range": "1-10",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "القسم بالشمس والقمر والنهار والليل والسماء والأرض",
+          "range": "1-6"
+        },
+        {
+          "title": "النفس وتسويتها وإلهامها",
+          "range": "7-10"
+        }
+      ]
+    },
+    {
+      "file": "02-thamud.html",
+      "title": "طغيان ثمود",
+      "range": "11-15",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "تكذيب ثمود وعقر الناقة",
+          "range": "11-15"
+        }
+      ]
+    }
+  ]
+}

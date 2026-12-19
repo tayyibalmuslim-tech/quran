@@ -1,0 +1,28 @@
+{
+  "id": 93,
+  "name_ar": "الضحى",
+  "type": "مكية",
+  "total_verses": 11,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-ma-waddaak-rabbuk.html",
+      "title": "ما ودعك ربك",
+      "range": "1-11",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "القسم وتطمين النبي ﷺ",
+          "range": "1-5"
+        },
+        {
+          "title": "تذكير النبي ﷺ بالنعم ووصاياه",
+          "range": "6-11"
+        }
+      ]
+    }
+  ]
+}
