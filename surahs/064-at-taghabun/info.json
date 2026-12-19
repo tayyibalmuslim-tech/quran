@@ -1,0 +1,44 @@
+{
+  "id": 64,
+  "name_ar": "التغابن",
+  "type": "مدنية",
+  "total_verses": 18,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-yawm-altaghabun.html",
+      "title": "قدرة الله ويوم التغابن",
+      "range": "1-10",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "الخلق والعلم",
+          "range": "1-4"
+        },
+        {
+          "title": "مصير المكذبين ويوم التغابن",
+          "range": "5-10"
+        }
+      ]
+    },
+    {
+      "file": "02-fitnat-almal-walwalad.html",
+      "title": "المصائب والفتنة بالأموال والأولاد",
+      "range": "11-18",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "المصيبة بإذن الله وطاعة الرسول",
+          "range": "11-13"
+        },
+        {
+          "title": "عداوة بعض الأزواج والأولاد والإنفاق",
+          "range": "14-18"
+        }
+      ]
+    }
+  ]
+}

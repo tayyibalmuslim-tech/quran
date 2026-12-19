@@ -471,28 +471,32 @@
   "name_ar": "الصف",
   "name_translit": "As-Saf",
   "type": "مدنية",
-  "total_verses": 14
+  "total_verses": 14,
+  "folder": "surahs/061-as-saff"
  },
  {
   "id": 62,
   "name_ar": "الجمعة",
   "name_translit": "Al-Jumu'ah",
   "type": "مدنية",
-  "total_verses": 11
+  "total_verses": 11,
+  "folder": "surahs/062-al-jumua"
  },
  {
   "id": 63,
   "name_ar": "المنافقون",
   "name_translit": "Al-Munafiqun",
   "type": "مدنية",
-  "total_verses": 11
+  "total_verses": 11,
+  "folder": "surahs/063-al-munafiqun"
  },
  {
   "id": 64,
   "name_ar": "التغابن",
   "name_translit": "At-Taghabun",
   "type": "مدنية",
-  "total_verses": 18
+  "total_verses": 18,
+  "folder": "surahs/064-at-taghabun"
  },
  {
   "id": 65,

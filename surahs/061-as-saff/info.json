@@ -1,0 +1,44 @@
+{
+  "id": 61,
+  "name_ar": "الصف",
+  "type": "مدنية",
+  "total_verses": 14,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alqawl-walamal.html",
+      "title": "مطابقة القول للعمل ودعوة الرسل",
+      "range": "1-9",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "لم تقولون ما لا تفعلون",
+          "range": "1-4"
+        },
+        {
+          "title": "إيذاء موسى وبشارة عيسى بأحمد",
+          "range": "5-9"
+        }
+      ]
+    },
+    {
+      "file": "02-altijara-alrabiha.html",
+      "title": "التجارة الرابحة وأنصار الله",
+      "range": "10-14",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "التجارة المنجية",
+          "range": "10-13"
+        },
+        {
+          "title": "كونوا أنصار الله",
+          "range": "14-14"
+        }
+      ]
+    }
+  ]
+}
