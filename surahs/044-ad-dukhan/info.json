@@ -1,0 +1,60 @@
+{
+  "id": 44,
+  "name_ar": "الدخان",
+  "type": "مكية",
+  "total_verses": 59,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-allayla-almubaraka-waldukhan.html",
+      "title": "الليلة المباركة وعذاب الدخان",
+      "range": "1-16",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "إنزال القرآن في ليلة مباركة",
+          "range": "1-8"
+        },
+        {
+          "title": "الدخان والبطشة الكبرى",
+          "range": "9-16"
+        }
+      ]
+    },
+    {
+      "file": "02-musa-wafiraun-wainkar-albath.html",
+      "title": "موسى وفرعون وإنكار البعث",
+      "range": "17-42",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "موسى وفرعون",
+          "range": "17-33"
+        },
+        {
+          "title": "إنكار البعث ويوم الفصل",
+          "range": "34-42"
+        }
+      ]
+    },
+    {
+      "file": "03-alzaqqum-wanaim-almuttaqin.html",
+      "title": "الزقوم ونعيم المتقين",
+      "range": "43-59",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "شجرة الزقوم",
+          "range": "43-50"
+        },
+        {
+          "title": "نعيم المتقين والختام",
+          "range": "51-59"
+        }
+      ]
+    }
+  ]
+}

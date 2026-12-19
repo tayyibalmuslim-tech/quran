@@ -335,7 +335,8 @@
   "name_ar": "الدخان",
   "name_translit": "Ad-Dukhan",
   "type": "مكية",
-  "total_verses": 59
+  "total_verses": 59,
+  "folder": "surahs/044-ad-dukhan"
  },
  {
   "id": 45,
@@ -349,7 +350,8 @@
   "name_ar": "الأحقاف",
   "name_translit": "Al-Ahqaf",
   "type": "مكية",
-  "total_verses": 35
+  "total_verses": 35,
+  "folder": "surahs/046-al-ahqaf"
  },
  {
   "id": 47,

@@ -1,0 +1,60 @@
+{
+  "id": 46,
+  "name_ar": "الأحقاف",
+  "type": "مكية",
+  "total_verses": 35,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-ibtal-alshirk-wasidq-alquran.html",
+      "title": "إبطال الشرك وصدق القرآن",
+      "range": "1-14",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "عجز المعبودين",
+          "range": "1-6"
+        },
+        {
+          "title": "الرد على المكذبين والمستقيمون",
+          "range": "7-14"
+        }
+      ]
+    },
+    {
+      "file": "02-alwalidan-waad.html",
+      "title": "الوالدان وعاد",
+      "range": "15-28",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "البار بوالديه والعاق",
+          "range": "15-20"
+        },
+        {
+          "title": "هود والأحقاف",
+          "range": "21-28"
+        }
+      ]
+    },
+    {
+      "file": "03-aljinn-walkhitam.html",
+      "title": "الجن والختام",
+      "range": "29-35",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "استماع الجن للقرآن",
+          "range": "29-32"
+        },
+        {
+          "title": "البعث والصبر",
+          "range": "33-35"
+        }
+      ]
+    }
+  ]
+}
