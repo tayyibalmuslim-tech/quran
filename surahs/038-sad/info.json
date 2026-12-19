@@ -1,0 +1,84 @@
+{
+  "id": 38,
+  "name_ar": "ص",
+  "type": "مكية",
+  "total_verses": 88,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-izzat-alkafirin-washiqaquhum.html",
+      "title": "عزة الكافرين وشقاقهم",
+      "range": "1-16",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "تعجبهم من التوحيد",
+          "range": "1-11"
+        },
+        {
+          "title": "الأحزاب المكذبة",
+          "range": "12-16"
+        }
+      ]
+    },
+    {
+      "file": "02-dawud-wasulayman.html",
+      "title": "داود وسليمان",
+      "range": "17-40",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "داود والخصمان",
+          "range": "17-26"
+        },
+        {
+          "title": "حكمة الخلق والكتاب المبارك",
+          "range": "27-29"
+        },
+        {
+          "title": "سليمان",
+          "range": "30-40"
+        }
+      ]
+    },
+    {
+      "file": "03-ayyub-walmaab.html",
+      "title": "أيوب والأنبياء والمآب",
+      "range": "41-64",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "أيوب وأولو الأيدي والأبصار",
+          "range": "41-48"
+        },
+        {
+          "title": "مآب المتقين",
+          "range": "49-54"
+        },
+        {
+          "title": "مآب الطاغين",
+          "range": "55-64"
+        }
+      ]
+    },
+    {
+      "file": "04-alnaba-alazim-waiblis.html",
+      "title": "النبأ العظيم وقصة إبليس",
+      "range": "65-88",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "النذير والنبأ العظيم",
+          "range": "65-70"
+        },
+        {
+          "title": "آدم وإبليس والختام",
+          "range": "71-88"
+        }
+      ]
+    }
+  ]
+}

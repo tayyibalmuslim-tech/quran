@@ -1,0 +1,108 @@
+{
+  "id": 37,
+  "name_ar": "الصافات",
+  "type": "مكية",
+  "total_verses": 182,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alqasam-wal-bath.html",
+      "title": "القسم بالملائكة والتوحيد والبعث",
+      "range": "1-39",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "القسم بالملائكة وحفظ السماء",
+          "range": "1-10"
+        },
+        {
+          "title": "إنكار البعث والزجرة",
+          "range": "11-21"
+        },
+        {
+          "title": "حشر الظالمين وتلاومهم",
+          "range": "22-39"
+        }
+      ]
+    },
+    {
+      "file": "02-almukhlasun-wa-ahl-aljahim.html",
+      "title": "المخلصون وأهل الجحيم",
+      "range": "40-74",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "نعيم المخلصين وحوار القرين",
+          "range": "40-61"
+        },
+        {
+          "title": "شجرة الزقوم واتباع الآباء",
+          "range": "62-74"
+        }
+      ]
+    },
+    {
+      "file": "03-nuh-wa-ibrahim.html",
+      "title": "نوح وإبراهيم",
+      "range": "75-113",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "نوح",
+          "range": "75-82"
+        },
+        {
+          "title": "إبراهيم وتحطيم الأصنام",
+          "range": "83-98"
+        },
+        {
+          "title": "الذبيح والفداء",
+          "range": "99-113"
+        }
+      ]
+    },
+    {
+      "file": "04-musa-wailyas-walut-wayunus.html",
+      "title": "موسى وإلياس ولوط ويونس",
+      "range": "114-148",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "موسى وهارون",
+          "range": "114-122"
+        },
+        {
+          "title": "إلياس",
+          "range": "123-132"
+        },
+        {
+          "title": "لوط",
+          "range": "133-138"
+        },
+        {
+          "title": "يونس",
+          "range": "139-148"
+        }
+      ]
+    },
+    {
+      "file": "05-ibtal-alwalad-walkhitam.html",
+      "title": "إبطال نسبة الولد والختام",
+      "range": "149-182",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "إبطال دعوى البنات والنسب بالجن",
+          "range": "149-166"
+        },
+        {
+          "title": "وعد النصر والختام",
+          "range": "167-182"
+        }
+      ]
+    }
+  ]
+}

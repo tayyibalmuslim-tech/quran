@@ -279,21 +279,24 @@
   "name_ar": "الصافات",
   "name_translit": "As-Saffat",
   "type": "مكية",
-  "total_verses": 182
+  "total_verses": 182,
+  "folder": "surahs/037-as-saffat"
  },
  {
   "id": 38,
   "name_ar": "ص",
   "name_translit": "Sad",
   "type": "مكية",
-  "total_verses": 88
+  "total_verses": 88,
+  "folder": "surahs/038-sad"
  },
  {
   "id": 39,
   "name_ar": "الزمر",
   "name_translit": "Az-Zumar",
   "type": "مكية",
-  "total_verses": 75
+  "total_verses": 75,
+  "folder": "surahs/039-az-zumar"
  },
  {
   "id": 40,

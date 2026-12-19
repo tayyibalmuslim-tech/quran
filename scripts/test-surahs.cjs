@@ -18,7 +18,7 @@ async function fixture(file){
  assert.deepEqual(errors,[],file);return dom;
 }
 const toAr=n=>String(n).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
-const KEYS=fs.readFileSync(path.join(root,'scripts/surah_builder.py'),'utf8').match(/^KEYS = \[(.*)\]/m)[1].match(/'([^']+)'/g).map(x=>x.slice(1,-1));
+const KEYS=fs.readFileSync(path.join(root,'scripts/surah_builder.py'),'utf8').match(/^KEYS = \[([\s\S]*?)\]/m)[1].match(/'([^']+)'/g).map(x=>x.slice(1,-1));
 async function check(key){
  const plan=fs.readFileSync(path.join(root,`project-docs/${key}-plan.md`),'utf8');
  const folder=plan.match(/\*\*المجلد:\*\*\s*`([^`]+)`/)[1],id=+folder.match(/surahs\/(\d{3})-/)[1];

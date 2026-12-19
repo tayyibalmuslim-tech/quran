@@ -1,0 +1,100 @@
+{
+  "id": 39,
+  "name_ar": "الزمر",
+  "type": "مكية",
+  "total_verses": 75,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-ikhlas-aldin.html",
+      "title": "إخلاص الدين لله",
+      "range": "1-9",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "إخلاص الدين ونفي الولد",
+          "range": "1-4"
+        },
+        {
+          "title": "دلائل الخلق وتقلب الإنسان والقانت",
+          "range": "5-9"
+        }
+      ]
+    },
+    {
+      "file": "02-alkhusran-walbushra.html",
+      "title": "الخسران والبشرى",
+      "range": "10-20",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "أوامر للنبي والخاسرون",
+          "range": "10-16"
+        },
+        {
+          "title": "أولو الألباب والغرف",
+          "range": "17-20"
+        }
+      ]
+    },
+    {
+      "file": "03-alquran-wamathal-alshirk.html",
+      "title": "القرآن ومثل الشرك",
+      "range": "21-35",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "الزرع وشرح الصدر وأحسن الحديث",
+          "range": "21-26"
+        },
+        {
+          "title": "مثل الرجلين والموت والاختصام",
+          "range": "27-35"
+        }
+      ]
+    },
+    {
+      "file": "04-kifayat-allah.html",
+      "title": "كفاية الله ومشيئته",
+      "range": "36-52",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "كفاية الله والتوكل",
+          "range": "36-41"
+        },
+        {
+          "title": "التوفي والشفاعة والاشمئزاز",
+          "range": "42-48"
+        },
+        {
+          "title": "النعمة فتنة",
+          "range": "49-52"
+        }
+      ]
+    },
+    {
+      "file": "05-rahmat-allah-walqiyama.html",
+      "title": "رحمة الله ومشاهد القيامة",
+      "range": "53-75",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "لا تقنطوا من رحمة الله",
+          "range": "53-61"
+        },
+        {
+          "title": "مقاليد السماوات وتعظيم الله",
+          "range": "62-67"
+        },
+        {
+          "title": "النفخ وسوق الزمر",
+          "range": "68-75"
+        }
+      ]
+    }
+  ]
+}
