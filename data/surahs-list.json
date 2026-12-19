@@ -359,14 +359,16 @@
   "name_ar": "محمد",
   "name_translit": "Muhammad",
   "type": "مدنية",
-  "total_verses": 38
+  "total_verses": 38,
+  "folder": "surahs/047-muhammad"
  },
  {
   "id": 48,
   "name_ar": "الفتح",
   "name_translit": "Al-Fath",
   "type": "مدنية",
-  "total_verses": 29
+  "total_verses": 29,
+  "folder": "surahs/048-al-fath"
  },
  {
   "id": 49,

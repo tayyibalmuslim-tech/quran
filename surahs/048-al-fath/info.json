@@ -1,0 +1,56 @@
+{
+  "id": 48,
+  "name_ar": "الفتح",
+  "type": "مدنية",
+  "total_verses": 29,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alfath-almubin.html",
+      "title": "الفتح المبين",
+      "range": "1-10",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "الفتح والسكينة",
+          "range": "1-7"
+        },
+        {
+          "title": "الرسالة والبيعة",
+          "range": "8-10"
+        }
+      ]
+    },
+    {
+      "file": "02-almukhallafun.html",
+      "title": "المخلفون من الأعراب",
+      "range": "11-17",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "المخلفون من الأعراب",
+          "range": "11-17"
+        }
+      ]
+    },
+    {
+      "file": "03-bayat-alridwan.html",
+      "title": "بيعة الرضوان والوعد",
+      "range": "18-29",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "رضا الله والمغانم",
+          "range": "18-24"
+        },
+        {
+          "title": "الصد عن المسجد وصدق الرؤيا وصفة الصحابة",
+          "range": "25-29"
+        }
+      ]
+    }
+  ]
+}
