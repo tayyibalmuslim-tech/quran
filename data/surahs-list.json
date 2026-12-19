@@ -703,42 +703,48 @@
   "name_ar": "البلد",
   "name_translit": "Al-Balad",
   "type": "مكية",
-  "total_verses": 20
+  "total_verses": 20,
+  "folder": "surahs/090-al-balad"
  },
  {
   "id": 91,
   "name_ar": "الشمس",
   "name_translit": "Ash-Shams",
   "type": "مكية",
-  "total_verses": 15
+  "total_verses": 15,
+  "folder": "surahs/091-ash-shams"
  },
  {
   "id": 92,
   "name_ar": "الليل",
   "name_translit": "Al-Layl",
   "type": "مكية",
-  "total_verses": 21
+  "total_verses": 21,
+  "folder": "surahs/092-al-layl"
  },
  {
   "id": 93,
   "name_ar": "الضحى",
   "name_translit": "Ad-Duhaa",
   "type": "مكية",
-  "total_verses": 11
+  "total_verses": 11,
+  "folder": "surahs/093-ad-duha"
  },
  {
   "id": 94,
   "name_ar": "الشرح",
   "name_translit": "Ash-Sharh",
   "type": "مكية",
-  "total_verses": 8
+  "total_verses": 8,
+  "folder": "surahs/094-ash-sharh"
  },
  {
   "id": 95,
   "name_ar": "التين",
   "name_translit": "At-Tin",
   "type": "مكية",
-  "total_verses": 8
+  "total_verses": 8,
+  "folder": "surahs/095-at-tin"
  },
  {
   "id": 96,
@@ -753,21 +759,24 @@
   "name_ar": "القدر",
   "name_translit": "Al-Qadr",
   "type": "مكية",
-  "total_verses": 5
+  "total_verses": 5,
+  "folder": "surahs/097-al-qadr"
  },
  {
   "id": 98,
   "name_ar": "البينة",
   "name_translit": "Al-Bayyinah",
   "type": "مدنية",
-  "total_verses": 8
+  "total_verses": 8,
+  "folder": "surahs/098-al-bayyina"
  },
  {
   "id": 99,
   "name_ar": "الزلزلة",
   "name_translit": "Az-Zalzalah",
   "type": "مدنية",
-  "total_verses": 8
+  "total_verses": 8,
+  "folder": "surahs/099-az-zalzala"
  },
  {
   "id": 100,

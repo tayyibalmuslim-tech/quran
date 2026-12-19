@@ -1,0 +1,28 @@
+{
+  "id": 99,
+  "name_ar": "الزلزلة",
+  "type": "مدنية",
+  "total_verses": 8,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-zilzal-alard.html",
+      "title": "زلزلة الأرض",
+      "range": "1-8",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "زلزلة الأرض وتحديثها بأخبارها",
+          "range": "1-5"
+        },
+        {
+          "title": "صدور الناس أشتاتًا ورؤية الأعمال",
+          "range": "6-8"
+        }
+      ]
+    }
+  ]
+}
