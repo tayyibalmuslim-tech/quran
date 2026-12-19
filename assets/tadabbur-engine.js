@@ -178,8 +178,17 @@
     initSheikhLayer(cloudPage);
     initAnkiButton();
     initPageDock();
+    initParagraphMarks();
     scrollToHashTarget();
   });
+
+  /* ---------- علامات المتابعة (حفظ · مراجعة · قراءة · تفسير) بجانب عنوان كل فقرة — المنطق في assets/paragraph-marks.js ---------- */
+  function initParagraphMarks(){
+    if(!document.querySelector('.sub-block .verses-text')) return;
+    loadScript(SITE_ROOT + 'assets/paragraph-marks.js')
+      .then(()=> window.TadabburMarks.initPage({ surah: SURAH_ID, root: SITE_ROOT }))
+      .catch(e => console.error('تعذر تحميل علامات المتابعة:', e));
+  }
 
   /* ============================================
      طبقة «ملاحظات الشيوخ»: بياناتها في data/ ومنطقها في assets/sheikh-layer.js

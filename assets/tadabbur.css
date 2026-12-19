@@ -861,3 +861,40 @@ body:has(.sl-editor) .tdb-dock{ display:none !important; }
 /* «الآيات فقط»: يبقى نص الفقرات وحده */
 body.tdb-verses-only .sub-block .field:not(:has(.verses-text)),
 body.tdb-verses-only main > .sl-bar{ display:none !important; }
+
+/* ============================================
+   علامات المتابعة والجزء والحزب والربع تحت عنوان الفقرة (assets/paragraph-marks.js)
+   ============================================ */
+.pm-row{
+  width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px;
+}
+.pm-bar{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.pm-box{
+  display:inline-flex; align-items:center; gap:4px;
+  font-family:'Tajawal', Tahoma, sans-serif; font-size:13px; font-weight:400;
+  color:var(--ink-soft, #6B6355);
+  border:1px solid var(--line, #D9CFB8); border-radius:16px;
+  padding:3px 9px; cursor:pointer; user-select:none; line-height:1.4;
+  background:transparent;
+}
+.pm-box input{ margin:0; width:15px; height:15px; accent-color:var(--gold-deep, #7C6329); cursor:pointer; }
+.pm-box:has(input:checked){ color:#fff; border-color:transparent; }
+.pm-hifz:has(input:checked){ background:#23733f; }
+.pm-muraja:has(input:checked){ background:#2A5C87; }
+.pm-qiraa:has(input:checked){ background:#7C6329; }
+.pm-tafsir:has(input:checked){ background:#8A3B5C; }
+.pm-box:has(input:focus-visible){ outline:3px solid var(--gold, #A8863B); outline-offset:2px; }
+.pm-pos{
+  font-family:'Tajawal', Tahoma, sans-serif; font-size:12.5px; font-weight:400;
+  color:var(--gold-deep, #7C6329);
+}
+.pm-pos:empty{ display:none; }
+.pm-toast{
+  position:fixed; inset-inline:16px; bottom:140px; margin:auto; max-width:520px; z-index:60;
+  background:#2B2620; color:#fff; border-radius:12px; padding:10px 14px;
+  font-family:'Tajawal', Tahoma, sans-serif; font-size:14px; line-height:1.7; text-align:center;
+  opacity:0; transform:translateY(8px); pointer-events:none; transition:opacity .2s, transform .2s;
+}
+.pm-toast.show{ opacity:1; transform:none; }
+@media (max-width:600px){ .pm-box{ font-size:12.5px; padding:3px 8px; } }
+@media print{ .pm-row, .pm-toast{ display:none !important; } }
