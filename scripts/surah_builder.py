@@ -1,4 +1,4 @@
-"""بانٍ عام لسور مصحف التدبر (المؤمنون ← يس فما بعدها) على محرك build_hajj.py نفسه.
+"""بانٍ عام لسور مصحف التدبر (المؤمنون ← الناس) على محرك build_hajj.py نفسه.
 
 كل سورة يعرّفها ملفان مرجعيان فقط، بلا كود خاص بها:
   project-docs/{key}-plan.md      الخطة: المجلد، وأسماء ملفات المحاور الثابتة، وجدول المحاور والفقرات، ونص المقدمة
@@ -16,7 +16,16 @@ import re, json, html, sys, unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 # السور المبنية بهذا البانِي، بالترتيب (المفتاح = اسم ملفي الخطة والقاموس)
-KEYS = ['muminun', 'nur', 'furqan', 'shuara', 'naml', 'qasas', 'ankabut', 'rum', 'luqman', 'sajda', 'ahzab', 'saba', 'fatir', 'yasin']
+KEYS = [
+    'muminun', 'nur', 'furqan', 'shuara', 'naml', 'qasas', 'ankabut', 'rum', 'luqman', 'sajda',
+    'ahzab', 'saba', 'fatir', 'yasin', 'saffat', 'sad', 'zumar', 'ghafir', 'fussilat', 'shura',
+    'zukhruf', 'dukhan', 'jathiya', 'ahqaf', 'muhammad', 'fath', 'qaf', 'dhariyat', 'tur', 'najm',
+    'qamar', 'rahman', 'waqia', 'hadid', 'mujadala', 'hashr', 'mumtahana', 'saff', 'jumua',
+    'munafiqun', 'taghabun', 'talaq', 'tahrim', 'inshiqaq', 'buruj', 'tariq', 'ala', 'ghashiya',
+    'fajr', 'balad', 'shams', 'layl', 'duha', 'sharh', 'tin', 'qadr', 'bayyina', 'zalzala',
+    'adiyat', 'qaria', 'takathur', 'asr', 'humaza', 'fil', 'quraysh', 'maun', 'kawthar', 'kafirun',
+    'nasr', 'masad', 'ikhlas', 'falaq', 'nas'
+]
 COLORS = ['gold', 'coral', 'purple', 'teal', 'blue', 'green']
 INTRO_FILE = '00-muqaddimat-alsurah.html'
 AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')

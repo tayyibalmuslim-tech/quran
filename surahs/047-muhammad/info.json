@@ -1,0 +1,56 @@
+{
+  "id": 47,
+  "name_ar": "محمد",
+  "type": "مدنية",
+  "total_verses": 38,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alfariqan-waahkam-alqital.html",
+      "title": "الفريقان وأحكام القتال",
+      "range": "1-15",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "أعمال الفريقين وأحكام الأسرى",
+          "range": "1-6"
+        },
+        {
+          "title": "نصر المؤمنين وهلاك الكافرين وأنهار الجنة",
+          "range": "7-15"
+        }
+      ]
+    },
+    {
+      "file": "02-almunafiqun.html",
+      "title": "المنافقون",
+      "range": "16-31",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "المنافقون وأشراط الساعة والتوحيد",
+          "range": "16-19"
+        },
+        {
+          "title": "مرض القلوب والتدبر والارتداد",
+          "range": "20-31"
+        }
+      ]
+    },
+    {
+      "file": "03-altaa-walinfaq.html",
+      "title": "الطاعة والإنفاق",
+      "range": "32-38",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "الطاعة والثبات والإنفاق",
+          "range": "32-38"
+        }
+      ]
+    }
+  ]
+}

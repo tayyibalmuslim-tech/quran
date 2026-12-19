@@ -279,84 +279,96 @@
   "name_ar": "الصافات",
   "name_translit": "As-Saffat",
   "type": "مكية",
-  "total_verses": 182
+  "total_verses": 182,
+  "folder": "surahs/037-as-saffat"
  },
  {
   "id": 38,
   "name_ar": "ص",
   "name_translit": "Sad",
   "type": "مكية",
-  "total_verses": 88
+  "total_verses": 88,
+  "folder": "surahs/038-sad"
  },
  {
   "id": 39,
   "name_ar": "الزمر",
   "name_translit": "Az-Zumar",
   "type": "مكية",
-  "total_verses": 75
+  "total_verses": 75,
+  "folder": "surahs/039-az-zumar"
  },
  {
   "id": 40,
   "name_ar": "غافر",
   "name_translit": "Ghafir",
   "type": "مكية",
-  "total_verses": 85
+  "total_verses": 85,
+  "folder": "surahs/040-ghafir"
  },
  {
   "id": 41,
   "name_ar": "فصلت",
   "name_translit": "Fussilat",
   "type": "مكية",
-  "total_verses": 54
+  "total_verses": 54,
+  "folder": "surahs/041-fussilat"
  },
  {
   "id": 42,
   "name_ar": "الشورى",
   "name_translit": "Ash-Shuraa",
   "type": "مكية",
-  "total_verses": 53
+  "total_verses": 53,
+  "folder": "surahs/042-ash-shura"
  },
  {
   "id": 43,
   "name_ar": "الزخرف",
   "name_translit": "Az-Zukhruf",
   "type": "مكية",
-  "total_verses": 89
+  "total_verses": 89,
+  "folder": "surahs/043-az-zukhruf"
  },
  {
   "id": 44,
   "name_ar": "الدخان",
   "name_translit": "Ad-Dukhan",
   "type": "مكية",
-  "total_verses": 59
+  "total_verses": 59,
+  "folder": "surahs/044-ad-dukhan"
  },
  {
   "id": 45,
   "name_ar": "الجاثية",
   "name_translit": "Al-Jathiyah",
   "type": "مكية",
-  "total_verses": 37
+  "total_verses": 37,
+  "folder": "surahs/045-al-jathiya"
  },
  {
   "id": 46,
   "name_ar": "الأحقاف",
   "name_translit": "Al-Ahqaf",
   "type": "مكية",
-  "total_verses": 35
+  "total_verses": 35,
+  "folder": "surahs/046-al-ahqaf"
  },
  {
   "id": 47,
   "name_ar": "محمد",
   "name_translit": "Muhammad",
   "type": "مدنية",
-  "total_verses": 38
+  "total_verses": 38,
+  "folder": "surahs/047-muhammad"
  },
  {
   "id": 48,
   "name_ar": "الفتح",
   "name_translit": "Al-Fath",
   "type": "مدنية",
-  "total_verses": 29
+  "total_verses": 29,
+  "folder": "surahs/048-al-fath"
  },
  {
   "id": 49,

@@ -1,0 +1,100 @@
+{
+  "id": 40,
+  "name_ar": "غافر",
+  "type": "مكية",
+  "total_verses": 85,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-sifat-allah-wajidal-alkafirin.html",
+      "title": "صفات الله وجدال الكافرين",
+      "range": "1-20",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "صفات المنزل وجدال الكافرين",
+          "range": "1-6"
+        },
+        {
+          "title": "دعاء حملة العرش للمؤمنين",
+          "range": "7-9"
+        },
+        {
+          "title": "مقت الكافرين ويوم التلاق",
+          "range": "10-20"
+        }
+      ]
+    },
+    {
+      "file": "02-mumin-al-firawn.html",
+      "title": "مؤمن آل فرعون",
+      "range": "21-35",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "عاقبة السابقين وموسى وفرعون",
+          "range": "21-27"
+        },
+        {
+          "title": "نصيحة مؤمن آل فرعون",
+          "range": "28-35"
+        }
+      ]
+    },
+    {
+      "file": "03-alsarh-wadawat-alnaja.html",
+      "title": "الصرح ودعوة النجاة",
+      "range": "36-50",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "الصرح وتتمة النصيحة",
+          "range": "36-44"
+        },
+        {
+          "title": "عذاب آل فرعون وتحاج أهل النار",
+          "range": "45-50"
+        }
+      ]
+    },
+    {
+      "file": "04-nasr-alrusul-wadalail-alqudra.html",
+      "title": "نصر الرسل ودلائل القدرة",
+      "range": "51-68",
+      "color": "teal",
+      "subsections": [
+        {
+          "title": "نصر الرسل والصبر",
+          "range": "51-56"
+        },
+        {
+          "title": "خلق السماوات والدعاء والنعم",
+          "range": "57-65"
+        },
+        {
+          "title": "أطوار الخلق",
+          "range": "66-68"
+        }
+      ]
+    },
+    {
+      "file": "05-almujadilun-wasunnat-allah.html",
+      "title": "المجادلون وسنة الله",
+      "range": "69-85",
+      "color": "blue",
+      "subsections": [
+        {
+          "title": "المجادلون وعذابهم والصبر",
+          "range": "69-78"
+        },
+        {
+          "title": "الأنعام وعاقبة السابقين",
+          "range": "79-85"
+        }
+      ]
+    }
+  ]
+}
