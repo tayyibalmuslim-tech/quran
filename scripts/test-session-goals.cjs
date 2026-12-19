@@ -1,0 +1,129 @@
+// NODE_PATH=/path/to/node_modules node scripts/test-session-goals.cjs   (jsdom 26)
+// «هدف الجلسة» في صفحة «متابعتي»: الوحدات الخمس بطريقتيها (معيّنة / ما يعادل)، والسهمان، والمؤقت، والسجل.
+const {JSDOM,ResourceLoader,VirtualConsole}=require('jsdom');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..');
+class Resources extends ResourceLoader {
+ fetch(url){const u=new URL(url);
+  if(u.hostname!=='quran.test'||u.pathname.endsWith('firebase-sync.js'))return Promise.resolve(Buffer.from(''));
+  return Promise.resolve(fs.readFileSync(path.join(root,u.pathname)));}
+}
+async function fixture(file,seed={}){
+ const errors=[],vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e.message));
+ const dom=new JSDOM(fs.readFileSync(path.join(root,file),'utf8'),{url:'https://quran.test/'+file,runScripts:'dangerously',resources:new Resources(),virtualConsole:vc,pretendToBeVisual:true,beforeParse(w){
+  w.fetch=async url=>{const f=path.join(root,new URL(url,w.location.href).pathname);return {ok:fs.existsSync(f),text:async()=>fs.readFileSync(f,'utf8'),json:async()=>JSON.parse(fs.readFileSync(f,'utf8'))};};
+  w.scrollTo=()=>{};
+  Object.entries(seed).forEach(([k,v])=>w.localStorage.setItem(k,v));
+ }});
+ await new Promise(r=>dom.window.addEventListener('load',r));
+ return {dom,errors};
+}
+const wait=async(fn,ms=5000)=>{const t=Date.now();while(Date.now()-t<ms){const v=fn();if(v)return v;await new Promise(r=>setTimeout(r,40));}throw Error('timeout');};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const en=s=>String(s).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+
+(async()=>{
+ const seed={'quran-tadabbur-marks':JSON.stringify({data:{hifz:[{s:23,r:'1-11',ts:10}],muraja:[],qiraa:[{s:23,r:'51-56',ts:11}],tafsir:[{s:23,r:'1-11',ts:12}]},ts:5})};
+ const {dom,errors}=await fixture('marks.html',seed);const w=dom.window,d=w.document;
+ await wait(()=>d.querySelectorAll('.pm-card').length===3&&d.querySelector('.sg-open'));
+ const store=()=>JSON.parse(w.localStorage.getItem('quran-tadabbur-goals')||'{"data":{"active":{},"history":[]}}').data;
+ const marks=()=>JSON.parse(w.localStorage.getItem('quran-tadabbur-marks')).data;
+ const card=t=>d.querySelector('.pm-'+t+' .pm-card');
+ const tool=(t,n)=>card(t).querySelector('.pm-tools button:nth-child('+n+')');
+ // زر 🎯 بجانب كل علامة، و✕ يبقى آخر الأزرار
+ [...d.querySelectorAll('.pm-card')].forEach(c=>{assert(c.querySelector('.pm-tools .sg-open'),'goal button on every mark');assert.equal(c.querySelector('.pm-tools button:last-child').textContent,'✕');});
+ assert.match(d.querySelector('.sg-history h2').textContent,/سجل الجلسات \(٠\)/);
+ const open=async t=>{const b=card(t).querySelector('.sg-open');b.click();assert.equal(card(t).querySelector('.sg-form').hidden,false);return card(t).querySelector('.sg-form');};
+ const pick=(f,v)=>{const r=f.querySelector('input[type=radio][value="'+v+'"]');r.click();};
+ const go=f=>f.querySelector('.sg-go').click();
+
+ // 1) ما يعادل فقرتين (قراءة): ← يزيد، → يرجع، والإتمام بعد فقرتين
+ let f=await open('qiraa');
+ assert.deepEqual([...f.querySelectorAll('.sg-chip span')].map(s=>s.textContent),['صفحات','فقرات','أرباع','أحزاب','أجزاء','معيّنة','ما يعادل']);
+ pick(f,'para');pick(f,'amount');f.elements.amount.value='2';go(f);
+ await wait(()=>card('qiraa').querySelector('.sg-panel'));
+ assert.match(card('qiraa').querySelector('.sg-title').textContent,/ما يعادل ٢ فقرات/);
+ assert.match(card('qiraa').querySelector('.sg-progress').textContent,/أنهيت ٠ من ٢ فقرات/);
+ tool('qiraa',2).click();
+ await wait(()=>marks().qiraa[0].r==='57-62'&&/أنهيت ١ من ٢/.test(card('qiraa')?.querySelector('.sg-progress')?.textContent||''));
+ await sleep(300);tool('qiraa',1).click();
+ await wait(()=>marks().qiraa[0].r==='51-56'&&/أنهيت ٠ من ٢/.test(card('qiraa')?.querySelector('.sg-progress')?.textContent||''));
+ assert.equal(Object.values(store().active)[0].done,0,'back arrow takes the step back');
+ await sleep(300);tool('qiraa',2).click();
+ await wait(()=>marks().qiraa[0].r==='57-62');await sleep(300);tool('qiraa',2).click();
+ await wait(()=>card('qiraa')?.querySelector('.sg-panel.done'));
+ assert.match(card('qiraa').querySelector('.sg-cheer').textContent,/أتممت هدف الجلسة/);
+ assert.match(d.querySelector('.pm-toast').textContent,/🎉/);
+ assert.equal(store().history.length,1);assert.equal(store().history[0].done,true);
+ assert.match(d.querySelector('.sg-history h2').textContent,/\(١\)/);
+ card('qiraa').querySelector('.sg-ok').click();
+ await wait(()=>!Object.keys(store().active).length&&card('qiraa')?.querySelector('.sg-open'));
+
+ // 2) صفحة معيّنة (حفظ): العلامة تنتقل لأول فقرة في الصفحة، والإتمام بعد آخر فقرة فيها
+ const P=w.MUSHAF_PAGES;const pg=P.findIndex(([s,a])=>s===23&&a>12)+1; // أول صفحة تبدأ داخل المؤمنون بعد الآية 12
+ const [ps,pa]=P[pg-1],[,pb]=P[pg];
+ f=await open('hifz');pick(f,'page');pick(f,'range');
+ assert.equal(f.elements.from.value,String(P.findIndex(([s,a])=>s===23&&a===1)+1),'defaults to the page of the mark');
+ f.elements.from.value=String(pg);f.elements.to.value=String(pg);go(f);
+ const paras=JSON.parse(fs.readFileSync(path.join(root,'surahs/023-al-muminun/info.json'),'utf8')).mahawir.flatMap(m=>m.subsections.map(s=>s.range.split('-').map(Number)));
+ const firstP=paras.find(([a,b])=>b>=pa);
+ await wait(()=>marks().hifz[0].r===firstP.join('-')&&card('hifz')?.querySelector('.sg-panel'));
+ assert.equal(marks().hifz[0].ts,10,'the mark keeps its identity when moved to the range');
+ assert.match(card('hifz').querySelector('.sg-title').textContent,new RegExp('الصفحة '+[...String(pg)].map(c=>'٠١٢٣٤٥٦٧٨٩'[c]).join('')));
+ assert.match(card('hifz').querySelector('.sg-where').textContent,/أنت الآن عند صفحة/);
+ const inRange=paras.filter(([a,b])=>b>=pa&&a<=pb-1).length;
+ for(let k=0;k<inRange;k++){
+  await sleep(300);
+  assert(!store().active['hifz:10'].completedAt,'not complete before the last paragraph of the range');
+  tool('hifz',2).click();
+  await wait(()=>store().active['hifz:10'].steps.length===k+1);
+ }
+ await wait(()=>card('hifz')?.querySelector('.sg-panel.done'));
+ const gh=store().active['hifz:10'];assert(Math.abs(gh.done-gh.target)<1e-6,'range progress sums to the range');
+ // المدى يقيس حروف الصفحة وحدها
+ const L=w.VERSE_LETTERS[22];const want=L.slice(pa-1,pb-1).reduce((a,b)=>a+b,0);assert.equal(gh.target,want);
+
+ // 3) ما يعادل نصف صفحة (تفسير): بحجم النص
+ f=await open('tafsir');pick(f,'page');pick(f,'amount');f.elements.amount.value='0.5';go(f);
+ await wait(()=>card('tafsir')?.querySelector('.sg-panel'));
+ const total=w.VERSE_LETTERS.flat().reduce((a,b)=>a+b,0);
+ let gt=store().active['tafsir:12'];assert(Math.abs(gt.target-total/604/2)<1e-6,'half a page of letters');
+ // المؤقت: إيقاف واستئناف
+ card('tafsir').querySelector('.sg-pause').click();
+ await wait(()=>store().active['tafsir:12'].runSince===0&&/استئناف/.test(card('tafsir')?.querySelector('.sg-pause')?.textContent||''));
+ card('tafsir').querySelector('.sg-pause').click();
+ await wait(()=>store().active['tafsir:12'].runSince>0);
+ assert.match(card('tafsir').querySelector('.sg-clock').textContent,/^[٠-٩]+:[٠-٩]{2}$/);
+ await sleep(300);tool('tafsir',2).click();
+ await wait(()=>store().active['tafsir:12'].steps.length===1);
+ gt=store().active['tafsir:12'];
+ assert.equal(gt.done,L.slice(0,11).reduce((a,b)=>a+b,0),'a finished paragraph adds its letters');
+ assert.equal(!!gt.completedAt,gt.done>=gt.target,'complete exactly when the volume is reached');
+ await sleep(300);
+ if(!gt.completedAt){card('tafsir').querySelector('.sg-end').click();}else{card('tafsir').querySelector('.sg-ok').click();}
+ await wait(()=>!store().active['tafsir:12']);
+ assert.equal(store().history.length,3);
+
+ // 4) مدى في سور لم تُضف بعد: رسالة لا هدف
+ await wait(()=>card('tafsir')?.querySelector('.sg-open'));
+ f=await open('tafsir');pick(f,'juz');pick(f,'range');
+ assert.equal(f.elements.from.options.length,30);
+ f.elements.from.value='4';f.elements.to.value='4';go(f);
+ await wait(()=>/لم تُضَف/.test(card('tafsir').querySelector('.sg-err').textContent));
+ assert(!store().active['tafsir:12']);
+ // الأرباع ٢٤٠ والأحزاب ٦٠ والفقرات بمجموعات السور
+ pick(f,'quarter');assert.equal(f.elements.from.options.length,240);
+ pick(f,'hizb');assert.equal(f.elements.from.options.length,60);
+ pick(f,'para');assert(f.elements.from.querySelector('optgroup[label="سورة المؤمنون"]'));
+ // البداية بعد النهاية
+ f.elements.from.value='5';f.elements.to.value='3';go(f);
+ await wait(()=>/قبل النهاية/.test(card('tafsir').querySelector('.sg-err').textContent));
+
+ // 5) السجل
+ const log=[...d.querySelectorAll('.sg-log li')];
+ assert.equal(log.length,3);assert(log[log.length-1].classList.contains('ok'),'oldest entry: the completed paragraphs goal');
+ assert.match(log[0].textContent,/تفسير/);
+ assert.deepEqual(errors,[],'marks.html');
+ w.close();
+ console.log('PASS session goals: goal button per mark; amount by paragraphs counts steps and the back arrow undoes one; a specific page moves the mark and completes after its last paragraph with the page letters as target; amount by pages measures letters; pause/resume clock; unbuilt ranges refused; history logged.');
+})().catch(e=>{console.error(e);process.exit(1);});

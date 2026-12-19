@@ -77,7 +77,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const m=await fixture('marks.html',seed);const mw=m.dom.window,md=mw.document;
  await wait(()=>md.querySelectorAll('.pm-card').length===3);
  const sections=[...md.querySelectorAll('.pm-section h2')].map(h=>h.textContent);
- assert.deepEqual(sections,['حفظ (٢ من ٢)','مراجعة (٠ من ٢)','قراءة (١ من ١)','تفسير (٠ من ١)']);
+ assert.deepEqual(sections,['حفظ (٢ من ٢)','مراجعة (٠ من ٢)','قراءة (١ من ١)','تفسير (٠ من ١)','📜 سجل الجلسات (٠)']);
  const qiraa=md.querySelector('.pm-qiraa .pm-card');
  assert(qiraa.querySelector('.pm-verses .wq'),'verses come with word meanings');
  assert.match(qiraa.querySelector('.pm-verses').textContent,/أَفۡلَحَ/);
@@ -104,7 +104,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  // الإزالة
  await wait(()=>md.querySelector('.pm-qiraa .pm-card'));
  await sleep(400);
- md.querySelector('.pm-qiraa .pm-tools button:nth-child(3)').click();
+ md.querySelector('.pm-qiraa .pm-tools button:last-child').click();
  await wait(()=>JSON.parse(mw.localStorage.getItem('quran-tadabbur-marks')).data.qiraa.length===0);
  await sleep(500);
  assert.equal(mw.hacked,undefined);

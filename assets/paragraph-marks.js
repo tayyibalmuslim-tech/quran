@@ -7,7 +7,8 @@
    - التخزين: محليًّا (quran-tadabbur-marks) وسحابيًّا في مستند pages/_marks بحقل marks،
      والأحدث وقتًا هو الذي يُعتمد، كبقية بيانات المحرك.
    - صفحة marks.html («متابعتي») تعرض كل فقرة معلَّمة بنص آياتها (بمعاني المفردات) وملاحظاتك عليها،
-     وبجانب كل علامة سهمان ينقلانها إلى الفقرة السابقة أو التالية في ترتيب المصحف.
+     وبجانب كل علامة سهمان ينقلانها إلى الفقرة السابقة أو التالية في ترتيب المصحف،
+     وزر 🎯 «هدف الجلسة» من assets/session-goals.js إن حُمّل في الصفحة.
    هذه أداة تنظيم بيانات المستخدم، فلا تحمل تنبيه الذكاء الاصطناعي.
    ============================================ */
 (function(){
@@ -336,6 +337,14 @@
     const list = await paragraphIndex(root);
     const Q = await loadQuarters(root).catch(() => null);
     const pos = (m) => list.findIndex(x => x.s === m.s && x.r === m.r);
+    // أهداف الجلسة (session-goals.js) إن حُمّلت في الصفحة
+    const G = window.TadabburGoals;
+    if(G) await G.init(root, list).catch(e => console.error('تعذر تحميل بيانات أهداف الجلسة:', e));
+    const step = (type, m, i, dir) => {
+      const to = list[i + dir];
+      if(G) G.onStep(type, m, m, to, dir);
+      move(type, m, to);
+    };
     async function card(type, m){
       const el = document.createElement('article');
       el.className = 'pm-card';
@@ -358,13 +367,14 @@
       };
       // الصفحة من اليمين لليسار: السهم → للسابق، ← للتالي (كشريط التنقل في المحاور)
       tools.append(
-        mk('→', 'نقل العلامة إلى الفقرة السابقة', () => move(type, m, list[i-1]), !(i > 0)),
-        mk('←', 'نقل العلامة إلى الفقرة التالية', () => move(type, m, list[i+1]), !(i >= 0 && i < list.length - 1)),
+        mk('→', 'نقل العلامة إلى الفقرة السابقة', () => step(type, m, i, -1), !(i > 0)),
+        mk('←', 'نقل العلامة إلى الفقرة التالية (أنهيت هذه الفقرة)', () => step(type, m, i, 1), !(i >= 0 && i < list.length - 1)),
         mk('✕', 'إزالة العلامة', () => set(type, m.s, m.r, false))
       );
       head.append(title, tools);
       el.appendChild(head);
       if(!p) return el;
+      if(G) G.decorate(el, { type, m, i, tools });
       const open = document.createElement('a');
       open.className = 'pm-open';
       open.href = p.url + '#p=' + m.r;
@@ -436,10 +446,12 @@
         return sec;
       }));
       if(id !== renderId) return;
+      if(G) sections.push(G.historySection());
       main.replaceChildren(...sections);
       status.textContent = '';
     }
     listeners.add(render);
+    if(G) G.listen(render);
     await render();
     sync();
   }
@@ -475,7 +487,7 @@
   }
 
   window.TadabburMarks = {
-    TYPES, initPage, sync, set, move, has, paragraphIndex, quarterOf, positionOf,
+    TYPES, initPage, sync, set, move, has, paragraphIndex, quarterOf, positionOf, toast,
     get state(){ return state; },
     initMarksPage(root){
       initNotesToggle();
