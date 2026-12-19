@@ -407,14 +407,16 @@
   "name_ar": "النجم",
   "name_translit": "An-Najm",
   "type": "مكية",
-  "total_verses": 62
+  "total_verses": 62,
+  "folder": "surahs/053-an-najm"
  },
  {
   "id": 54,
   "name_ar": "القمر",
   "name_translit": "Al-Qamar",
   "type": "مكية",
-  "total_verses": 55
+  "total_verses": 55,
+  "folder": "surahs/054-al-qamar"
  },
  {
   "id": 55,

@@ -1,0 +1,64 @@
+{
+  "id": 53,
+  "name_ar": "النجم",
+  "type": "مكية",
+  "total_verses": 62,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-sidq-alwahy.html",
+      "title": "صدق الوحي والمعراج",
+      "range": "1-18",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "صدق الوحي ونزول جبريل",
+          "range": "1-12"
+        },
+        {
+          "title": "الرؤية عند سدرة المنتهى",
+          "range": "13-18"
+        }
+      ]
+    },
+    {
+      "file": "02-butlan-alawthan.html",
+      "title": "بطلان الأوثان",
+      "range": "19-32",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "اللات والعزى ومناة والظن",
+          "range": "19-28"
+        },
+        {
+          "title": "الإعراض عن المتولين والجزاء",
+          "range": "29-32"
+        }
+      ]
+    },
+    {
+      "file": "03-suhuf-musa-wa-ibrahim.html",
+      "title": "صحف موسى وإبراهيم والنذير",
+      "range": "33-62",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "المتولي وما في الصحف",
+          "range": "33-41"
+        },
+        {
+          "title": "قدرة الله وإهلاك الأمم",
+          "range": "42-55"
+        },
+        {
+          "title": "أزفت الآزفة والسجود",
+          "range": "56-62"
+        }
+      ]
+    }
+  ]
+}
