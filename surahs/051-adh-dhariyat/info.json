@@ -1,0 +1,60 @@
+{
+  "id": 51,
+  "name_ar": "الذاريات",
+  "type": "مكية",
+  "total_verses": 60,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alqasam-bisidq-aljaza.html",
+      "title": "القسم بصدق الجزاء",
+      "range": "1-23",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "القسم وحال المكذبين",
+          "range": "1-14"
+        },
+        {
+          "title": "المتقون والآيات",
+          "range": "15-23"
+        }
+      ]
+    },
+    {
+      "file": "02-dayf-ibrahim-wamasari-almukadhdhibin.html",
+      "title": "ضيف إبراهيم ومصارع المكذبين",
+      "range": "24-46",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "ضيف إبراهيم وقوم لوط",
+          "range": "24-37"
+        },
+        {
+          "title": "موسى وعاد وثمود ونوح",
+          "range": "38-46"
+        }
+      ]
+    },
+    {
+      "file": "03-alfirar-ila-allah.html",
+      "title": "الفرار إلى الله والغاية من الخلق",
+      "range": "47-60",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "آيات الخلق والفرار إلى الله",
+          "range": "47-55"
+        },
+        {
+          "title": "الغاية من الخلق",
+          "range": "56-60"
+        }
+      ]
+    }
+  ]
+}

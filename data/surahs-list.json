@@ -383,21 +383,24 @@
   "name_ar": "ق",
   "name_translit": "Qaf",
   "type": "مكية",
-  "total_verses": 45
+  "total_verses": 45,
+  "folder": "surahs/050-qaf"
  },
  {
   "id": 51,
   "name_ar": "الذاريات",
   "name_translit": "Adh-Dhariyat",
   "type": "مكية",
-  "total_verses": 60
+  "total_verses": 60,
+  "folder": "surahs/051-adh-dhariyat"
  },
  {
   "id": 52,
   "name_ar": "الطور",
   "name_translit": "At-Tur",
   "type": "مكية",
-  "total_verses": 49
+  "total_verses": 49,
+  "folder": "surahs/052-at-tur"
  },
  {
   "id": 53,
