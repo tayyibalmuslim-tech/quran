@@ -28,7 +28,8 @@
   "name_ar": "النساء",
   "name_translit": "An-Nisa",
   "type": "مدنية",
-  "total_verses": 176
+  "total_verses": 176,
+  "folder": "surahs/004-an-nisa"
  },
  {
   "id": 5,
