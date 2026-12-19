@@ -1,0 +1,60 @@
+{
+  "id": 57,
+  "name_ar": "الحديد",
+  "type": "مدنية",
+  "total_verses": 29,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-asma-allah-walinfaq.html",
+      "title": "أسماء الله والدعوة إلى الإيمان والإنفاق",
+      "range": "1-11",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "تسبيح الله وأسماؤه وصفاته",
+          "range": "1-6"
+        },
+        {
+          "title": "الأمر بالإيمان والإنفاق",
+          "range": "7-11"
+        }
+      ]
+    },
+    {
+      "file": "02-nur-almuminin.html",
+      "title": "نور المؤمنين وخشوع القلوب",
+      "range": "12-19",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "نور المؤمنين وحيرة المنافقين",
+          "range": "12-15"
+        },
+        {
+          "title": "خشوع القلوب والصديقون",
+          "range": "16-19"
+        }
+      ]
+    },
+    {
+      "file": "03-haqiqat-aldunya.html",
+      "title": "حقيقة الدنيا والرسل",
+      "range": "20-29",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "حقيقة الدنيا والقدر",
+          "range": "20-24"
+        },
+        {
+          "title": "الرسل والميزان والحديد وأهل الكتاب",
+          "range": "25-29"
+        }
+      ]
+    }
+  ]
+}

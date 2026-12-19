@@ -1,0 +1,40 @@
+{
+  "id": 66,
+  "name_ar": "التحريم",
+  "type": "مدنية",
+  "total_verses": 12,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-bayt-alnubuwwa.html",
+      "title": "بيت النبوة",
+      "range": "1-5",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "تحريم ما أحل الله والسر المفشى",
+          "range": "1-5"
+        }
+      ]
+    },
+    {
+      "file": "02-amthal-alnisa.html",
+      "title": "وقاية الأهل والأمثال",
+      "range": "6-12",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "وقاية الأنفس والأهل والتوبة النصوح",
+          "range": "6-9"
+        },
+        {
+          "title": "أمثال النساء",
+          "range": "10-12"
+        }
+      ]
+    }
+  ]
+}

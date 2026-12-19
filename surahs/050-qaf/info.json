@@ -1,0 +1,68 @@
+{
+  "id": 50,
+  "name_ar": "ق",
+  "type": "مكية",
+  "total_verses": 45,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-inkar-albath-wadalail-alqudra.html",
+      "title": "إنكار البعث ودلائل القدرة",
+      "range": "1-15",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "تعجبهم من البعث",
+          "range": "1-5"
+        },
+        {
+          "title": "آيات السماء والأرض والمطر",
+          "range": "6-11"
+        },
+        {
+          "title": "المكذبون السابقون",
+          "range": "12-15"
+        }
+      ]
+    },
+    {
+      "file": "02-min-almawt-ila-aljaza.html",
+      "title": "من الموت إلى الجزاء",
+      "range": "16-35",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "الرقابة وسكرة الموت والنفخ",
+          "range": "16-22"
+        },
+        {
+          "title": "القرين وإلقاء الكفار",
+          "range": "23-29"
+        },
+        {
+          "title": "جهنم والجنة",
+          "range": "30-35"
+        }
+      ]
+    },
+    {
+      "file": "03-alibra-walkhitam.html",
+      "title": "العبرة والختام",
+      "range": "36-45",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "الإهلاك والذكرى والتسبيح",
+          "range": "36-40"
+        },
+        {
+          "title": "الصيحة والخروج والتذكير بالقرآن",
+          "range": "41-45"
+        }
+      ]
+    }
+  ]
+}

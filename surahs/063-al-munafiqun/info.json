@@ -1,0 +1,40 @@
+{
+  "id": 63,
+  "name_ar": "المنافقون",
+  "type": "مدنية",
+  "total_verses": 11,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-sifat-almunafiqin.html",
+      "title": "صفات المنافقين",
+      "range": "1-8",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "شهادتهم الكاذبة وصفاتهم",
+          "range": "1-4"
+        },
+        {
+          "title": "استكبارهم ومقالاتهم",
+          "range": "5-8"
+        }
+      ]
+    },
+    {
+      "file": "02-alinfaq-qabl-almawt.html",
+      "title": "التحذير من الإلهاء والإنفاق قبل الموت",
+      "range": "9-11",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "لا تلهكم أموالكم ولا أولادكم",
+          "range": "9-11"
+        }
+      ]
+    }
+  ]
+}

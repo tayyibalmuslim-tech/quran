@@ -1,0 +1,60 @@
+{
+  "id": 59,
+  "name_ar": "الحشر",
+  "type": "مدنية",
+  "total_verses": 24,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-bani-alnadir.html",
+      "title": "إجلاء بني النضير",
+      "range": "1-5",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "إخراج الذين كفروا من أهل الكتاب",
+          "range": "1-5"
+        }
+      ]
+    },
+    {
+      "file": "02-alfay.html",
+      "title": "الفيء وأصناف المؤمنين",
+      "range": "6-10",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "حكم الفيء ومصارفه",
+          "range": "6-7"
+        },
+        {
+          "title": "المهاجرون والأنصار والتابعون",
+          "range": "8-10"
+        }
+      ]
+    },
+    {
+      "file": "03-almunafiqun-walasma.html",
+      "title": "المنافقون والتقوى وأسماء الله",
+      "range": "11-24",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "وعود المنافقين الكاذبة",
+          "range": "11-17"
+        },
+        {
+          "title": "الأمر بالتقوى والنظر للغد",
+          "range": "18-21"
+        },
+        {
+          "title": "أسماء الله الحسنى",
+          "range": "22-24"
+        }
+      ]
+    }
+  ]
+}

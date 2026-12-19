@@ -1,0 +1,40 @@
+{
+  "id": 62,
+  "name_ar": "الجمعة",
+  "type": "مدنية",
+  "total_verses": 11,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-baath-alrasul.html",
+      "title": "بعثة الرسول في الأميين",
+      "range": "1-8",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "الرسول المعلم المزكي",
+          "range": "1-4"
+        },
+        {
+          "title": "مثل الذين حملوا التوراة",
+          "range": "5-8"
+        }
+      ]
+    },
+    {
+      "file": "02-salat-aljumua.html",
+      "title": "صلاة الجمعة",
+      "range": "9-11",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "السعي إلى الجمعة وترك البيع",
+          "range": "9-11"
+        }
+      ]
+    }
+  ]
+}

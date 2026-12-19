@@ -1,0 +1,60 @@
+{
+  "id": 52,
+  "name_ar": "الطور",
+  "type": "مكية",
+  "total_verses": 49,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alqasam-biwuqu-aladhab.html",
+      "title": "القسم بوقوع العذاب",
+      "range": "1-16",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "القسم على وقوع العذاب",
+          "range": "1-8"
+        },
+        {
+          "title": "ويل للمكذبين يومئذ",
+          "range": "9-16"
+        }
+      ]
+    },
+    {
+      "file": "02-naim-almuttaqin.html",
+      "title": "نعيم المتقين",
+      "range": "17-28",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "نعيم المتقين",
+          "range": "17-28"
+        }
+      ]
+    },
+    {
+      "file": "03-mujadalat-almukadhdhibin.html",
+      "title": "مجادلة المكذبين والصبر",
+      "range": "29-49",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "الكاهن والشاعر والتحدي",
+          "range": "29-34"
+        },
+        {
+          "title": "أسئلة الحجة",
+          "range": "35-43"
+        },
+        {
+          "title": "الصبر والتسبيح",
+          "range": "44-49"
+        }
+      ]
+    }
+  ]
+}

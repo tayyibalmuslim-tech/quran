@@ -1,0 +1,56 @@
+{
+  "id": 60,
+  "name_ar": "الممتحنة",
+  "type": "مدنية",
+  "total_verses": 13,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alnahy-an-almuwalat.html",
+      "title": "النهي عن موالاة الأعداء",
+      "range": "1-3",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "لا تتخذوا عدوي وعدوكم أولياء",
+          "range": "1-3"
+        }
+      ]
+    },
+    {
+      "file": "02-uswat-ibrahim.html",
+      "title": "أسوة إبراهيم والبر بالمسالمين",
+      "range": "4-9",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "الأسوة الحسنة في إبراهيم",
+          "range": "4-6"
+        },
+        {
+          "title": "المودة المرجوة والبر بغير المحاربين",
+          "range": "7-9"
+        }
+      ]
+    },
+    {
+      "file": "03-almuhajirat.html",
+      "title": "المهاجرات والبيعة",
+      "range": "10-13",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "امتحان المؤمنات المهاجرات",
+          "range": "10-11"
+        },
+        {
+          "title": "بيعة النساء والختام",
+          "range": "12-13"
+        }
+      ]
+    }
+  ]
+}

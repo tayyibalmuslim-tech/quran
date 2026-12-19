@@ -1,0 +1,64 @@
+{
+  "id": 55,
+  "name_ar": "الرحمن",
+  "type": "مدنية",
+  "total_verses": 78,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-alaa-alkhalq.html",
+      "title": "نعم الله في الخلق",
+      "range": "1-30",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "تعليم القرآن ونظام الكون",
+          "range": "1-13"
+        },
+        {
+          "title": "خلق الثقلين والبحرين",
+          "range": "14-25"
+        },
+        {
+          "title": "الفناء والبقاء",
+          "range": "26-30"
+        }
+      ]
+    },
+    {
+      "file": "02-alhisab.html",
+      "title": "الحساب وأهوال القيامة",
+      "range": "31-45",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "تحدي الثقلين",
+          "range": "31-36"
+        },
+        {
+          "title": "انشقاق السماء وجزاء المجرمين",
+          "range": "37-45"
+        }
+      ]
+    },
+    {
+      "file": "03-aljannatan.html",
+      "title": "الجنتان",
+      "range": "46-78",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "جنتا من خاف مقام ربه",
+          "range": "46-61"
+        },
+        {
+          "title": "الجنتان الأخريان والختام",
+          "range": "62-78"
+        }
+      ]
+    }
+  ]
+}

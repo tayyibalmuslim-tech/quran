@@ -383,119 +383,136 @@
   "name_ar": "ق",
   "name_translit": "Qaf",
   "type": "مكية",
-  "total_verses": 45
+  "total_verses": 45,
+  "folder": "surahs/050-qaf"
  },
  {
   "id": 51,
   "name_ar": "الذاريات",
   "name_translit": "Adh-Dhariyat",
   "type": "مكية",
-  "total_verses": 60
+  "total_verses": 60,
+  "folder": "surahs/051-adh-dhariyat"
  },
  {
   "id": 52,
   "name_ar": "الطور",
   "name_translit": "At-Tur",
   "type": "مكية",
-  "total_verses": 49
+  "total_verses": 49,
+  "folder": "surahs/052-at-tur"
  },
  {
   "id": 53,
   "name_ar": "النجم",
   "name_translit": "An-Najm",
   "type": "مكية",
-  "total_verses": 62
+  "total_verses": 62,
+  "folder": "surahs/053-an-najm"
  },
  {
   "id": 54,
   "name_ar": "القمر",
   "name_translit": "Al-Qamar",
   "type": "مكية",
-  "total_verses": 55
+  "total_verses": 55,
+  "folder": "surahs/054-al-qamar"
  },
  {
   "id": 55,
   "name_ar": "الرحمن",
   "name_translit": "Ar-Rahman",
   "type": "مدنية",
-  "total_verses": 78
+  "total_verses": 78,
+  "folder": "surahs/055-ar-rahman"
  },
  {
   "id": 56,
   "name_ar": "الواقعة",
   "name_translit": "Al-Waqi'ah",
   "type": "مكية",
-  "total_verses": 96
+  "total_verses": 96,
+  "folder": "surahs/056-al-waqia"
  },
  {
   "id": 57,
   "name_ar": "الحديد",
   "name_translit": "Al-Hadid",
   "type": "مدنية",
-  "total_verses": 29
+  "total_verses": 29,
+  "folder": "surahs/057-al-hadid"
  },
  {
   "id": 58,
   "name_ar": "المجادلة",
   "name_translit": "Al-Mujadila",
   "type": "مدنية",
-  "total_verses": 22
+  "total_verses": 22,
+  "folder": "surahs/058-al-mujadala"
  },
  {
   "id": 59,
   "name_ar": "الحشر",
   "name_translit": "Al-Hashr",
   "type": "مدنية",
-  "total_verses": 24
+  "total_verses": 24,
+  "folder": "surahs/059-al-hashr"
  },
  {
   "id": 60,
   "name_ar": "الممتحنة",
   "name_translit": "Al-Mumtahanah",
   "type": "مدنية",
-  "total_verses": 13
+  "total_verses": 13,
+  "folder": "surahs/060-al-mumtahana"
  },
  {
   "id": 61,
   "name_ar": "الصف",
   "name_translit": "As-Saf",
   "type": "مدنية",
-  "total_verses": 14
+  "total_verses": 14,
+  "folder": "surahs/061-as-saff"
  },
  {
   "id": 62,
   "name_ar": "الجمعة",
   "name_translit": "Al-Jumu'ah",
   "type": "مدنية",
-  "total_verses": 11
+  "total_verses": 11,
+  "folder": "surahs/062-al-jumua"
  },
  {
   "id": 63,
   "name_ar": "المنافقون",
   "name_translit": "Al-Munafiqun",
   "type": "مدنية",
-  "total_verses": 11
+  "total_verses": 11,
+  "folder": "surahs/063-al-munafiqun"
  },
  {
   "id": 64,
   "name_ar": "التغابن",
   "name_translit": "At-Taghabun",
   "type": "مدنية",
-  "total_verses": 18
+  "total_verses": 18,
+  "folder": "surahs/064-at-taghabun"
  },
  {
   "id": 65,
   "name_ar": "الطلاق",
   "name_translit": "At-Talaq",
   "type": "مدنية",
-  "total_verses": 12
+  "total_verses": 12,
+  "folder": "surahs/065-at-talaq"
  },
  {
   "id": 66,
   "name_ar": "التحريم",
   "name_translit": "At-Tahrim",
   "type": "مدنية",
-  "total_verses": 12
+  "total_verses": 12,
+  "folder": "surahs/066-at-tahrim"
  },
  {
   "id": 67,

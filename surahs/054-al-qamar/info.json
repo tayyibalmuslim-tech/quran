@@ -1,0 +1,68 @@
+{
+  "id": 54,
+  "name_ar": "القمر",
+  "type": "مكية",
+  "total_verses": 55,
+  "muqaddimah": {
+    "file": "00-muqaddimat-alsurah.html",
+    "title": "مقدمة السورة"
+  },
+  "mahawir": [
+    {
+      "file": "01-iqtirab-alsaa.html",
+      "title": "اقتراب الساعة وانشقاق القمر",
+      "range": "1-8",
+      "color": "gold",
+      "subsections": [
+        {
+          "title": "اقتراب الساعة وانشقاق القمر",
+          "range": "1-8"
+        }
+      ]
+    },
+    {
+      "file": "02-masari-alumam.html",
+      "title": "مصارع الأمم",
+      "range": "9-42",
+      "color": "coral",
+      "subsections": [
+        {
+          "title": "قوم نوح",
+          "range": "9-17"
+        },
+        {
+          "title": "عاد",
+          "range": "18-22"
+        },
+        {
+          "title": "ثمود",
+          "range": "23-32"
+        },
+        {
+          "title": "قوم لوط",
+          "range": "33-40"
+        },
+        {
+          "title": "آل فرعون",
+          "range": "41-42"
+        }
+      ]
+    },
+    {
+      "file": "03-indhar-almushrikin.html",
+      "title": "إنذار المشركين والختام",
+      "range": "43-55",
+      "color": "purple",
+      "subsections": [
+        {
+          "title": "إنذار المشركين",
+          "range": "43-48"
+        },
+        {
+          "title": "القدر وجزاء المتقين",
+          "range": "49-55"
+        }
+      ]
+    }
+  ]
+}
