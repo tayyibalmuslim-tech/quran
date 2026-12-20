@@ -68,9 +68,25 @@ async function highlightFirstWords(w,block){
   assert.equal(d.querySelectorAll('.sl-sheikh option').length,3,'sheikh filter lists both sheikhs');
 
   /* ---------- 2) التعديل فوق الأصل + الحذف والاستعادة + تمت المراجعة ---------- */
+  // التعديل بنفس محرر ملاحظاتي: كل أدوات الشريط، وإلغاء يرجع الملاحظة كما هي
   b6.querySelector('[data-id="049_t1_002"] .sl-edit').click();
-  let ed=b6.querySelector('.sl-editor');ed.querySelector('.sl-editable').innerHTML='تعديلي <b>المهم</b><img src=y>';
-  ed.querySelector('.sl-tags-input').value='#الصبر #الصبر #التوكل';ed.querySelector('.sl-save').click();
+  let ed=b6.querySelector('.note-editor.sl-rich-editor.open');assert(ed,'sheikh note opens the same editor as my notes');
+  const tb=ed.querySelector('.note-toolbar'),own=d.querySelector('.ayah-note-block .note-toolbar');
+  ['bold','italic','underline','fontSize','foreColor','hilite','insertVerse','resetSizeHighlight','removeFormat'].forEach(c=>assert(tb.querySelector('[data-cmd="'+c+'"]'),'tool '+c));
+  assert.deepEqual([...tb.querySelectorAll('[data-cmd]')].map(x=>x.dataset.cmd),[...own.querySelectorAll('[data-cmd]')].map(x=>x.dataset.cmd),'same tools as my notes, same order');
+  assert(tb.querySelector('.color-popup')&&tb.querySelector('.hl-popup'),'color and highlight pickers wired');
+  assert(ed.querySelector('.note-tags-input'),'hashtags field');
+  await new Promise(r=>setTimeout(r,50));
+  if(w.TadabburNoteTools){ed.querySelector('.note-cancel-btn').click();b6.querySelector('[data-id="049_t1_002"] .sl-edit').click();ed=b6.querySelector('.sl-rich-editor');assert(/⚡/.test(ed.querySelector('.note-toolbar').textContent),'writing shortcuts in the sheikh editor');}
+  ed.querySelector('[data-cmd="insertVerse"]').click();
+  assert(d.getElementById('verseModalOverlay').classList.contains('open'),'insert-verse opens the verse picker');
+  d.getElementById('verseModalClose').click();
+  assert.match(ed.querySelector('.note-editable').innerHTML,/./,'opens with the current text');
+  ed.querySelector('.note-cancel-btn').click();
+  assert(!b6.querySelector('.sl-rich-editor')&&b6.querySelector('[data-id="049_t1_002"] .sl-edit'),'cancel restores the note');
+  b6.querySelector('[data-id="049_t1_002"] .sl-edit').click();
+  ed=b6.querySelector('.sl-rich-editor');ed.querySelector('.note-editable').innerHTML='تعديلي <b>المهم</b><img src=y>';
+  ed.querySelector('.note-tags-input').value='#الصبر #الصبر #التوكل';ed.querySelector('.note-save-btn').click();
   let n2=b6.querySelector('[data-id="049_t1_002"]');
   assert.equal(n2.querySelector('.sl-text').firstElementChild.innerHTML,'تعديلي <b>المهم</b>');assert(n2.querySelector('.sl-badge'));
   assert.deepEqual([...n2.querySelectorAll('.sl-tags a')].map(a=>a.textContent),['#الصبر','#التوكل']);

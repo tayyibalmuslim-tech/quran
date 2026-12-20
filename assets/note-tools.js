@@ -190,9 +190,11 @@
     dialog.querySelector('.nt-close').onclick = () => dialog.close();
     dialog.addEventListener('close', () => { if (returnFocus) returnFocus.focus(); });
     window.addEventListener('storage', e => { if (e.key === KEY) { read(); render(); } });
-    document.querySelectorAll('.note-editor').forEach(editor => {
+    // يُربط كل محرر مرة واحدة؛ والمحررات التي تُنشأ لاحقًا (تعديل ملاحظات الشيوخ) عبر TadabburNoteTools.attach
+    attachEditor = editor => {
       const editable = editor.querySelector('.note-editable'), toolbar = editor.querySelector('.note-toolbar');
-      if (!editable || !toolbar) return;
+      if (!editable || !toolbar || editor.dataset.ntReady) return;
+      editor.dataset.ntReady = '1';
       const button = document.createElement('button'); button.type = 'button'; button.textContent = '⚡ اختصارات'; button.title = 'إضافة وتعديل اختصارات الكتابة';
       button.onclick = () => { returnFocus = editable; read(); reset(); render(); dialog.showModal(); form.elements.key.focus(); };
       toolbar.appendChild(button);
@@ -207,7 +209,10 @@
         if (!e.isComposing && (!e.inputType || e.inputType === 'insertText' || e.inputType === 'insertCompositionText')) expand(editable);
       });
       editable.addEventListener('compositionend', () => expand(editable));
-    });
+    };
+    document.querySelectorAll('.note-editor').forEach(attachEditor);
   }
+  let attachEditor = null;
+  window.TadabburNoteTools = { attach: editor => { if (attachEditor) attachEditor(editor); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once: true}); else init();
 })();

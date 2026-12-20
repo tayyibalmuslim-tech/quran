@@ -39,7 +39,7 @@ const en=s=>String(s).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
 
  // 1) ما يعادل فقرتين (قراءة): ← يزيد، → يرجع، والإتمام بعد فقرتين
  let f=await open('qiraa');
- assert.deepEqual([...f.querySelectorAll('.sg-chip span')].map(s=>s.textContent),['صفحات','فقرات','أرباع','أحزاب','أجزاء','معيّنة','ما يعادل']);
+ assert.deepEqual([...f.querySelectorAll('.sg-chip span')].map(s=>s.textContent),['صفحات','فقرات','أرباع','أحزاب','أجزاء','⏱ وقت','معيّنة','ما يعادل']);
  pick(f,'para');pick(f,'amount');f.elements.amount.value='2';go(f);
  await wait(()=>card('qiraa').querySelector('.sg-panel'));
  assert.match(card('qiraa').querySelector('.sg-title').textContent,/ما يعادل ٢ فقرات/);
@@ -132,5 +132,64 @@ const en=s=>String(s).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
  assert.match(log[0].textContent,/تفسير/);
  assert.deepEqual(errors,[],'marks.html');
  w.close();
- console.log('PASS session goals: goal button per mark; amount by paragraphs counts steps and the back arrow undoes one; a specific page moves the mark and completes after its last paragraph with the page letters as target; amount by pages measures letters; pause/resume clock; unbuilt ranges refused; history logged.');
+
+ // 6) الوقت: جلسة بالدقائق وحدها، وحد وقت اختياري مع أي هدف (تنبيه، انتهاء، تمديد، إنهاء)
+ {
+ const {dom,errors}=await fixture('marks.html',{'quran-tadabbur-marks':JSON.stringify({data:{hifz:[{s:23,r:'1-11',ts:10}],muraja:[],qiraa:[{s:23,r:'51-56',ts:11}],tafsir:[]},ts:5})});
+ const w=dom.window,d=w.document,G=w.TadabburGoals;
+ await wait(()=>d.querySelectorAll('.pm-card').length===2&&d.querySelector('.sg-open'));
+ const store=()=>JSON.parse(w.localStorage.getItem('quran-tadabbur-goals')||'{"data":{"active":{},"history":[]}}').data;
+ const card=t=>d.querySelector('.pm-'+t+' .pm-card');
+ const open=t=>{card(t).querySelector('.sg-open').click();return card(t).querySelector('.sg-form');};
+ const pick=(f,v)=>f.querySelector('input[type=radio][value="'+v+'"]').click();
+ const live=k=>G.state.active[k];
+ // جلسة وقت: المدة مطلوبة، والطريقة وحد الوقت يختفيان
+ let f=open('qiraa');pick(f,'time');
+ assert(f.querySelector('.sg-row:nth-child(2)').hidden&&f.querySelector('.sg-limit').hidden,'mode and optional limit hidden for a time session');
+ assert.equal(f.elements.minutes.value,'30');
+ f.querySelectorAll('.sg-quick')[1].click();assert.equal(f.elements.minutes.value,'30');f.elements.minutes.value='';f.querySelector('.sg-go').click();
+ assert.match(card('qiraa').querySelector('.sg-err').textContent,/مدة الجلسة/);
+ f.elements.minutes.value='1';f.querySelector('.sg-go').click();
+ await wait(()=>card('qiraa')?.querySelector('.sg-panel'));
+ const kq=Object.keys(G.state.active).find(k=>k.startsWith('qiraa'));
+ assert.match(card('qiraa').querySelector('.sg-title').textContent,/جلسة ١ دقيقة/);
+ assert(card('qiraa').querySelector('[data-sg-left]')&&card('qiraa').querySelector('[data-sg-timebar]'),'countdown and time bar');
+ // ← تعدّ الفقرات في جلسة الوقت ولا تتمها
+ card('qiraa').querySelector('.pm-tools button:nth-child(2)').click();
+ await wait(()=>/أنهيت ١ فقرة/.test(card('qiraa')?.querySelector('.sg-progress')?.textContent||''));
+ assert(!live(kq).completedAt);
+ // انتهاء المدة يتم الجلسة
+ live(kq).acc=60000;live(kq).runSince=0;G.tick();
+ await wait(()=>card('qiraa')?.querySelector('.sg-panel.done'));
+ assert.match(card('qiraa').querySelector('.sg-cheer').textContent,/أتممت جلسة ١ دقيقة وأنهيت ١ فقرة/);
+ assert.equal(store().history.at(-1).done,true);assert.equal(store().history.at(-1).ms,60000);
+ // حد وقت مع هدف فقرات (حفظ)
+ await sleep(300);
+ f=open('hifz');pick(f,'para');pick(f,'amount');f.elements.amount.value='3';f.elements.limit.value='5';f.querySelector('.sg-go').click();
+ await wait(()=>card('hifz')?.querySelector('.sg-panel'));
+ const kh=Object.keys(G.state.active).find(k=>k.startsWith('hifz'));
+ assert.match(card('hifz').querySelector('.sg-title').textContent,/ما يعادل ٣ فقرات خلال ٥ دقيقة/);
+ assert.equal(live(kh).limit,300000);
+ live(kh).acc=250000;live(kh).runSince=0;G.tick();
+ assert.match(d.querySelector('.pm-toast').textContent,/باقي دقيقة/);
+ live(kh).acc=300001;G.tick();
+ await wait(()=>card('hifz')?.querySelector('.sg-timeout'));
+ assert.match(card('hifz').querySelector('.sg-timeout').textContent,/انتهى وقت الجلسة — أنهيت ٠ من ٣ فقرات/);
+ assert.match(d.querySelector('.pm-toast').textContent,/⏰/);
+ assert(!card('hifz').querySelector('.sg-pause'),'no pause after timeout');
+ // الأسهم بعد انتهاء الوقت لا تُحسب، والتمديد يعيده
+ card('hifz').querySelector('.sg-extend').click();
+ await wait(()=>card('hifz')?.querySelector('.sg-progress')&&!card('hifz').querySelector('.sg-timeout'));
+ assert.equal(live(kh).limit,600000);assert(live(kh).runSince>0,'clock resumes');
+ live(kh).acc=600000;live(kh).runSince=0;G.tick();
+ await wait(()=>card('hifz')?.querySelector('.sg-timeout'));
+ card('hifz').querySelector('.sg-end').click();
+ await wait(()=>!Object.keys(G.state.active).some(k=>k.startsWith('hifz')));
+ assert.match(store().history.at(-1).result,/انتهى الوقت/);assert.equal(store().history.at(-1).done,false);
+ assert.match(store().history.at(-1).desc,/خلال ١٠ دقيقة/);
+ await sleep(600);
+ assert.deepEqual(errors,[],'marks.html time goals');
+ w.close();
+ }
+ console.log('PASS session goals: goal button per mark; amount by paragraphs counts steps and the back arrow undoes one; a specific page moves the mark and completes after its last paragraph with the page letters as target; amount by pages measures letters; pause/resume clock; unbuilt ranges refused; history logged; time sessions (count paragraphs, complete at the end) and an optional time limit on any goal (1-minute warning, timeout, +5 extend, end to history).');
 })().catch(e=>{console.error(e);process.exit(1);});
