@@ -24,7 +24,7 @@ const toAr=n=>String(n).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
  const folders=fs.readdirSync(path.join(root,'surahs'));let total=0,surahs=0;
  for(const n of W.SHEIKH_NOTES_INDEX){
   new Function('window',fs.readFileSync(path.join(root,'data/sheikh-notes/'+String(n).padStart(3,'0')+'.js'),'utf8'))(W);
-  const notes=W.SHEIKH_NOTES[n].filter(x=>x.src!=='amonem_yusuf');if(!notes.length)continue;surahs++;
+  const notes=W.SHEIKH_NOTES[n].filter(x=>x.src!=='amonem_yusuf'&&Array.isArray(x.at));if(!notes.length)continue;surahs++;
   const folder='surahs/'+folders.find(f=>f.startsWith(String(n).padStart(3,'0')+'-'))+'/';
   const info=JSON.parse(fs.readFileSync(path.join(root,folder+'info.json'),'utf8'));
   const pageOf=x=>info.mahawir.find(m=>{const [a,b]=m.range.split('-').map(Number);return x.at[0]>=a&&x.at[0]<=b;}).file;
