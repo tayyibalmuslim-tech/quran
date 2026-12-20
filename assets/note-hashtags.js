@@ -146,11 +146,21 @@
     const allowed = new Set(['B','STRONG','I','EM','U','SPAN','FONT','BR','DIV','P']);
     const drop = new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','TEMPLATE','NOSCRIPT','SVG','MATH','TEXTAREA','SELECT']);
     (function copy(from,to){[...from.childNodes].forEach(child => {
-      if(child.nodeType === 3){to.appendChild(document.createTextNode(fixTanween(child.textContent)));return;}
+      if(child.nodeType === 3){
+        // الآية بين ﴿ ﴾ بلونها الدلالي (آلية العمل 5-ب)، إلا داخل ما لُوِّن من قبل
+        const inAya = to.classList && to.classList.contains('sem-aya');
+        fixTanween(child.textContent).split(/(\uFD3F[^\uFD3E]*\uFD3E)/).forEach(part => {
+          if(!part) return;
+          if(!inAya && part.charAt(0) === '\uFD3F' && part.charAt(part.length - 1) === '\uFD3E'){const s = document.createElement('span');s.className = 'sem-aya';s.textContent = part;to.appendChild(s);}
+          else to.appendChild(document.createTextNode(part));
+        });
+        return;
+      }
       if(child.nodeType !== 1 || drop.has(child.tagName.toUpperCase())) return;
       const target = allowed.has(child.tagName) ? document.createElement(child.tagName) : document.createElement('span');
       ['color','background-color','font-size','font-weight','font-style','text-decoration'].forEach(prop => {target.style.setProperty(prop, child.style.getPropertyValue(prop));});
       if(child.tagName === 'FONT' && child.getAttribute('color')) target.style.color = child.getAttribute('color');
+      ['sem-aya','sem-hadith'].forEach(c => { if(child.classList && child.classList.contains(c)) target.classList.add(c); });
       copy(child,target);to.appendChild(target);
     });})(parsed.body, note);
     return note;

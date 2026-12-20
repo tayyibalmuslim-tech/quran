@@ -45,7 +45,36 @@
     const box = document.createElement('div');
     box.appendChild(tpl.content);
     sanitize(box);
+    colorize(box);
     return box;
+  }
+
+  /* الألوان الدلالية (آلية العمل 5-ب): كل ما بين ﴿ ﴾ آية (.sem-aya)، والحديث يُعلَّم في البيانات بـ span.sem-hadith.
+     لا يُعاد تلوين ما لُوِّن من قبل، فالنص المحفوظ بعد التعديل لا يتضاعف فيه الوسم. */
+  function colorize(root){
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while(walker.nextNode()){
+      const n = walker.currentNode;
+      if(n.nodeValue.indexOf('\uFD3F') === -1) continue;
+      if(n.parentNode && n.parentNode.closest && n.parentNode.closest('.sem-aya')) continue;
+      nodes.push(n);
+    }
+    nodes.forEach(n=>{
+      const parts = n.nodeValue.split(/(\uFD3F[^\uFD3E]*\uFD3E)/);
+      if(parts.length < 2) return;
+      const frag = document.createDocumentFragment();
+      parts.forEach(part=>{
+        if(!part) return;
+        if(part.charAt(0) === '\uFD3F' && part.charAt(part.length - 1) === '\uFD3E'){
+          const span = document.createElement('span');
+          span.className = 'sem-aya';
+          span.textContent = part;
+          frag.appendChild(span);
+        } else frag.appendChild(document.createTextNode(part));
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
   }
 
   function init(api){
