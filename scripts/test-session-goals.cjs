@@ -1,5 +1,5 @@
 // NODE_PATH=/path/to/node_modules node scripts/test-session-goals.cjs   (jsdom 26)
-// «هدف الجلسة» في صفحة «متابعتي»: الوحدات الخمس بطريقتيها (معيّنة / ما يعادل)، والسهمان، والمؤقت، والسجل.
+// «هدف الجلسة» في صفحة «أورادي»: الوحدات الخمس بطريقتيها (معيّنة / ما يعادل)، والسهمان، والمؤقت، والسجل.
 const {JSDOM,ResourceLoader,VirtualConsole}=require('jsdom');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
