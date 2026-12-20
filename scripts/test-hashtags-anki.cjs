@@ -59,7 +59,7 @@ const NK='quran-tadabbur-notes-49-01-adab-alukhuwwa-alimaniyya',OK='quran-tadabb
  assert.equal(b.querySelector('.note-item a').getAttribute('href'),'https://quran.test/hashtags.html#'+encodeURIComponent('الصبر'));
  // تعديل ملاحظة الشيخ: نص وهاشتاج، وحذف أخرى
  b.querySelector('[data-id="049_t1_002"] .sl-edit').click();
- b.querySelector('.sl-editable').innerHTML='نصي <b>المعدّل</b> للشيخ';b.querySelector('.sl-tags-input').value='#الاخوة #التثبت_من_الأخبار';b.querySelector('.sl-save').click();
+ b.querySelector('.sl-rich-editor .note-editable').innerHTML='نصي <b>المعدّل</b> للشيخ';b.querySelector('.sl-rich-editor .note-tags-input').value='#الاخوة #التثبت_من_الأخبار';b.querySelector('.sl-rich-editor .note-save-btn').click();
  blockOf(d,9).querySelector('[data-id="049_t1_005"] .sl-del').click();
  saved=data(w);w.close();
 

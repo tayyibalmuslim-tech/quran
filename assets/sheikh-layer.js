@@ -309,8 +309,31 @@
       return item;
     }
 
+    /* التعديل بنفس محرر ملاحظاتك (الحجم واللون والهايلايت وإدراج الآية والاختصارات واقتراح الهاشتاجات)،
+       ويُرجع للمحرر البسيط إن لم يكن محرك الصفحة قد جهّزه */
     function openEditor(item, note){
       const o = ov[note.id] || {};
+      const E = window.TadabburEngine || {};
+      const rich = E.createNoteEditor && E.createNoteEditor({
+        className: 'sl-rich-editor',
+        html: o.html != null ? o.html : originalAsHtml(note),
+        tags: Array.isArray(o.tags) ? o.tags : (note.tags || []),
+        placeholder: 'عدّل ملاحظة الشيخ…'
+      });
+      if(rich){
+        rich.editor.dataset.id = note.id;
+        item.replaceWith(rich.editor);
+        rich.editable.focus();
+        rich.cancelBtn.addEventListener('click', () => rich.editor.replaceWith(noteItem(note)));
+        rich.saveBtn.addEventListener('click', () => {
+          api.sanitize(rich.editable);
+          const html = rich.editable.innerHTML.trim();
+          if(!rich.editable.textContent.trim()) return;
+          setOv(note.id, { html, tags: parseTags(rich.tagsInput.value), baseV: note.v || 1 });
+          render();
+        });
+        return;
+      }
       const editor = el('div', 'sl-editor');
       const toolbar = el('div', 'sl-toolbar');
       [['bold','B','غامق'],['italic','I','مائل'],['underline','U','تسطير']].forEach(([cmd, label, title]) => {

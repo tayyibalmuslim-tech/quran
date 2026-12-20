@@ -807,6 +807,8 @@ body.sl-view-sheikhs .note-add-btn{ display:none; }
 
 /* ===== الهاشتاجات في محرر الملاحظات ===== */
 .note-tags-label{ display:block; padding:8px 0 4px; font-size:14px; }
+.sheikh-layer .note-editor.sl-rich-editor{ margin-top:0; background:#fff; }
+.sl-rich-editor .note-tags-label{ padding-inline:10px; }
 .note-tags-input{ max-width:100%; width:300px; padding:6px; border:1px solid var(--line, #D9CFB8); border-radius:6px; font:inherit; }
 .tag-suggest{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
 .tag-suggest:empty{ display:none; }

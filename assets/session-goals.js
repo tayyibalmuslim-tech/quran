@@ -9,6 +9,9 @@
                  وتُحسب من أي مكان. والفقرات تُعدّ عدًّا (ما يعادل 3 فقرات = 3 فقرات).
    - سهم التالي ← يعني: أنهيت الفقرة التي كنت فيها، فيضاف حجمها إلى التقدم.
      سهم السابق → يرجع الخطوة الأخيرة فينقص التقدم.
+   - الوقت: وحدة «وقت» (جلسة بالدقائق وحدها: تتم بانتهاء المدة، وتُعدّ فيها الفقرات المنتهية)،
+     و«حد الوقت» اختياري مع أي وحدة أخرى: عدّ تنازلي، وتنبيه قبل النهاية بدقيقة، وعند انتهائه يتوقف الهدف
+     ويُعرض التقدم، مع زر «+٥ دقائق» للتمديد أو «إنهاء» للحفظ في السجل.
    - مؤقت للجلسة (يتوقف ويستأنف)، ورسالة تهنئة عند الإتمام، وسجل للجلسات.
    - التخزين: محليًّا (quran-tadabbur-goals) وسحابيًّا في مستند pages/_marks بحقل goals، والأحدث يفوز.
    هذه أداة تنظيم بيانات المستخدم، فلا تحمل تنبيه الذكاء الاصطناعي.
@@ -27,8 +30,11 @@
     { id:'para',    label:'فقرات', one:'فقرة' },
     { id:'quarter', label:'أرباع', one:'ربع',  count:240 },
     { id:'hizb',    label:'أحزاب', one:'حزب',  count:60 },
-    { id:'juz',     label:'أجزاء', one:'جزء',  count:30 }
+    { id:'juz',     label:'أجزاء', one:'جزء',  count:30 },
+    { id:'time',    label:'⏱ وقت', one:'دقيقة' }
   ];
+  const MAX_MIN = 600, EXTEND_MIN = 5;
+  const mins = ms => toAr(Math.round(ms / 60000 * 10) / 10) + ' دقيقة';
   const unitOf = id => UNITS.find(u => u.id === id);
   const TYPE_LABEL = { hifz:'حفظ', muraja:'مراجعة', qiraa:'قراءة', tafsir:'تفسير' };
   const keyOf = (type, m) => type + ':' + m.ts;
@@ -39,7 +45,7 @@
     const out = empty();
     if(d && typeof d === 'object'){
       if(d.active && typeof d.active === 'object'){
-        Object.entries(d.active).forEach(([k, g]) => { if(g && unitOf(g.unit) && /^(range|amount)$/.test(g.mode)) out.active[k] = g; });
+        Object.entries(d.active).forEach(([k, g]) => { if(g && unitOf(g.unit) && /^(range|amount|time)$/.test(g.mode)) out.active[k] = g; });
       }
       if(Array.isArray(d.history)) out.history = d.history.filter(h => h && typeof h === 'object').slice(-HISTORY_MAX);
     }
@@ -167,6 +173,10 @@
     return p ? 'سورة ' + p.surah + ' — ' + p.title : '';
   }
   function describe(g){
+    if(g.unit === 'time') return 'جلسة ' + mins(g.limit);
+    return describeAmount(g) + (g.limit ? ' خلال ' + mins(g.limit) : '');
+  }
+  function describeAmount(g){
     const u = unitOf(g.unit);
     if(g.mode === 'amount') return 'ما يعادل ' + fmt(g.amount) + ' ' + (g.amount === 1 ? u.one : u.label);
     if(g.unit === 'para') return g.from === g.to ? unitName('para', g.from) : 'من «' + unitName('para', g.from) + '» إلى «' + unitName('para', g.to) + '»';
@@ -175,13 +185,16 @@
   }
   function progressText(g){
     const u = unitOf(g.unit);
+    if(g.unit === 'time') return 'مضى ' + clock(Math.min(elapsed(g), g.limit)) + ' من ' + mins(g.limit) + (g.done ? ' · أنهيت ' + toAr(g.done) + ' فقرة' : '');
     if(g.mode === 'amount'){
       if(g.unit === 'para') return 'أنهيت ' + toAr(g.done) + ' من ' + toAr(g.amount) + ' ' + u.label;
       return 'أنهيت ما يعادل ' + fmt(Math.min(g.done, g.target) / avg(g.unit)) + ' من ' + fmt(g.amount) + ' ' + u.label;
     }
     return 'أنهيت ' + toAr(Math.round(100 * Math.min(1, g.target ? g.done / g.target : 0))) + '٪ من المدى';
   }
-  const fraction = g => g.target ? Math.max(0, Math.min(1, g.done / g.target)) : 0;
+  const fraction = g => g.unit === 'time' ? Math.min(1, elapsed(g) / g.limit) :
+    g.target ? Math.max(0, Math.min(1, g.done / g.target)) : 0;
+  const remaining = g => Math.max(0, (g.limit || 0) - elapsed(g));
 
   /* ---------- المؤقت ---------- */
   const elapsed = g => (g.acc || 0) + (g.runSince ? Date.now() - g.runSince : 0);
@@ -191,16 +204,63 @@
     return toAr((h ? h + ':' + two(m) : m) + ':' + two(x));
   }
   function stopClock(g){ if(g.runSince){ g.acc = (g.acc || 0) + Date.now() - g.runSince; g.runSince = 0; } }
-  setInterval(() => {
+  /* تنبيه مسموع خفيف (إن سمح المتصفح) واهتزاز على الجوال */
+  function alarm(){
+    try{ if(navigator.vibrate) navigator.vibrate([250, 120, 250]); }catch(e){}
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      const ac = new AC();
+      [0, 0.35].forEach(t => {
+        const o = ac.createOscillator(), v = ac.createGain();
+        o.frequency.value = 880; v.gain.value = 0.12;
+        o.connect(v); v.connect(ac.destination);
+        o.start(ac.currentTime + t); o.stop(ac.currentTime + t + 0.22);
+      });
+      setTimeout(() => { try{ ac.close(); }catch(e){} }, 1200);
+    }catch(e){}
+  }
+  const warned = new Set();
+  function tick(){
     document.querySelectorAll('[data-sg-clock]').forEach(el => {
       const g = state.active[el.dataset.sgClock];
       if(g) el.textContent = clock(elapsed(g));
     });
-  }, 1000);
+    document.querySelectorAll('[data-sg-left]').forEach(el => {
+      const g = state.active[el.dataset.sgLeft];
+      if(g) el.textContent = '⏳ متبقي ' + clock(remaining(g));
+    });
+    document.querySelectorAll('[data-sg-timebar]').forEach(el => {
+      const g = state.active[el.dataset.sgTimebar];
+      if(g) el.style.width = Math.round(fraction(g) * 100) + '%';
+    });
+    let changed = false;
+    Object.entries(state.active).forEach(([key, g]) => {
+      if(!g.limit || g.completedAt || g.timedOutAt) return;
+      const left = remaining(g);
+      const t = window.TadabburMarks && window.TadabburMarks.toast;
+      if(left <= 60000 && left > 0 && g.limit > 120000 && !warned.has(key)){
+        warned.add(key);
+        if(t) t('⏳ باقي دقيقة على جلسة «' + TYPE_LABEL[g.type] + '»');
+      }
+      if(left > 0) return;
+      // الوقت في وقته بالضبط لا بما زاد بعد إغلاق الصفحة
+      if(g.runSince){ g.acc = g.limit; g.runSince = 0; }
+      if(g.unit === 'time') complete(g);
+      else {
+        g.timedOutAt = Date.now();
+        if(t) t('⏰ انتهى وقت جلسة «' + TYPE_LABEL[g.type] + '»: ' + progressText(g));
+      }
+      alarm();
+      changed = true;
+    });
+    if(changed) save();
+  }
+  setInterval(tick, 1000);
 
   /* ---------- السجل ---------- */
   function record(g, done){
-    state.history.push({ type: g.type, desc: describe(g), result: done ? 'أتممته' : progressText(g),
+    state.history.push({ type: g.type, desc: describe(g), result: done ? 'أتممته' : progressText(g) + (g.timedOutAt ? ' — انتهى الوقت' : ''),
       done: !!done, start: g.start, end: Date.now(), ms: elapsed(g) });
     if(state.history.length > HISTORY_MAX) state.history = state.history.slice(-HISTORY_MAX);
   }
@@ -209,15 +269,26 @@
     g.completedAt = Date.now();
     record(g, true);
     const t = window.TadabburMarks && window.TadabburMarks.toast;
-    if(t) t('🎉 أتممت هدف جلسة «' + TYPE_LABEL[g.type] + '»: ' + describe(g) + ' في ' + clock(g.acc));
+    if(t) t(g.unit === 'time' ? '🎉 أتممت ' + describe(g) + ' «' + TYPE_LABEL[g.type] + '»' + (g.done ? ' وأنهيت ' + toAr(g.done) + ' فقرة' : '')
+      : '🎉 أتممت هدف جلسة «' + TYPE_LABEL[g.type] + '»: ' + describe(g) + ' في ' + clock(g.acc));
   }
 
   /* ---------- السهمان ---------- */
   function onStep(type, m, from, to, dir){
     const g = state.active[keyOf(type, m)];
-    if(!g || g.completedAt || !D || !from) return;
+    if(!g || g.completedAt || g.timedOutAt || !D || !from) return;
     const p = PARAS[paraIndex(from)];
     if(!p) return;
+    if(g.unit === 'time'){
+      // جلسة الوقت: الأسهم تعدّ الفقرات المنتهية فقط، والإتمام بانتهاء المدة
+      if(dir > 0){ g.steps.push({ s: p.s, r: p.r, add: 1 }); g.done += 1; }
+      else {
+        const last = g.steps[g.steps.length - 1];
+        if(last && to && last.s === to.s && last.r === to.r){ g.steps.pop(); g.done = Math.max(0, g.done - 1); }
+      }
+      save();
+      return;
+    }
     if(dir > 0){
       const add = g.mode === 'range' ? clip(p, g) : g.unit === 'para' ? 1 : vol(p.g1, p.g2);
       g.steps.push({ s: p.s, r: p.r, add });
@@ -235,9 +306,16 @@
   /* ---------- بدء هدف ---------- */
   function start(type, m, spec){
     const i = paraIndex(m);
-    const g = { type, unit: spec.unit, mode: spec.mode, done: 0, steps: [], start: Date.now(), acc: 0, runSince: Date.now() };
+    const g = { type, unit: spec.unit, mode: spec.unit === 'time' ? 'time' : spec.mode, done: 0, steps: [], start: Date.now(), acc: 0, runSince: Date.now() };
     let moveTo = null;
-    if(spec.mode === 'amount'){
+    if(spec.limit != null && !Number.isNaN(spec.limit)){
+      if(!(spec.limit > 0) || spec.limit > MAX_MIN) return 'مدة الجلسة لازم تكون بين دقيقة و' + toAr(MAX_MIN) + ' دقيقة.';
+      g.limit = Math.round(spec.limit * 60000);
+    }
+    if(spec.unit === 'time'){
+      if(!g.limit) return 'اكتب مدة الجلسة بالدقائق.';
+      g.target = g.limit;
+    } else if(spec.mode === 'amount'){
       if(!(spec.amount > 0)) return 'اكتب كمية أكبر من صفر.';
       if(spec.unit === 'para' && spec.amount % 1) return 'الفقرات تُعدّ عدًّا صحيحًا.';
       g.amount = spec.amount;
@@ -270,9 +348,18 @@
     delete state.active[key];
     save();
   }
+  /* تمديد جلسة انتهى وقتها (أو قاربت): +٥ دقائق ويُستأنف المؤقت */
+  function extend(key, minutes){
+    const g = state.active[key];
+    if(!g || g.completedAt || !g.limit) return;
+    g.limit += (minutes || EXTEND_MIN) * 60000;
+    if(g.timedOutAt){ g.timedOutAt = 0; g.runSince = Date.now(); }
+    warned.delete(key);
+    save();
+  }
   function togglePause(key){
     const g = state.active[key];
-    if(!g || g.completedAt) return;
+    if(!g || g.completedAt || g.timedOutAt) return;
     if(g.runSince) stopClock(g); else g.runSince = Date.now();
     save();
   }
@@ -292,13 +379,19 @@
     bar.setAttribute('aria-label', 'تقدم هدف الجلسة');
     const fill = el('span');
     fill.style.width = (g.completedAt ? 100 : pct) + '%';
+    if(g.unit === 'time' && !g.completedAt) fill.dataset.sgTimebar = key;
     bar.appendChild(fill);
     box.appendChild(bar);
     const info = el('div', 'sg-info');
     if(g.completedAt){
-      info.appendChild(el('strong', 'sg-cheer', '🎉 أتممت هدف الجلسة في ' + clock(g.acc) + ' — بارك الله في وقتك'));
+      info.appendChild(el('strong', 'sg-cheer', g.unit === 'time'
+        ? '🎉 أتممت ' + describe(g) + (g.done ? ' وأنهيت ' + toAr(g.done) + ' فقرة' : '') + ' — بارك الله في وقتك'
+        : '🎉 أتممت هدف الجلسة في ' + clock(g.acc) + ' — بارك الله في وقتك'));
+    } else if(g.timedOutAt){
+      info.appendChild(el('strong', 'sg-timeout', '⏰ انتهى وقت الجلسة — ' + progressText(g)));
     } else {
       info.appendChild(el('span', 'sg-progress', progressText(g)));
+      if(g.limit){ const left = el('span', 'sg-left', '⏳ متبقي ' + clock(remaining(g))); left.dataset.sgLeft = key; info.appendChild(left); }
       if(g.mode === 'range' && g.unit !== 'para'){
         const m = state.active[key] && currentMark(key);
         if(m){ const p = PARAS[paraIndex(m)]; if(p) info.appendChild(el('span', 'sg-where', 'أنت الآن عند ' + unitName(g.unit, unitAt(g.unit, p.g1)))); }
@@ -311,6 +404,9 @@
     tools.append(el('span', 'sg-clock-icon', '⏱'), time);
     if(g.completedAt){
       tools.appendChild(btn('تم', 'إغلاق الهدف المكتمل (محفوظ في السجل)', () => stop(key), 'sg-ok'));
+    } else if(g.timedOutAt){
+      tools.appendChild(btn('+' + toAr(EXTEND_MIN) + ' دقائق', 'تمديد الجلسة ' + toAr(EXTEND_MIN) + ' دقائق', () => extend(key), 'sg-extend'));
+      tools.appendChild(btn('إنهاء', 'إنهاء الجلسة وحفظها في السجل', () => stop(key), 'sg-end'));
     } else {
       tools.appendChild(btn(g.runSince ? '⏸ إيقاف مؤقت' : '▶ استئناف', g.runSince ? 'إيقاف المؤقت' : 'استئناف المؤقت', () => togglePause(key), 'sg-pause'));
       tools.appendChild(btn('إنهاء الهدف', 'إنهاء الهدف قبل إتمامه (يُحفظ في السجل)', () => stop(key), 'sg-end'));
@@ -376,18 +472,39 @@
       modes.appendChild(l);
     });
     const fields = el('div', 'sg-row sg-fields');
+    // حد الوقت الاختياري لأي وحدة غير «وقت»
+    const limitRow = el('div', 'sg-row sg-limit');
+    const limitLabel = el('label', 'sg-field');
+    const limitInput = document.createElement('input');
+    limitInput.type = 'number'; limitInput.name = 'limit'; limitInput.min = '1'; limitInput.max = String(MAX_MIN); limitInput.step = '1';
+    limitInput.placeholder = 'بدون'; limitInput.setAttribute('inputmode', 'numeric');
+    limitLabel.append(el('span', 'sg-lab', '⏱ حد الوقت:'), limitInput, el('span', '', 'دقيقة (اختياري)'));
+    limitRow.appendChild(limitLabel);
     const hint = el('p', 'sg-hint');
     const err = el('p', 'sg-err'); err.setAttribute('role', 'alert');
     const go = el('button', 'sg-go', 'ابدأ الجلسة'); go.type = 'submit';
     const cancel = btn('إلغاء', 'إغلاق النموذج', () => { f.hidden = true; }, 'sg-cancel');
     const actions = el('div', 'sg-row'); actions.append(go, cancel);
-    f.append(units, modes, fields, hint, err, actions);
+    f.append(units, modes, fields, limitRow, hint, err, actions);
 
     const val = name => (f.querySelector('input[name="' + id + '-' + name + '"]:checked') || {}).value;
     function draw(){
       const unit = val('unit'), mode = val('mode'), u = unitOf(unit);
       err.textContent = '';
       fields.replaceChildren();
+      modes.hidden = unit === 'time';
+      limitRow.hidden = unit === 'time';
+      if(unit === 'time'){
+        const l = el('label', 'sg-field');
+        const n = document.createElement('input');
+        n.type = 'number'; n.name = 'minutes'; n.min = '1'; n.max = String(MAX_MIN); n.step = '1'; n.value = '30';
+        n.setAttribute('inputmode', 'numeric');
+        l.append(el('span', '', 'مدة الجلسة'), n, el('span', '', 'دقيقة'));
+        fields.appendChild(l);
+        [15, 30, 45, 60].forEach(x => fields.appendChild(btn(toAr(x), x + ' دقيقة', () => { n.value = String(x); }, 'sg-quick')));
+        hint.textContent = 'الجلسة تتم بانتهاء الوقت، وكل ضغطة على ← تُعدّ فقرة أنهيتها. الإيقاف المؤقت يوقف العدّ.';
+        return;
+      }
       if(mode === 'amount'){
         const l = el('label', 'sg-field');
         const n = document.createElement('input');
@@ -420,7 +537,12 @@
       e.preventDefault();
       const unit = val('unit'), mode = val('mode');
       const num = name => { const x = f.elements[name]; return x ? Number(String(x.value).replace(/[٠-٩]/g, d => AR.indexOf(d))) : NaN; };
-      const spec = mode === 'amount' ? { unit, mode, amount: num('amount') } : { unit, mode, from: num('from'), to: num('to') };
+      let spec;
+      if(unit === 'time') spec = { unit, mode: 'time', limit: num('minutes') };
+      else {
+        spec = mode === 'amount' ? { unit, mode, amount: num('amount') } : { unit, mode, from: num('from'), to: num('to') };
+        if(String(f.elements.limit.value).trim()) spec.limit = num('limit');
+      }
       const msg = start(type, m, spec);
       if(msg) err.textContent = msg;
     });
@@ -473,7 +595,7 @@
   }
 
   window.TadabburGoals = {
-    init, sync, onStep, decorate, historySection, start, stop, togglePause, describe,
+    init, sync, onStep, decorate, historySection, start, stop, togglePause, extend, tick, describe,
     listen: fn => listeners.add(fn),
     get state(){ return state; }
   };

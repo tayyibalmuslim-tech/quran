@@ -685,6 +685,13 @@
      ============================================ */
   function initNotesSystem(cloudPage){
     let notesData = resolveState(NOTES_KEY, 'notes', cloudPage) || {};
+    // قالب شريط الأدوات قبل ربطه (لمحررات تُنشأ لاحقًا، مثل تعديل ملاحظات الشيوخ): الأزرار ذات data-cmd والفواصل وحدها
+    const firstToolbar = document.querySelector('.note-editor .note-toolbar');
+    const TOOLBAR_TEMPLATE = firstToolbar ? firstToolbar.cloneNode(true) : null;
+    if(TOOLBAR_TEMPLATE){
+      [...TOOLBAR_TEMPLATE.children].forEach(c => { if(!c.matches('button[data-cmd], select[data-cmd], .toolbar-sep')) c.remove(); });
+      TOOLBAR_TEMPLATE.querySelectorAll('.active').forEach(b => b.classList.remove('active'));
+    }
 
     // ---------- تطبيع البيانات القديمة: تحويل أي ملاحظة مخزّنة كنص خام لصيغة {html, done} ----------
     Object.keys(notesData).forEach(group=>{
@@ -1194,9 +1201,9 @@
       });
     }
 
-    document.querySelectorAll('.note-editor').forEach(editor=>{
-      const wrap = editor.closest('.ayah-note-block') || editor.closest('.field-value');
-      const group = wrap.querySelector('.note-add-btn').dataset.noteGroup;
+    /* ربط محرر ملاحظة: الهاشتاجات واقتراحاتها، وأزرار التنسيق والحجم واللون والهايلايت.
+       مشترك بين محررات ملاحظاتك ومحرر تعديل ملاحظات الشيوخ (createNoteEditor) */
+    function wireEditor(editor){
       const editable = editor.querySelector('.note-editable');
       const tagsLabel = document.createElement('label');
       tagsLabel.className = 'note-tags-label';
@@ -1209,8 +1216,6 @@
       tagsLabel.appendChild(tagsInput);
       editable.after(tagsLabel);
       attachTagSuggestions(tagsInput);
-      const saveBtn = editor.querySelector('.note-save-btn');
-      const cancelBtn = editor.querySelector('.note-cancel-btn');
       const toolbar = editor.querySelector('.note-toolbar');
 
       const stateBtns = toolbar.querySelectorAll('button[data-cmd="bold"], button[data-cmd="italic"], button[data-cmd="underline"]');
@@ -1269,6 +1274,15 @@
       if(hlBtn){
         setupHighlightPicker(hlBtn, editable);
       }
+      return { editable, tagsInput };
+    }
+
+    document.querySelectorAll('.note-editor').forEach(editor=>{
+      const wrap = editor.closest('.ayah-note-block') || editor.closest('.field-value');
+      const group = wrap.querySelector('.note-add-btn').dataset.noteGroup;
+      const { editable, tagsInput } = wireEditor(editor);
+      const saveBtn = editor.querySelector('.note-save-btn');
+      const cancelBtn = editor.querySelector('.note-cancel-btn');
 
       saveBtn.addEventListener('click', ()=>{
         sanitize(editable);
@@ -1293,6 +1307,38 @@
     });
 
     document.querySelectorAll('.note-add-btn').forEach(btn=> renderGroup(btn.dataset.noteGroup));
+
+    /* محرر جديد بنفس أدوات ملاحظاتك (طبقة الشيوخ تستعمله للتعديل):
+       يُرجع { editor, editable, tagsInput, saveBtn, cancelBtn }، والحفظ والإلغاء على المستدعي */
+    function createNoteEditor(opts){
+      opts = opts || {};
+      if(!TOOLBAR_TEMPLATE) return null;
+      const editor = document.createElement('div');
+      editor.className = 'note-editor open' + (opts.className ? ' ' + opts.className : '');
+      const toolbar = TOOLBAR_TEMPLATE.cloneNode(true);
+      const editable = document.createElement('div');
+      editable.className = 'note-editable';
+      editable.contentEditable = 'true';
+      editable.setAttribute('role', 'textbox');
+      editable.setAttribute('aria-multiline', 'true');
+      if(opts.placeholder) editable.dataset.placeholder = opts.placeholder;
+      const actions = document.createElement('div');
+      actions.className = 'note-editor-actions';
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'button'; saveBtn.className = 'note-save-btn'; saveBtn.textContent = opts.saveLabel || 'حفظ';
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button'; cancelBtn.className = 'note-cancel-btn'; cancelBtn.textContent = 'إلغاء';
+      actions.append(saveBtn, cancelBtn);
+      editor.append(toolbar, editable, actions);
+      const { tagsInput } = wireEditor(editor);
+      if(opts.html) editable.innerHTML = fixTanween(String(opts.html));
+      tagsInput.value = (opts.tags || []).map(tag => '#' + tag).join(' ');
+      const E = window.TadabburEngine || {};
+      if(E.attachVerseInsert) E.attachVerseInsert(editor);
+      if(window.TadabburNoteTools && window.TadabburNoteTools.attach) window.TadabburNoteTools.attach(editor);
+      return { editor, editable, tagsInput, saveBtn, cancelBtn };
+    }
+    window.TadabburEngine = Object.assign(window.TadabburEngine || {}, { createNoteEditor });
 
     // لبطاقات أنكي: الملاحظات الحالية، وإعطاء معرّف ثابت لما ليس له معرّف (حتى لا تتكرر البطاقة عند إعادة الاستيراد)
     window.TadabburEngine = Object.assign(window.TadabburEngine || {}, {
@@ -1574,7 +1620,7 @@
       insertVerses(refs);
     });
 
-    document.querySelectorAll('.verse-add-btn').forEach(btn=>{
+    function attachVerseButton(btn){
       btn.addEventListener('mousedown', (e)=> e.preventDefault());
       btn.addEventListener('click', ()=>{
         const toolbar = btn.closest('.note-toolbar');
@@ -1582,9 +1628,18 @@
         const editable = editor.querySelector('.note-editable');
         openModal(editable);
       });
+    }
+    document.querySelectorAll('.verse-add-btn').forEach(attachVerseButton);
+    document.querySelectorAll('.note-editable').forEach(attachParenTrigger);
+    // للمحررات التي تُنشأ بعد تحميل الصفحة (تعديل ملاحظات الشيوخ)
+    window.TadabburEngine = Object.assign(window.TadabburEngine || {}, {
+      attachVerseInsert(editor){
+        editor.querySelectorAll('.verse-add-btn').forEach(attachVerseButton);
+        editor.querySelectorAll('.note-editable').forEach(attachParenTrigger);
+      }
     });
 
-    document.querySelectorAll('.note-editable').forEach(editable=>{
+    function attachParenTrigger(editable){
       editable.addEventListener('keydown', (e)=>{
         if(e.key !== '(') return;
         const sel = window.getSelection();
@@ -1606,7 +1661,7 @@
 
         openModal(editable);
       });
-    });
+    }
   }
 
 })();
