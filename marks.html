@@ -34,6 +34,9 @@ p{line-height:1.8}
 .pm-note.done{opacity:.7}
 .pm-empty{color:var(--ink-soft);font-size:14px}
 body.tdb-verses-only .pm-notes{display:none}
+body.tdb-verses-only .pm-layer-bar{display:none}
+.pm-layer-bar{margin:14px 0 0}
+.pm-note-group .sheikh-layer{margin:6px 0 8px}
 .pm-fab{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:var(--card);font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 #status{color:var(--ink-soft)}
 .wq{position:relative;cursor:pointer;border-bottom:1px dashed rgba(168,134,59,.8)}
@@ -78,7 +81,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 <body>
 <header><nav><a href="index.html">← فهرس السور</a><a href="hashtags.html"># الهاشتاجات</a></nav>
 <h1>🔖 متابعتي</h1>
-<p>الفقرات التي علّمتها بجانب عناوينها في المحاور، بنص آياتها وملاحظاتك عليها. السهمان ينقلان العلامة إلى الفقرة السابقة أو التالية في ترتيب المصحف، وزر 🎯 يضع «هدف الجلسة» بالصفحات أو الفقرات أو الأرباع أو الأحزاب أو الأجزاء، فكل ضغطة على ← تعني أنك أنهيت الفقرة، والزر العائم أسفل الصفحة يُظهر الملاحظات أو يخفيها.</p>
+<p>الفقرات التي علّمتها بجانب عناوينها في المحاور، بنص آياتها وملاحظاتك عليها، ومعها ملاحظات الشيوخ تحت آياتها (بتعديلاتك عليها). السهمان ينقلان العلامة إلى الفقرة السابقة أو التالية في ترتيب المصحف، وزر 🎯 يضع «هدف الجلسة» بالصفحات أو الفقرات أو الأرباع أو الأحزاب أو الأجزاء، فكل ضغطة على ← تعني أنك أنهيت الفقرة، والزر العائم أسفل الصفحة يُظهر الملاحظات أو يخفيها.</p>
 </header>
 <main><p id="status" role="status">جارٍ تحميل العلامات…</p><div id="marks"></div></main>
 <script type="module" src="assets/firebase-sync.js"></script>
