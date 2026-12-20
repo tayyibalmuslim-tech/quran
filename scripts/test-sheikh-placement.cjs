@@ -1,5 +1,5 @@
-// NODE_PATH=/path/to/node_modules node scripts/test-anwar-anbiya.cjs   (jsdom 26)
-// «أنوار الأنبياء» (الشيخ أحمد السيد): كل ملاحظة تحت آيتها في صفحتها في كل السور، بشارة المجلس، والغريب خلف زر، والهاشتاجات الجديدة.
+// NODE_PATH=/path/to/node_modules node scripts/test-sheikh-placement.cjs   (jsdom 26)
+// كل ملاحظات الشيوخ بالبيانات الحقيقية (كل المصادر عدا يوسف المختبرة في test-yusuf): كل ملاحظة تحت آيتها في صفحتها، بشارة شيخها وسلسلتها ودرسها، والغريب خلف زر، والهاشتاجات.
 const {JSDOM,ResourceLoader,VirtualConsole}=require('jsdom');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
@@ -20,10 +20,11 @@ async function fixture(file){
 const toAr=n=>String(n).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
 (async()=>{
  const W={};new Function('window',fs.readFileSync(path.join(root,'data/sheikh-notes/index.js'),'utf8'))(W);
+ new Function('window',fs.readFileSync(path.join(root,'data/tafsir-sources.js'),'utf8'))(W);
  const folders=fs.readdirSync(path.join(root,'surahs'));let total=0,surahs=0;
  for(const n of W.SHEIKH_NOTES_INDEX){
   new Function('window',fs.readFileSync(path.join(root,'data/sheikh-notes/'+String(n).padStart(3,'0')+'.js'),'utf8'))(W);
-  const notes=W.SHEIKH_NOTES[n].filter(x=>x.src==='anwar_anbiya');if(!notes.length)continue;surahs++;
+  const notes=W.SHEIKH_NOTES[n].filter(x=>x.src!=='amonem_yusuf');if(!notes.length)continue;surahs++;
   const folder='surahs/'+folders.find(f=>f.startsWith(String(n).padStart(3,'0')+'-'))+'/';
   const info=JSON.parse(fs.readFileSync(path.join(root,folder+'info.json'),'utf8'));
   const pageOf=x=>info.mahawir.find(m=>{const [a,b]=m.range.split('-').map(Number);return x.at[0]>=a&&x.at[0]<=b;}).file;
@@ -34,7 +35,7 @@ const toAr=n=>String(n).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
    for(const x of notes.filter(x=>pageOf(x)===file)){
     const b=blockOf(x.at[0]);assert(b,'block for '+n+':'+x.at[0]);
     const el=b.querySelector(`.sl-note[data-id="${x.id}"]`);assert(el,x.id+' under its verse on '+file);
-    assert(el.querySelector('.sl-src').textContent.includes('الشيخ أحمد السيد — أنوار الأنبياء: المحاضرة '+toAr(x.refs[0].l)),x.id+' source line');
+    const S=W.TAFSIR_SOURCES[x.src];assert(el.querySelector('.sl-src').textContent.includes(S.sheikh+' — '+S.series+': المحاضرة '+toAr(x.refs[0].l)),x.id+' source line');
     if(x.k==='gharib'){assert.equal(el.querySelector('.sl-word').textContent,x.word);
      const det=el.querySelector('.sl-detail');if(x.detail)assert(det&&det.hidden,x.id+' detail hidden');else assert(!det||!det.textContent.trim(),x.id+' no empty detail');}
     total++;
@@ -43,7 +44,7 @@ const toAr=n=>String(n).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
    w.close();
   }
  }
- assert.equal(surahs,9);
+ assert(surahs>=9);
  // الهاشتاجات الجديدة تجمع ملاحظات الشيخ
  const all=[];for(const n of W.SHEIKH_NOTES_INDEX)all.push(...W.SHEIKH_NOTES[n]);
  for(const tag of ['منهج_المصلحين','الثبات_واليقين']){
@@ -51,5 +52,5 @@ const toAr=n=>String(n).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
   const cards=[...d.querySelectorAll('.card')];assert.equal(cards.length,all.filter(x=>x.tags.includes(tag)).length,tag);
   assert(cards.some(c=>c.querySelector('.src-badge')&&c.querySelector('.src-badge').textContent.includes('الشيخ أحمد السيد')));dom.window.close();
  }
- console.log('PASS: Anwar al-Anbiya — '+total+' sheikh notes in '+surahs+' surahs, each under its verse on its own page; source line per majlis; gharib detail; new hashtags pages.');
+ console.log('PASS: sheikh notes (all sources but Yusuf) — '+total+' sheikh notes in '+surahs+' surahs, each under its verse on its own page; source line per majlis; gharib detail; new hashtags pages.');
 })().catch(e=>{console.error(e);process.exit(1);});
