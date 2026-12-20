@@ -6,9 +6,12 @@
    - الفقرة الواحدة يجوز أن تحمل أكثر من نوع.
    - التخزين: محليًّا (quran-tadabbur-marks) وسحابيًّا في مستند pages/_marks بحقل marks،
      والأحدث وقتًا هو الذي يُعتمد، كبقية بيانات المحرك.
-   - صفحة marks.html («متابعتي») تعرض كل فقرة معلَّمة بنص آياتها (بمعاني المفردات) وملاحظاتك عليها،
+   - صفحة marks.html («أورادي») تعرض كل فقرة معلَّمة بنص آياتها (بمعاني المفردات) وملاحظاتك عليها،
      ومعها ملاحظات الشيوخ (data/sheikh-notes) تحت آيتها بنسختها المعدّلة، والمحذوف منها لا يظهر،
-     بفلتر «العرض» و«الشيخ» المشترك مع صفحات المحاور (quran-tadabbur-layer-v1)؛ وهي هنا للقراءة، وتعديلها من المحور،
+     بفلتر «العرض» و«الشيخ» المشترك مع صفحات المحاور (quran-tadabbur-layer-v1)؛
+     والتعديل من الصفحة نفسها بنفس محرر المحاور (المحرك في وضع «المحرر فقط» يُحمَّل عند أول تعديل):
+     ملاحظاتك (تعديل · إضافة · حذف · تمت مراجعتها) وملاحظات الشيوخ (تعديل فوق الأصل · ↩ الأصل · إخفاء · تمت مراجعتها)،
+     وتُحفظ في نفس مفاتيح صفحة المحور وحقولها السحابية (notes · sheikhOverrides)، فتظهر في المحور كما هي،
      وبجانب كل علامة سهمان ينقلانها إلى الفقرة السابقة أو التالية في ترتيب المصحف،
      وزر 🎯 «هدف الجلسة» من assets/session-goals.js إن حُمّل في الصفحة.
    هذه أداة تنظيم بيانات المستخدم، فلا تحمل تنبيه الذكاء الاصطناعي.
@@ -253,7 +256,7 @@
       const info = positionOf(Q, surah, p.r);
       p.el.textContent = info.text; p.el.title = info.title;
     })).catch(() => positions.forEach(p => p.el.remove()));
-    // الفتح من صفحة «متابعتي» عند الفقرة نفسها: #p=من-إلى (يعمل في الصفحات القديمة التي بلا معرّف للفقرة)
+    // الفتح من صفحة «أورادي» عند الفقرة نفسها: #p=من-إلى (يعمل في الصفحات القديمة التي بلا معرّف للفقرة)
     const target = decodeURIComponent(location.hash).match(/^#p=(\d+-\d+)$/);
     if(target){
       const block = blocks.find(b => blockRange(b) === target[1]);
@@ -267,14 +270,14 @@
     listeners.add(refresh);
     refresh();
     sync();
-    // زر «متابعتي» في الشريط الثابت أسفل الصفحة
+    // زر «أورادي» في الشريط الثابت أسفل الصفحة
     const dock = document.querySelector('.tdb-dock');
     if(dock && !dock.querySelector('.tdb-dock-marks')){
       const a = document.createElement('a');
       a.className = 'tdb-dock-btn tdb-dock-marks';
       a.href = opts.root + 'marks.html';
       a.textContent = '🔖';
-      a.title = 'متابعتي: الفقرات المعلَّمة';
+      a.title = 'أورادي: الفقرات المعلَّمة';
       a.setAttribute('aria-label', a.title);
       const next = dock.querySelector('.tdb-dock-next');
       next ? dock.insertBefore(a, next) : dock.appendChild(a);
@@ -282,7 +285,7 @@
   }
 
   /* ============================================
-     2) صفحة «متابعتي» (marks.html)
+     2) صفحة «أورادي» (marks.html)
      ============================================ */
   const pageCache = new Map();
   function fetchPage(url){
@@ -339,12 +342,9 @@
     notesCache.set(key, p);
     return p;
   }
-  function noteList(data, group){
-    const v = data[group];
-    return (Array.isArray(v) ? v : (v ? [v] : [])).map(e => typeof e === 'string' ? { html: e } : e).filter(e => e && String(e.html || '').trim());
-  }
 
-  /* ---------- ملاحظات الشيوخ (للقراءة في «متابعتي») ---------- */
+
+  /* ---------- ملاحظات الشيوخ (للقراءة في «أورادي») ---------- */
   const LAYER_PREF_KEY = 'quran-tadabbur-layer-v1';
   const KIND_ORDER = ['intro','tafsir','tadabbur','gharib','nuzul','aqwal','qiraa','munasaba','hidaya'];
   function layerPrefs(){
@@ -419,7 +419,7 @@
     d.innerHTML = clean(html);
     return colorize(d);
   }
-  function sheikhItem(note, o, root){
+  function sheikhItem(note, o, root, actions){
     const src = (window.TAFSIR_SOURCES || {})[note.src];
     const el = document.createElement('div');
     el.className = 'sl-note sl-k-' + note.k + (o.done ? ' sl-done' : '');
@@ -498,9 +498,10 @@
       });
       el.appendChild(row);
     }
+    if(actions) actions(el, note, o);
     return el;
   }
-  function sheikhBox(notes, ov, root){
+  function sheikhBox(notes, ov, root, actions){
     const box = document.createElement('div');
     box.className = 'sheikh-layer pm-sheikh';
     const toggle = document.createElement('button');
@@ -510,7 +511,7 @@
     toggle.setAttribute('aria-expanded', 'true');
     const list = document.createElement('div');
     list.className = 'sl-list';
-    notes.forEach(n => list.appendChild(sheikhItem(n, ov[n.id] || {}, root)));
+    notes.forEach(n => list.appendChild(sheikhItem(n, ov[n.id] || {}, root, actions)));
     toggle.addEventListener('click', () => {
       list.hidden = !list.hidden;
       toggle.setAttribute('aria-expanded', String(!list.hidden));
@@ -518,7 +519,7 @@
     box.append(toggle, list);
     return box;
   }
-  /* شريط أعلى «متابعتي»: العرض والشيخ (نفس اختيار صفحات المحاور) وتنبيه الذكاء الاصطناعي */
+  /* شريط أعلى «أورادي»: العرض والشيخ (نفس اختيار صفحات المحاور) وتنبيه الذكاء الاصطناعي */
   function layerBar(sheikhs, onChange){
     const prefs = layerPrefs();
     const bar = document.createElement('div');
@@ -543,9 +544,73 @@
     if(sheikhs.length > 1) field('الشيخ', 'sl-sheikh', [['','كل الشيوخ']].concat(sheikhs.map(s => [s, s])), prefs.sheikh, 'sheikh');
     const ai = document.createElement('p');
     ai.className = 'sl-ai';
-    ai.textContent = 'ملاحظات الشيوخ مستخرجة من تفريغ دروسهم بمساعدة الذكاء الاصطناعي، وقد تحتوي أخطاء؛ يُرجى المراجعة. ولتعديلها أو حذفها افتح الفقرة في المحور.';
+    ai.textContent = 'ملاحظات الشيوخ مستخرجة من تفريغ دروسهم بمساعدة الذكاء الاصطناعي، وقد تحتوي أخطاء؛ يُرجى المراجعة. وتقدر تعدّلها هنا أو في المحور، والأصل محفوظ.';
     bar.appendChild(ai);
     return bar;
+  }
+
+  /* ---------- التعديل من «أورادي»: نفس محرر المحاور ---------- */
+  let editorPromise = null;
+  function loadEditor(root){
+    const E = window.TadabburEngine;
+    if(E && E.ready && E.createNoteEditor) return Promise.resolve(E);
+    if(!editorPromise){
+      document.body.dataset.engine = 'editor';
+      editorPromise = loadScript(root, 'assets/quran-data.js')
+        .then(() => new Promise((resolve, reject) => {
+          document.addEventListener('tadabbur-editor-ready', () => resolve(window.TadabburEngine), { once:true });
+          loadScript(root, 'assets/tadabbur-engine.js').catch(reject);
+        }))
+        .catch(e => { editorPromise = null; throw e; });
+    }
+    return editorPromise;
+  }
+  const editingNow = () => !!document.querySelector('#marks .note-editor.open');
+  let pendingRender = false;
+  function afterEdit(){ pendingRender = false; emit(); }
+  /* حفظ حقل صفحة المحور بنفس صيغة المحرك: محليًّا { ts, data } وسحابيًّا بطابع الوقت نفسه (الأحدث يفوز) */
+  function savePageField(s, mahwar, field, data){
+    const ts = Date.now();
+    const key = (field === 'notes' ? 'quran-tadabbur-notes-' : 'quran-tadabbur-sheikh-ov-') + s + '-' + mahwar;
+    try{ localStorage.setItem(key, JSON.stringify({ ts, data })); }catch(e){}
+    const cloud = window.TadabburCloud;
+    if(cloud && cloud.user) cloud.saveField(String(s), mahwar, field, JSON.stringify(data), ts);
+  }
+  function sheikhOriginalHtml(note){
+    if(note.k !== 'gharib') return note.html || '';
+    return '<b>' + (note.word || '') + '</b>: ' + (note.short || note.html || '') + (note.detail ? '<br>' + note.detail : '');
+  }
+  function smallBtn(text, cls, title, fn){
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = cls; b.textContent = text;
+    if(title){ b.title = title; b.setAttribute('aria-label', title); }
+    b.addEventListener('click', fn);
+    return b;
+  }
+  /* يفتح المحرر مكان العنصر؛ onSave(html, tags) */
+  async function openEditorAt(root, host, opts, onSave){
+    const wait = smallBtn('⏳ جارٍ تجهيز المحرر…', 'pm-editor-wait', '', () => {});
+    wait.disabled = true;
+    host.after(wait);
+    let E;
+    try{ E = await loadEditor(root); }
+    catch(e){ wait.textContent = 'تعذر تحميل المحرر؛ تأكد من الاتصال.'; setTimeout(() => wait.remove(), 3000); return; }
+    wait.remove();
+    const ed = E.createNoteEditor({ className: 'pm-editor', html: opts.html, tags: opts.tags, placeholder: opts.placeholder });
+    if(!ed) return;
+    host.hidden = true;
+    host.after(ed.editor);
+    ed.editable.focus();
+    const close = () => { ed.editor.remove(); host.hidden = false; if(pendingRender) afterEdit(); };
+    ed.cancelBtn.addEventListener('click', close);
+    ed.saveBtn.addEventListener('click', () => {
+      E.sanitize(ed.editable);
+      const html = ed.editable.innerHTML.trim();
+      if(!ed.editable.textContent.trim()) return;
+      onSave(html, E.cleanTags(ed.tagsInput.value), E);
+      ed.editor.remove();
+      afterEdit();
+    });
   }
 
   async function renderMarksPage(root){
@@ -612,6 +677,83 @@
         const sources = window.TAFSIR_SOURCES || {};
         const sheikhAll = showSheikhs ? sheikhNotesIn(m.s, m.r).filter(n => !(ov[n.id] || {}).hidden &&
           (!prefs.sheikh || sources[n.src].sheikh === prefs.sheikh)) : [];
+        /* ملاحظاتك: القائمة الأصلية بفهارسها (لا المصفاة)، فالتعديل يقع على عنصرها نفسه */
+        const rawList = g => {
+          const v = data[g];
+          if(v == null) return (data[g] = []);
+          const list = (Array.isArray(v) ? v : [v]).map(e => typeof e === 'string' ? { html: e, done: false } : e);
+          data[g] = list;
+          return list;
+        };
+        const saveMine = () => savePageField(m.s, mahwar, 'notes', data);
+        const saveOv = () => savePageField(m.s, mahwar, 'sheikhOverrides', ov);
+        const setOv = (id, patch) => {
+          const next = Object.assign({}, ov[id] || {}, patch);
+          Object.keys(next).forEach(k => { if(next[k] === undefined || next[k] === false) delete next[k]; });
+          if(Object.keys(next).length) ov[id] = next; else delete ov[id];
+          saveOv();
+        };
+        function myNote(g, e){
+          const n = document.createElement('div');
+          n.className = 'pm-note pm-mine' + (e.done ? ' done' : '');
+          const body = document.createElement('div');
+          body.className = 'pm-note-text';
+          body.innerHTML = clean(e.html);
+          n.appendChild(body);
+          if(Array.isArray(e.tags) && e.tags.length){
+            const row = document.createElement('div');
+            row.className = 'sl-tags';
+            e.tags.forEach(t => { const a = document.createElement('a'); a.textContent = '#' + t; a.href = root + 'hashtags.html#' + encodeURIComponent(t); row.appendChild(a); });
+            n.appendChild(row);
+          }
+          const acts = document.createElement('div');
+          acts.className = 'pm-note-actions';
+          const doneLabel = document.createElement('label');
+          const done = document.createElement('input');
+          done.type = 'checkbox'; done.checked = !!e.done;
+          done.addEventListener('change', () => { e.done = done.checked; n.classList.toggle('done', done.checked); saveMine(); });
+          doneLabel.append(done, ' تمت مراجعتها');
+          acts.append(doneLabel,
+            smallBtn('✏️ تعديل', 'pm-edit', 'تعديل الملاحظة', () => openEditorAt(root, n, { html: e.html, tags: e.tags || [] }, (html, tags, E) => {
+              Object.assign(e, { html, tags, id: e.id || E.newNoteId() });
+              saveMine();
+            })),
+            smallBtn('🗑️ حذف', 'pm-del', 'حذف الملاحظة', () => {
+              const text = n.querySelector('.pm-note-text').textContent.trim();
+              if(!confirm('هل تريد حذف هذه الملاحظة؟\n\n"' + (text.length > 40 ? text.slice(0, 40) + '...' : text) + '"\n\nلا يمكن التراجع بعد الحذف.')) return;
+              const list = rawList(g), i = list.indexOf(e);
+              if(i >= 0) list.splice(i, 1);
+              saveMine();
+              emit();
+            }));
+          n.appendChild(acts);
+          return n;
+        }
+        /* أزرار ملاحظة الشيخ: نفس طبقة المحور (التعديل فوق الأصل في sheikhOverrides) */
+        function sheikhActions(item, note, o){
+          const acts = document.createElement('div');
+          acts.className = 'sl-actions';
+          const doneLabel = document.createElement('label');
+          doneLabel.className = 'sl-done-label';
+          const done = document.createElement('input');
+          done.type = 'checkbox'; done.className = 'sl-done-box'; done.checked = !!o.done;
+          done.addEventListener('change', () => { setOv(note.id, { done: done.checked || undefined }); item.classList.toggle('sl-done', done.checked); });
+          doneLabel.append(done, ' تمت مراجعتها');
+          acts.append(doneLabel, smallBtn('✏️ تعديل', 'sl-edit', 'تعديل ملاحظة الشيخ (الأصل يبقى)', () =>
+            openEditorAt(root, item, { html: o.html != null ? o.html : sheikhOriginalHtml(note), tags: Array.isArray(o.tags) ? o.tags : (note.tags || []), placeholder: 'عدّل ملاحظة الشيخ…' },
+              (html, tags) => setOv(note.id, { html, tags, baseV: note.v || 1 }))));
+          if(o.html != null) acts.appendChild(smallBtn('↩ الأصل', 'sl-revert', 'الرجوع لنص الشيخ الأصلي', () => {
+            if(!confirm('ترجع لنص الشيخ الأصلي وتلغي تعديلك؟')) return;
+            setOv(note.id, { html: undefined, tags: undefined, baseV: undefined });
+            emit();
+          }));
+          acts.appendChild(smallBtn('🗑️ حذف', 'sl-del', 'إخفاء الملاحظة من صفحتك', () => {
+            if(!confirm('تخفي هذه الملاحظة من صفحتك؟ تقدر تستعيدها من «المحذوفات» أعلى صفحة المحور.')) return;
+            setOv(note.id, { hidden: true });
+            emit();
+          }));
+          item.appendChild(acts);
+        }
         const notes = document.createElement('div');
         notes.className = 'pm-notes';
         const groups = block ? [...block.querySelectorAll('.note-add-btn')].map(b => b.dataset.noteGroup) : [];
@@ -631,7 +773,7 @@
           sheikhByGroup.get(g).push(n);
         });
         groups.forEach(g => {
-          const items = showMine ? noteList(data, g) : [];
+          const items = showMine && data[g] != null ? rawList(g).filter(e => e && String(e.html || '').trim()) : [];
           const sh = sheikhByGroup.get(g) || [];
           if(!items.length && !sh.length) return;
           const host = hostOf(g), ayah = host && host.querySelector('.tafsir-ayah');
@@ -640,13 +782,18 @@
           const h = document.createElement('h4');
           h.textContent = ayah ? 'المعنى التفصيلي — ' + ayah.textContent.trim() : (/^tadabbur/.test(g) ? 'التدبر' : 'ملاحظة');
           box.appendChild(h);
-          if(sh.length) box.appendChild(sheikhBox(sh, ov, root));
-          items.forEach(e => {
-            const n = document.createElement('div');
-            n.className = 'pm-note pm-mine' + (e.done ? ' done' : '');
-            n.innerHTML = clean(e.html);
-            box.appendChild(n);
-          });
+          if(sh.length) box.appendChild(sheikhBox(sh, ov, root, sheikhActions));
+          items.forEach(e => box.appendChild(myNote(g, e)));
+          if(showMine){
+            const add = smallBtn('➕ إضافة ملاحظة', 'pm-add', 'إضافة ملاحظة جديدة هنا', () => {
+              openEditorAt(root, add, { placeholder: 'اكتب ملاحظتك…' }, (html, tags, E) => {
+                const list = rawList(g);
+                list.push({ id: E.newNoteId(), html, tags, done: false });
+                saveMine();
+              });
+            });
+            box.appendChild(add);
+          }
           notes.appendChild(box);
         });
         if(rest.length){
@@ -654,7 +801,7 @@
           box.className = 'pm-note-group';
           const h = document.createElement('h4');
           h.textContent = 'ملاحظات الشيوخ';
-          box.append(h, sheikhBox(rest, ov, root));
+          box.append(h, sheikhBox(rest, ov, root, sheikhActions));
           notes.appendChild(box);
         }
         if(!notes.children.length){
@@ -675,6 +822,7 @@
     }
     let renderId = 0;
     async function render(){
+      if(editingNow()){ pendingRender = true; return; } // لا يضيع ما تكتبه بإعادة رسم الصفحة
       const id = ++renderId;
       const marked = [...new Set(TYPES.flatMap(t => state[t.id].map(m => m.s)))];
       let sheikhFailed = false;
@@ -736,7 +884,7 @@
     });
     document.body.appendChild(b);
   }
-  /* معاني المفردات باللمس في صفحة «متابعتي» */
+  /* معاني المفردات باللمس في صفحة «أورادي» */
   function initWordMeanings(){
     document.addEventListener('click', e => {
       const t = e.target.closest && e.target.closest('.wq');

@@ -1,5 +1,5 @@
 // NODE_PATH=/path/to/node_modules node scripts/test-paragraph-marks.cjs   (jsdom 26)
-// علامات المتابعة: المربعات الأربعة بجانب كل فقرة، الحد الأقصى وإزالة الأقدم، وصفحة «متابعتي» بسهميها وملاحظاتها.
+// علامات المتابعة: المربعات الأربعة بجانب كل فقرة، الحد الأقصى وإزالة الأقدم، وصفحة «أورادي» بسهميها وملاحظاتها.
 const {JSDOM,ResourceLoader,VirtualConsole}=require('jsdom');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
@@ -69,7 +69,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  assert.equal(kursi.querySelector('.pm-pos').textContent||(await wait(()=>kursi.querySelector('.pm-pos').textContent)),'الجزء ٣ · الحزب ٥ · الربع ١');
  old.dom.window.close();
 
- // 2) صفحة «متابعتي»
+ // 2) صفحة «أورادي»
  const seed={
   'quran-tadabbur-marks':JSON.stringify({data:{hifz:[{s:23,r:'12-16',ts:1},{s:23,r:'112-118',ts:2}],muraja:[],qiraa:[{s:23,r:'1-11',ts:3}],tafsir:[]},ts:5}),
   'quran-tadabbur-notes-23-01-sifat-almuflihin':JSON.stringify({data:{'tadabbur-23-1-11':[{html:'<b>تدبري</b><img src=x onerror="window.hacked=1">'}],'tafsir-23-5':[{html:'معنى الآية الخامسة'}]},ts:4})
@@ -110,7 +110,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  assert.equal(mw.hacked,undefined);
  assert.deepEqual(m.errors,[],'marks.html');
  mw.close();
- // 3) ملاحظات الشيوخ في «متابعتي»: تحت آيتها، فوق ملاحظاتك، بتعديلاتك، والمحذوف لا يظهر، وفلتر العرض والشيخ
+ // 3) ملاحظات الشيوخ في «أورادي»: تحت آيتها، فوق ملاحظاتك، بتعديلاتك، والمحذوف لا يظهر، وفلتر العرض والشيخ
  const sseed={
   'quran-tadabbur-marks':JSON.stringify({data:{hifz:[],muraja:[],qiraa:[],tafsir:[{s:20,r:'1-8',ts:1}]},ts:5}),
   'quran-tadabbur-notes-20-01-quran-tadhkirah':JSON.stringify({data:{'tafsir-20-2':[{html:'ملاحظتي على الثانية'}]},ts:4}),
@@ -143,9 +143,58 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  await wait(()=>sd.querySelector('.pm-card .pm-mine'));
  await pick('.pm-layer-bar .sl-sheikh','الشيخ مصطفى العدوي');
  await wait(()=>{const s=[...sd.querySelectorAll('.pm-card .sl-src b')].map(b=>b.textContent);return s.length&&s.every(x=>x==='الشيخ مصطفى العدوي');});
+ // التعديل من «أورادي» بنفس محرر المحاور: ملاحظاتي (تعديل · إضافة · تمت مراجعتها · حذف) وملاحظات الشيوخ (تعديل · ↩ الأصل · إخفاء)
+ await pick('.pm-layer-bar .sl-sheikh','');
+ await wait(()=>sd.querySelector('.pm-card .pm-mine .pm-edit'));
+ sw.confirm=()=>true;
+ const ovOf=()=>JSON.parse(sw.localStorage.getItem('quran-tadabbur-sheikh-ov-20-01-quran-tadhkirah')).data;
+ const mine=()=>JSON.parse(sw.localStorage.getItem('quran-tadabbur-notes-20-01-quran-tadhkirah')).data['tafsir-20-2'];
+ const grp=()=>[...sd.querySelectorAll('.pm-note-group')].find(g=>/\(٢\)/.test(g.querySelector('h4').textContent));
+ grp().querySelector('.pm-mine .pm-edit').click();
+ let ed=await wait(()=>sd.querySelector('.pm-card .note-editor.pm-editor.open'),20000);
+ ['bold','fontSize','foreColor','hilite','insertVerse','removeFormat'].forEach(c=>assert(ed.querySelector('[data-cmd="'+c+'"]'),'tool '+c));
+ assert(ed.querySelector('.color-popup')&&ed.querySelector('.note-tags-input'),'wired like the mahwar editor');
+ assert(sd.getElementById('verseModalOverlay'),'verse picker available on this page');
+ assert.match(ed.querySelector('.note-editable').textContent,/ملاحظتي على الثانية/);
+ ed.querySelector('[data-cmd="insertVerse"]').click();assert(sd.getElementById('verseModalOverlay').classList.contains('open'));sd.getElementById('verseModalClose').click();
+ ed.querySelector('.note-editable').innerHTML='ملاحظتي <b>المعدّلة</b><img src=z onerror="window.hacked=2">';ed.querySelector('.note-tags-input').value='#الصبر';
+ ed.querySelector('.note-save-btn').click();
+ await wait(()=>/المعدّلة/.test(grp()?.querySelector('.pm-mine')?.textContent||''));
+ assert.equal(mine()[0].html,'ملاحظتي <b>المعدّلة</b>');assert.deepEqual(mine()[0].tags,['الصبر']);assert(mine()[0].id,'note gets an id');
+ assert(/#الصبر/.test(grp().querySelector('.pm-mine').textContent),'tags shown');
+ // إضافة
+ grp().querySelector('.pm-add').click();
+ ed=await wait(()=>sd.querySelector('.pm-card .note-editor.pm-editor.open'));
+ ed.querySelector('.note-editable').textContent='ملاحظة جديدة';ed.querySelector('.note-save-btn').click();
+ await wait(()=>grp()?.querySelectorAll('.pm-mine').length===2);
+ assert.equal(mine().length,2);
+ // تمت مراجعتها ثم الحذف
+ grp().querySelectorAll('.pm-mine input[type=checkbox]')[1].click();assert.equal(mine()[1].done,true);
+ grp().querySelectorAll('.pm-mine .pm-del')[1].click();
+ await wait(()=>grp()?.querySelectorAll('.pm-mine').length===1);assert.equal(mine().length,1);
+ // ملاحظة شيخ: تعديل فوق الأصل
+ const sn=()=>grp().querySelector('.sl-note:not(.sl-done) .sl-edit')?.closest('.sl-note');
+ const target=sn();const before=target.querySelector('.sl-text').textContent;
+ target.querySelector('.sl-edit').click();
+ ed=await wait(()=>sd.querySelector('.pm-card .note-editor.pm-editor.open'));
+ ed.querySelector('.note-editable').textContent='تعديلي على الشيخ';ed.querySelector('.note-save-btn').click();
+ await wait(()=>/تعديلي على الشيخ/.test(grp()?.textContent||''));
+ const eid=Object.entries(ovOf()).find(([k,v])=>v.html==='تعديلي على الشيخ')[0];
+ assert.equal(ovOf()[eid].baseV,window.SHEIKH_NOTES[20].find(n=>n.id===eid).v||1);
+ const editedNote=[...grp().querySelectorAll('.sl-note')].find(n=>/تعديلي على الشيخ/.test(n.textContent));
+ assert(editedNote.querySelector('.sl-badge'));
+ editedNote.querySelector('.sl-revert').click();
+ await wait(()=>!/تعديلي على الشيخ/.test(grp()?.textContent||''));
+ assert(!ovOf()[eid],'revert clears the override');
+ assert(grp().textContent.includes(before.trim().slice(0,20)));
+ // إخفاء
+ const count=grp().querySelectorAll('.sl-note').length;
+ grp().querySelector('.sl-note .sl-del').click();
+ await wait(()=>grp()?.querySelectorAll('.sl-note').length===count-1);
+ assert(Object.values(ovOf()).some(v=>v.hidden));
  await sleep(300);
  assert.equal(sw.hacked,undefined);
  assert.deepEqual(sm.errors,[],'marks.html sheikh notes');
  sw.close();
- console.log('PASS paragraph marks: juz/hizb/quarter beside each paragraph (240 quarters, known anchors); 4 boxes per paragraph; limits 2/2/1/1 drop the oldest; several marks per paragraph; marks page shows verses, notes, toggle, prev/next across surahs, removal; sheikh notes under their verses (edited, hidden, view/sheikh filters).');
+ console.log('PASS paragraph marks: juz/hizb/quarter beside each paragraph (240 quarters, known anchors); 4 boxes per paragraph; limits 2/2/1/1 drop the oldest; several marks per paragraph; marks page shows verses, notes, toggle, prev/next across surahs, removal; sheikh notes under their verses (edited, hidden, view/sheikh filters); editing from the page with the mahwar editor (my notes: edit/add/done/delete; sheikh notes: edit/revert/hide).');
 })().catch(e=>{console.error(e);process.exit(1);});

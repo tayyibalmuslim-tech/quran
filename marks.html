@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>متابعتي — مصحف التدبر</title>
+<title>أورادي — مصحف التدبر</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/tadabbur.css">
 <style>
@@ -32,6 +32,15 @@ p{line-height:1.8}
 .pm-note-group h4{margin:12px 0 6px;font-size:15px;color:var(--gold-deep)}
 .pm-note{line-height:1.9;padding:8px 12px;border-inline-start:3px solid var(--gold);background:#fff;border-radius:8px;margin:6px 0}
 .pm-note.done{opacity:.7}
+.pm-note-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:4px;font-size:13px;color:var(--ink-soft)}
+.pm-note-actions label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.pm-note-actions button,.pm-add{font:inherit;font-size:13px;cursor:pointer;background:none;border:none;padding:4px 0;color:var(--gold-deep)}
+.pm-note-actions .pm-del{color:#b3261e}
+.pm-add{display:block;margin:4px 0}
+.pm-editor-wait{font:inherit;font-size:13px;border:none;background:none;color:var(--ink-soft)}
+.pm-note-group .note-editor.pm-editor{background:#fff;margin:6px 0}
+.pm-editor .note-tags-label{padding-inline:10px}
+body:has(.note-editor.open) .pm-fab{display:none}
 .pm-empty{color:var(--ink-soft);font-size:14px}
 body.tdb-verses-only .pm-notes{display:none}
 body.tdb-verses-only .pm-layer-bar{display:none}
@@ -84,8 +93,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 </head>
 <body>
 <header><nav><a href="index.html">← فهرس السور</a><a href="hashtags.html"># الهاشتاجات</a></nav>
-<h1>🔖 متابعتي</h1>
-<p>الفقرات التي علّمتها بجانب عناوينها في المحاور، بنص آياتها وملاحظاتك عليها، ومعها ملاحظات الشيوخ تحت آياتها (بتعديلاتك عليها). السهمان ينقلان العلامة إلى الفقرة السابقة أو التالية في ترتيب المصحف، وزر 🎯 يضع «هدف الجلسة» بالصفحات أو الفقرات أو الأرباع أو الأحزاب أو الأجزاء أو بالوقت (مع حد وقت اختياري لأي هدف)، فكل ضغطة على ← تعني أنك أنهيت الفقرة، والزر العائم أسفل الصفحة يُظهر الملاحظات أو يخفيها.</p>
+<h1>🔖 أورادي</h1>
+<p>الفقرات التي علّمتها بجانب عناوينها في المحاور، بنص آياتها وملاحظاتك عليها، ومعها ملاحظات الشيوخ تحت آياتها (بتعديلاتك عليها)، وتقدر تعدّل وتضيف وتحذف من هنا بنفس محرر المحاور. السهمان ينقلان العلامة إلى الفقرة السابقة أو التالية في ترتيب المصحف، وزر 🎯 يضع «هدف الجلسة» بالصفحات أو الفقرات أو الأرباع أو الأحزاب أو الأجزاء أو بالوقت (مع حد وقت اختياري لأي هدف)، فكل ضغطة على ← تعني أنك أنهيت الفقرة، والزر العائم أسفل الصفحة يُظهر الملاحظات أو يخفيها.</p>
 </header>
 <main><p id="status" role="status">جارٍ تحميل العلامات…</p><div id="marks"></div></main>
 <script type="module" src="assets/firebase-sync.js"></script>

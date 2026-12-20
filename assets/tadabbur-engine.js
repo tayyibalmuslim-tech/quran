@@ -22,6 +22,9 @@
 
   // ---------- قراءة هوية الصفحة الحالية (سورة + محور) ----------
   const body = document.body;
+  /* وضع «المحرر فقط» (data-engine="editor" على body، مثل صفحة «أورادي»): لا هايلايت ولا ملاحظات صفحة،
+     بل أدوات المحرر وحدها: TadabburEngine.createNoteEditor وإدراج الآيات والاختصارات والهاشتاجات */
+  const EDITOR_ONLY = body.dataset.engine === 'editor';
   const SURAH_ID = body.dataset.surah || 'unknown';
   const MAHWAR_ID = body.dataset.mahwar || 'unknown';
 
@@ -161,7 +164,19 @@
     return data;
   }
 
-  document.addEventListener('DOMContentLoaded', async function(){
+  if(EDITOR_ONLY){
+    const startEditorOnly = () => {
+      if(!document.getElementById('verseModalOverlay')) document.body.insertAdjacentHTML('beforeend', VERSE_MODAL_HTML);
+      initNotesSystem(null);
+      initVerseModal();
+      window.TadabburEngine.ready = true;
+      document.dispatchEvent(new Event('tadabbur-editor-ready'));
+    };
+    // بعد اكتمال تعريفات الملف (الثوابت التالية)، لا في منتصفها
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startEditorOnly); else Promise.resolve().then(startEditorOnly);
+  }
+
+  if(!EDITOR_ONLY) document.addEventListener('DOMContentLoaded', async function(){
     // ننتظر تسجيل الدخول ثم نحمّل بيانات هذه الصفحة من السحابة
     let cloudPage = null;
     if(window.TadabburCloud){
@@ -683,11 +698,33 @@
   /* ============================================
      2) نظام الملاحظات (المعنى التفصيلي + التدبر)
      ============================================ */
+  /* شريط أدوات المحرر حين لا يوجد في الصفحة محرر نأخذ منه القالب (وضع «المحرر فقط») — مطابق لشريط صفحات المحاور */
+  function defaultToolbar(){
+    const t = document.createElement('div');
+    t.className = 'note-toolbar';
+    t.innerHTML = '<button type="button" data-cmd="bold" title="غامق">B</button>' +
+      '<button type="button" data-cmd="italic" title="مائل">I</button>' +
+      '<button type="button" data-cmd="underline" title="تسطير">U</button>' +
+      '<span class="toolbar-sep"></span>' +
+      '<select data-cmd="fontSize" title="حجم الخط"><option value="2">صغير</option><option value="3" selected>عادي</option>' +
+      '<option value="4">متوسط</option><option value="5">كبير</option><option value="6">كبير جداً</option></select>' +
+      '<button type="button" class="color-trigger" data-cmd="foreColor" title="لون النص"><span class="color-swatch"></span></button>' +
+      '<span class="toolbar-sep"></span>' +
+      '<button type="button" class="hl-trigger" data-cmd="hilite" title="هايلايت">🖊️</button>' +
+      '<span class="toolbar-sep"></span>' +
+      '<button type="button" class="verse-add-btn" data-cmd="insertVerse" title="إضافة آية">📖 آية</button>' +
+      '<span class="toolbar-sep"></span>' +
+      '<button type="button" data-cmd="removeFormat" title="إزالة التنسيق">✕</button>';
+    return t;
+  }
+  /* نافذة إدراج الآية (موجودة في صفحات المحاور، وتُنشأ في وضع «المحرر فقط») */
+  const VERSE_MODAL_HTML = "<div class=\"verse-modal-overlay\" id=\"verseModalOverlay\">\n  <div class=\"verse-modal\">\n    <div class=\"verse-modal-header\">\n      <h3>➕ إضافة آية</h3>\n      <button class=\"verse-modal-close\" id=\"verseModalClose\">✕</button>\n    </div>\n    <div class=\"verse-tabs\">\n      <button class=\"verse-tab active\" data-tab=\"search\">🔍 بحث</button>\n      <button class=\"verse-tab\" data-tab=\"range\">📑 مجموعة آيات</button>\n    </div>\n\n    <div class=\"verse-tab-panel\" id=\"tabSearch\">\n      <div class=\"verse-search-box\">\n        <input type=\"text\" id=\"verseSearchInput\" placeholder=\"اكتب جزء من الآية، أو اسم السورة، أو 'البقرة 255'...\">\n        <div class=\"verse-search-hint\">مثال: \"الرحمن الرحيم\" أو \"البقرة 255\" أو \"يس\"</div>\n      </div>\n      <div class=\"verse-results\" id=\"verseResults\">\n        <div class=\"verse-no-results\">اكتب في الأعلى للبحث عن آية</div>\n      </div>\n    </div>\n\n    <div class=\"verse-tab-panel\" id=\"tabRange\" style=\"display:none;\">\n      <div class=\"verse-range-box\">\n        <select id=\"rangeSurahSelect\"></select>\n        <div class=\"verse-range-inputs\">\n          <div class=\"verse-range-field\">\n            <label>من آية</label>\n            <input type=\"number\" id=\"rangeFromInput\" min=\"1\" value=\"1\">\n          </div>\n          <div class=\"verse-range-field\">\n            <label>إلى آية</label>\n            <input type=\"number\" id=\"rangeToInput\" min=\"1\" value=\"1\">\n          </div>\n        </div>\n        <button class=\"verse-range-add-btn\" id=\"rangeAddBtn\">➕ إضافة المجموعة</button>\n        <div class=\"verse-range-preview\" id=\"rangePreview\"></div>\n      </div>\n    </div>\n  </div>\n</div>";
+
   function initNotesSystem(cloudPage){
     let notesData = resolveState(NOTES_KEY, 'notes', cloudPage) || {};
     // قالب شريط الأدوات قبل ربطه (لمحررات تُنشأ لاحقًا، مثل تعديل ملاحظات الشيوخ): الأزرار ذات data-cmd والفواصل وحدها
     const firstToolbar = document.querySelector('.note-editor .note-toolbar');
-    const TOOLBAR_TEMPLATE = firstToolbar ? firstToolbar.cloneNode(true) : null;
+    const TOOLBAR_TEMPLATE = firstToolbar ? firstToolbar.cloneNode(true) : defaultToolbar();
     if(TOOLBAR_TEMPLATE){
       [...TOOLBAR_TEMPLATE.children].forEach(c => { if(!c.matches('button[data-cmd], select[data-cmd], .toolbar-sep')) c.remove(); });
       TOOLBAR_TEMPLATE.querySelectorAll('.active').forEach(b => b.classList.remove('active'));
@@ -1679,7 +1716,7 @@
 
 (function(){
   const source = [...document.scripts].find(s => /tadabbur-engine\.js(?:[?#]|$)/.test(s.src));
-  if(!source) return;
+  if(!source || document.body.dataset.engine === 'editor') return;
   const link = document.createElement('a');
   link.href = new URL('../hashtags.html', source.src).href;
   link.textContent = '# الهاشتاجات';
