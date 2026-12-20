@@ -51,7 +51,10 @@ const toAr=n=>String(n).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
  w.close();
  // الهاشتاجات: ملاحظات الشيخ برابط إلى الملاحظة نفسها
  dom=await fixture('hashtags.html#'+encodeURIComponent('العفة'));d=dom.window.document;await new Promise(r=>setTimeout(r,200));
- const cards=[...d.querySelectorAll('.card')];
+ // الوسم مشترك بين المصادر: نعدّ بطاقات يوسف وحدها (كل بطاقة منها برابط إلى ملاحظتها في صفحة المحور)
+ const allCards=[...d.querySelectorAll('.card')];
+ const cards=allCards.filter(c=>(c.querySelector('.meta').getAttribute('href')||'').includes('#n=012_amonem_'));
+ assert(allCards.length>=cards.length);
  assert.equal(cards.length,notes.filter(n=>n.tags.includes('العفة')).length);
  assert(cards.every(c=>c.querySelector('.meta').getAttribute('href').startsWith(P+'#n=012_amonem_')));
  assert(cards[0].querySelector('.src-badge').textContent.includes('الشيخ أحمد عبد المنعم'));dom.window.close();
