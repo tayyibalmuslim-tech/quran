@@ -110,5 +110,42 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  assert.equal(mw.hacked,undefined);
  assert.deepEqual(m.errors,[],'marks.html');
  mw.close();
- console.log('PASS paragraph marks: juz/hizb/quarter beside each paragraph (240 quarters, known anchors); 4 boxes per paragraph; limits 2/2/1/1 drop the oldest; several marks per paragraph; marks page shows verses, notes, toggle, prev/next across surahs, removal.');
+ // 3) ملاحظات الشيوخ في «متابعتي»: تحت آيتها، فوق ملاحظاتك، بتعديلاتك، والمحذوف لا يظهر، وفلتر العرض والشيخ
+ const sseed={
+  'quran-tadabbur-marks':JSON.stringify({data:{hifz:[],muraja:[],qiraa:[],tafsir:[{s:20,r:'1-8',ts:1}]},ts:5}),
+  'quran-tadabbur-notes-20-01-quran-tadhkirah':JSON.stringify({data:{'tafsir-20-2':[{html:'ملاحظتي على الثانية'}]},ts:4}),
+  'quran-tadabbur-sheikh-ov-20-01-quran-tadhkirah':JSON.stringify({data:{'020_shaarawi_002':{hidden:true},'020_shaarawi_001':{html:'نصي المعدّل <img src=x onerror="window.hacked=1">',tags:['وسمي']}},ts:4})
+ };
+ const sm=await fixture('marks.html',sseed);const sw=sm.dom.window,sd=sw.document;
+ await wait(()=>sd.querySelector('.pm-tafsir .pm-card .sl-note'));
+ global.window={};require(path.join(root,'data/sheikh-notes/020.js'));
+ const inRange=window.SHEIKH_NOTES[20].filter(n=>Array.isArray(n.at)&&n.at[0]>=1&&n.at[0]<=8);
+ const card=sd.querySelector('.pm-tafsir .pm-card');
+ assert.equal(card.querySelectorAll('.sl-note').length,inRange.length-1,'every sheikh note of the paragraph except the hidden one');
+ assert(!/القرآن كله مبني على الوصل/.test(card.textContent),'hidden sheikh note stays hidden');
+ const edited=[...card.querySelectorAll('.sl-note')].find(n=>/نصي المعدّل/.test(n.textContent));
+ assert(edited&&edited.querySelector('.sl-badge'),'edited note shows the user version with its badge');
+ assert(/#وسمي/.test(edited.textContent)&&!edited.querySelector('[onerror]'),'edited tags shown, html cleaned');
+ const g2=[...card.querySelectorAll('.pm-note-group')].find(g=>/\(٢\)/.test(g.querySelector('h4').textContent));
+ assert(g2,'group of verse 2');
+ assert(g2.querySelector('.sl-gharib .sl-word'),'gharib note of verse 2 sits under verse 2');
+ const kids=[...g2.children];assert(kids.indexOf(g2.querySelector('.sheikh-layer'))<kids.indexOf(g2.querySelector('.pm-mine')),'sheikh notes above mine');
+ assert.match(g2.querySelector('.pm-mine').textContent,/ملاحظتي على الثانية/);
+ const bar=sd.querySelector('.pm-layer-bar');assert(bar&&/الذكاء الاصطناعي/.test(bar.textContent),'layer bar with AI notice');
+ assert.equal(bar.querySelectorAll('.sl-sheikh option').length,1+new Set(inRange.map(n=>n.src)).size,'one option per sheikh');
+ const pick=async(sel,v)=>{const el=sd.querySelector(sel);el.value=v;el.dispatchEvent(new sw.Event('change'));await sleep(300);};
+ await pick('.pm-layer-bar .sl-view','mine');
+ await wait(()=>!sd.querySelector('.pm-card .sl-note')&&sd.querySelector('.pm-card .pm-mine'));
+ assert.equal(JSON.parse(sw.localStorage.getItem('quran-tadabbur-layer-v1')).view,'mine','view shared with mahwar pages');
+ await pick('.pm-layer-bar .sl-view','sheikhs');
+ await wait(()=>sd.querySelector('.pm-card .sl-note')&&!sd.querySelector('.pm-card .pm-mine'));
+ await pick('.pm-layer-bar .sl-view','all');
+ await wait(()=>sd.querySelector('.pm-card .pm-mine'));
+ await pick('.pm-layer-bar .sl-sheikh','الشيخ مصطفى العدوي');
+ await wait(()=>{const s=[...sd.querySelectorAll('.pm-card .sl-src b')].map(b=>b.textContent);return s.length&&s.every(x=>x==='الشيخ مصطفى العدوي');});
+ await sleep(300);
+ assert.equal(sw.hacked,undefined);
+ assert.deepEqual(sm.errors,[],'marks.html sheikh notes');
+ sw.close();
+ console.log('PASS paragraph marks: juz/hizb/quarter beside each paragraph (240 quarters, known anchors); 4 boxes per paragraph; limits 2/2/1/1 drop the oldest; several marks per paragraph; marks page shows verses, notes, toggle, prev/next across surahs, removal; sheikh notes under their verses (edited, hidden, view/sheikh filters).');
 })().catch(e=>{console.error(e);process.exit(1);});

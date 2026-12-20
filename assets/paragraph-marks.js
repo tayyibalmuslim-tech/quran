@@ -7,6 +7,8 @@
    - التخزين: محليًّا (quran-tadabbur-marks) وسحابيًّا في مستند pages/_marks بحقل marks،
      والأحدث وقتًا هو الذي يُعتمد، كبقية بيانات المحرك.
    - صفحة marks.html («متابعتي») تعرض كل فقرة معلَّمة بنص آياتها (بمعاني المفردات) وملاحظاتك عليها،
+     ومعها ملاحظات الشيوخ (data/sheikh-notes) تحت آيتها بنسختها المعدّلة، والمحذوف منها لا يظهر،
+     بفلتر «العرض» و«الشيخ» المشترك مع صفحات المحاور (quran-tadabbur-layer-v1)؛ وهي هنا للقراءة، وتعديلها من المحور،
      وبجانب كل علامة سهمان ينقلانها إلى الفقرة السابقة أو التالية في ترتيب المصحف،
      وزر 🎯 «هدف الجلسة» من assets/session-goals.js إن حُمّل في الصفحة.
    هذه أداة تنظيم بيانات المستخدم، فلا تحمل تنبيه الذكاء الاصطناعي.
@@ -305,23 +307,34 @@
     return doc.body.firstChild.innerHTML;
   }
   const notesCache = new Map();
-  function pageNotes(surah, mahwar){
+  function readLocalField(key){
+    try{
+      const raw = localStorage.getItem(key);
+      if(raw){ const v = JSON.parse(raw); return v && 'data' in v ? { data: v.data || {}, ts: +v.ts || 0 } : { data: v || {}, ts: 0 }; }
+    }catch(e){}
+    return { data:{}, ts:0 };
+  }
+  /* بيانات صفحة المحور: ملاحظاتك (notes) وتعديلاتك على ملاحظات الشيوخ (sheikhOverrides)، والأحدث بين المحلي والسحابي يفوز */
+  function pageDoc(surah, mahwar){
     const key = surah + '_' + mahwar;
     if(notesCache.has(key)) return notesCache.get(key);
     const p = (async () => {
-      let local = { data:{}, ts:0 };
-      try{
-        const raw = localStorage.getItem('quran-tadabbur-notes-' + surah + '-' + mahwar);
-        if(raw){ const v = JSON.parse(raw); local = v && 'data' in v ? { data: v.data || {}, ts: +v.ts || 0 } : { data: v || {}, ts: 0 }; }
-      }catch(e){}
+      const notes = readLocalField('quran-tadabbur-notes-' + surah + '-' + mahwar);
+      const ov = readLocalField('quran-tadabbur-sheikh-ov-' + surah + '-' + mahwar);
       const cloud = window.TadabburCloud;
       if(cloud && cloud.user){
         try{
           const doc = await cloud.loadPage(String(surah), mahwar);
-          if(doc && typeof doc.notes === 'string' && (+doc.notesTs || 0) > local.ts) return JSON.parse(doc.notes) || {};
+          const pick = (field, local) => {
+            if(doc && typeof doc[field] === 'string' && (+doc[field + 'Ts'] || 0) > local.ts){
+              try{ local.data = JSON.parse(doc[field]) || {}; }catch(e){}
+            }
+          };
+          pick('notes', notes); pick('sheikhOverrides', ov);
         }catch(e){}
       }
-      return local.data || {};
+      const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+      return { notes: obj(notes.data), ov: obj(ov.data) };
     })();
     notesCache.set(key, p);
     return p;
@@ -329,6 +342,210 @@
   function noteList(data, group){
     const v = data[group];
     return (Array.isArray(v) ? v : (v ? [v] : [])).map(e => typeof e === 'string' ? { html: e } : e).filter(e => e && String(e.html || '').trim());
+  }
+
+  /* ---------- ملاحظات الشيوخ (للقراءة في «متابعتي») ---------- */
+  const LAYER_PREF_KEY = 'quran-tadabbur-layer-v1';
+  const KIND_ORDER = ['intro','tafsir','tadabbur','gharib','nuzul','aqwal','qiraa','munasaba','hidaya'];
+  function layerPrefs(){
+    let p = {};
+    try{ p = JSON.parse(localStorage.getItem(LAYER_PREF_KEY)) || {}; }catch(e){}
+    return Object.assign({ view:'all', sheikh:'' }, p);
+  }
+  function writeLayerPrefs(p){ try{ localStorage.setItem(LAYER_PREF_KEY, JSON.stringify(p)); }catch(e){} }
+  const scriptCache = new Map();
+  function loadScript(root, path){
+    if(!scriptCache.has(path)){
+      scriptCache.set(path, new Promise((resolve, reject) => {
+        const sc = document.createElement('script');
+        sc.src = root + path + (BUILD ? '?v=' + BUILD : '');
+        sc.onload = resolve;
+        sc.onerror = () => { scriptCache.delete(path); reject(Error(path)); };
+        document.head.appendChild(sc);
+      }));
+    }
+    return scriptCache.get(path);
+  }
+  /* تحميل ملاحظات الشيوخ للسور المعلَّمة وحدها (المسجّلة في data/sheikh-notes/index.js) */
+  async function loadSheikhNotes(root, surahs){
+    await loadScript(root, 'data/sheikh-notes/index.js');
+    const want = surahs.filter(n => (window.SHEIKH_NOTES_INDEX || []).includes(n));
+    if(!want.length) return;
+    await Promise.all([
+      loadScript(root, 'data/tafsir-sources.js'),
+      loadScript(root, 'assets/sheikh-layer.js'),
+      ...want.map(n => loadScript(root, 'data/sheikh-notes/' + String(n).padStart(3, '0') + '.js'))
+    ]);
+  }
+  const sheikhKinds = () => (window.TadabburSheikhLayer && window.TadabburSheikhLayer.KINDS) || {};
+  /* ملاحظات الشيوخ التي تظهر تحت آيات الفقرة: أول آية في الملاحظة داخل مدى الفقرة (كما تُوضع في المحور) */
+  function sheikhNotesIn(s, r){
+    const sources = window.TAFSIR_SOURCES || {}, kinds = sheikhKinds();
+    const [a, b] = r.split('-').map(Number);
+    return ((window.SHEIKH_NOTES || {})[s] || [])
+      .filter(n => n && n.id && sources[n.src] && kinds[n.k] && Array.isArray(n.at) && +n.at[0] >= a && +n.at[0] <= b)
+      .sort((x, y) => x.at[0] - y.at[0] || KIND_ORDER.indexOf(x.k) - KIND_ORDER.indexOf(y.k) || x.id.localeCompare(y.id));
+  }
+  /* كل ما بين ﴿ ﴾ آية بلونها (آلية العمل 5-ب)، كما في طبقة الشيوخ */
+  function colorize(root){
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while(walker.nextNode()){
+      const n = walker.currentNode;
+      if(n.nodeValue.indexOf('\uFD3F') === -1) continue;
+      if(n.parentNode && n.parentNode.closest && n.parentNode.closest('.sem-aya')) continue;
+      nodes.push(n);
+    }
+    nodes.forEach(n => {
+      const parts = n.nodeValue.split(/(\uFD3F[^\uFD3E]*\uFD3E)/);
+      if(parts.length < 2) return;
+      const frag = document.createDocumentFragment();
+      parts.forEach(part => {
+        if(!part) return;
+        if(part.charAt(0) === '\uFD3F' && part.charAt(part.length - 1) === '\uFD3E'){
+          const span = document.createElement('span');
+          span.className = 'sem-aya';
+          span.textContent = part;
+          frag.appendChild(span);
+        } else frag.appendChild(document.createTextNode(part));
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+    return root;
+  }
+  function htmlBox(html, cls){
+    const d = document.createElement('div');
+    if(cls) d.className = cls;
+    d.innerHTML = clean(html);
+    return colorize(d);
+  }
+  function sheikhItem(note, o, root){
+    const src = (window.TAFSIR_SOURCES || {})[note.src];
+    const el = document.createElement('div');
+    el.className = 'sl-note sl-k-' + note.k + (o.done ? ' sl-done' : '');
+    const head = document.createElement('div');
+    head.className = 'sl-head';
+    const kind = document.createElement('span');
+    kind.className = 'sl-kind'; kind.textContent = sheikhKinds()[note.k];
+    head.appendChild(kind);
+    if(note.at[1] && +note.at[1] !== +note.at[0]){
+      const rg = document.createElement('span');
+      rg.className = 'sl-range'; rg.textContent = 'الآيات ' + toAr(note.at[0]) + '–' + toAr(note.at[1]);
+      head.appendChild(rg);
+    }
+    if(o.html != null){
+      const bd = document.createElement('span');
+      bd.className = 'sl-badge'; bd.textContent = '✏️ معدّلة';
+      head.appendChild(bd);
+    }
+    el.appendChild(head);
+    let text;
+    if(o.html != null) text = htmlBox(o.html, 'sl-text');
+    else if(note.k === 'gharib'){
+      text = document.createElement('div');
+      text.className = 'sl-text';
+      const g = document.createElement('div');
+      g.className = 'sl-gharib';
+      const w = document.createElement('span');
+      w.className = 'sl-word'; w.textContent = note.word || '';
+      const short = htmlBox(note.short || note.html || '', 'sl-short');
+      g.append(w, document.createTextNode(' — '), short);
+      text.appendChild(g);
+      if(note.detail){
+        const more = document.createElement('button');
+        more.type = 'button'; more.className = 'sl-more'; more.textContent = 'التفصيل';
+        more.setAttribute('aria-expanded', 'false');
+        const detail = htmlBox(note.detail, 'sl-detail');
+        detail.hidden = true;
+        more.addEventListener('click', () => {
+          detail.hidden = !detail.hidden;
+          more.setAttribute('aria-expanded', String(!detail.hidden));
+          more.textContent = detail.hidden ? 'التفصيل' : 'إخفاء التفصيل';
+        });
+        g.appendChild(more);
+        text.appendChild(detail);
+      }
+    } else text = htmlBox(note.html, 'sl-text');
+    el.appendChild(text);
+    const line = document.createElement('div');
+    line.className = 'sl-src';
+    const b = document.createElement('b');
+    b.textContent = src.sheikh;
+    line.append('🎙 ', b, ' — ' + (src.series || '') + (note.refs && note.refs.length ? ': ' : ''));
+    (note.refs || []).forEach((ref, i) => {
+      if(i) line.append(' · ');
+      const lec = (src.lectures || {})[ref.l];
+      const label = 'المحاضرة ' + toAr(ref.l);
+      if(lec && lec.f){
+        const a = document.createElement('a');
+        a.textContent = label + ' ↗';
+        a.href = (src.base || '') + lec.f + (ref.sec ? '#' + encodeURIComponent(ref.sec) : '');
+        a.target = '_blank'; a.rel = 'noopener';
+        if(lec.t) a.title = lec.t;
+        line.appendChild(a);
+      } else line.append(label);
+    });
+    el.appendChild(line);
+    const tags = Array.isArray(o.tags) ? o.tags : (note.tags || []);
+    if(tags.length){
+      const row = document.createElement('div');
+      row.className = 'sl-tags';
+      tags.forEach(t => {
+        const a = document.createElement('a');
+        a.textContent = '#' + t;
+        a.href = root + 'hashtags.html#' + encodeURIComponent(t);
+        row.appendChild(a);
+      });
+      el.appendChild(row);
+    }
+    return el;
+  }
+  function sheikhBox(notes, ov, root){
+    const box = document.createElement('div');
+    box.className = 'sheikh-layer pm-sheikh';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'sl-toggle';
+    toggle.textContent = '🎙 ملاحظات الشيوخ (' + toAr(notes.length) + ')';
+    toggle.setAttribute('aria-expanded', 'true');
+    const list = document.createElement('div');
+    list.className = 'sl-list';
+    notes.forEach(n => list.appendChild(sheikhItem(n, ov[n.id] || {}, root)));
+    toggle.addEventListener('click', () => {
+      list.hidden = !list.hidden;
+      toggle.setAttribute('aria-expanded', String(!list.hidden));
+    });
+    box.append(toggle, list);
+    return box;
+  }
+  /* شريط أعلى «متابعتي»: العرض والشيخ (نفس اختيار صفحات المحاور) وتنبيه الذكاء الاصطناعي */
+  function layerBar(sheikhs, onChange){
+    const prefs = layerPrefs();
+    const bar = document.createElement('div');
+    bar.className = 'sl-bar pm-layer-bar';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'ملاحظات الشيوخ');
+    const t = document.createElement('span');
+    t.className = 'sl-bar-title'; t.textContent = '🎙 ملاحظات الشيوخ';
+    bar.appendChild(t);
+    const field = (label, cls, options, value, key) => {
+      const l = document.createElement('label');
+      l.className = 'sl-field'; l.textContent = label + ' ';
+      const sel = document.createElement('select');
+      sel.className = cls;
+      options.forEach(([v, txt]) => { const o = document.createElement('option'); o.value = v; o.textContent = txt; sel.appendChild(o); });
+      sel.value = options.some(o => o[0] === value) ? value : options[0][0];
+      sel.addEventListener('change', () => { const p = layerPrefs(); p[key] = sel.value; writeLayerPrefs(p); onChange(); });
+      l.appendChild(sel);
+      bar.appendChild(l);
+    };
+    field('العرض', 'sl-view', [['all','الكل'],['mine','ملاحظاتي فقط'],['sheikhs','الشيوخ فقط']], prefs.view, 'view');
+    if(sheikhs.length > 1) field('الشيخ', 'sl-sheikh', [['','كل الشيوخ']].concat(sheikhs.map(s => [s, s])), prefs.sheikh, 'sheikh');
+    const ai = document.createElement('p');
+    ai.className = 'sl-ai';
+    ai.textContent = 'ملاحظات الشيوخ مستخرجة من تفريغ دروسهم بمساعدة الذكاء الاصطناعي، وقد تحتوي أخطاء؛ يُرجى المراجعة. ولتعديلها أو حذفها افتح الفقرة في المحور.';
+    bar.appendChild(ai);
+    return bar;
   }
 
   async function renderMarksPage(root){
@@ -389,32 +606,62 @@
         v.innerHTML = verses ? verses.innerHTML : '';
         el.appendChild(v);
         const mahwar = p.url.split('/').pop().replace(/\.html$/, '');
-        const data = await pageNotes(m.s, mahwar);
+        const { notes: data, ov } = await pageDoc(m.s, mahwar);
+        const prefs = layerPrefs();
+        const showMine = prefs.view !== 'sheikhs', showSheikhs = prefs.view !== 'mine';
+        const sources = window.TAFSIR_SOURCES || {};
+        const sheikhAll = showSheikhs ? sheikhNotesIn(m.s, m.r).filter(n => !(ov[n.id] || {}).hidden &&
+          (!prefs.sheikh || sources[n.src].sheikh === prefs.sheikh)) : [];
         const notes = document.createElement('div');
         notes.className = 'pm-notes';
         const groups = block ? [...block.querySelectorAll('.note-add-btn')].map(b => b.dataset.noteGroup) : [];
+        // ملاحظة الشيخ تحت بلوك أول آية فيها (من رقم الآية في .tafsir-ayah) كما في المحور
+        const hostOf = g => { const btn = block.querySelector('.note-add-btn[data-note-group="' + g + '"]'); return btn && btn.closest('.ayah-note-block'); };
+        const groupByAyah = new Map();
         groups.forEach(g => {
-          const items = noteList(data, g);
-          if(!items.length) return;
-          const btn = block.querySelector('.note-add-btn[data-note-group="' + g + '"]');
-          const ayah = btn && btn.closest('.ayah-note-block') && btn.closest('.ayah-note-block').querySelector('.tafsir-ayah');
+          const host = hostOf(g), t = host && host.querySelector('.tafsir-ayah');
+          if(!t) return;
+          for(const x of toEn(t.textContent).matchAll(/\((\d+)\)/g)) if(!groupByAyah.has(+x[1])) groupByAyah.set(+x[1], g);
+        });
+        const sheikhByGroup = new Map(), rest = [];
+        sheikhAll.forEach(n => {
+          const g = groupByAyah.get(+n.at[0]);
+          if(g == null){ rest.push(n); return; }
+          if(!sheikhByGroup.has(g)) sheikhByGroup.set(g, []);
+          sheikhByGroup.get(g).push(n);
+        });
+        groups.forEach(g => {
+          const items = showMine ? noteList(data, g) : [];
+          const sh = sheikhByGroup.get(g) || [];
+          if(!items.length && !sh.length) return;
+          const host = hostOf(g), ayah = host && host.querySelector('.tafsir-ayah');
           const box = document.createElement('section');
           box.className = 'pm-note-group';
           const h = document.createElement('h4');
           h.textContent = ayah ? 'المعنى التفصيلي — ' + ayah.textContent.trim() : (/^tadabbur/.test(g) ? 'التدبر' : 'ملاحظة');
           box.appendChild(h);
+          if(sh.length) box.appendChild(sheikhBox(sh, ov, root));
           items.forEach(e => {
             const n = document.createElement('div');
-            n.className = 'pm-note' + (e.done ? ' done' : '');
+            n.className = 'pm-note pm-mine' + (e.done ? ' done' : '');
             n.innerHTML = clean(e.html);
             box.appendChild(n);
           });
           notes.appendChild(box);
         });
+        if(rest.length){
+          const box = document.createElement('section');
+          box.className = 'pm-note-group';
+          const h = document.createElement('h4');
+          h.textContent = 'ملاحظات الشيوخ';
+          box.append(h, sheikhBox(rest, ov, root));
+          notes.appendChild(box);
+        }
         if(!notes.children.length){
           const none = document.createElement('p');
           none.className = 'pm-empty';
-          none.textContent = 'لا ملاحظات لك على هذه الفقرة بعد.';
+          none.textContent = prefs.view === 'mine' ? 'لا ملاحظات لك على هذه الفقرة بعد.' :
+            prefs.view === 'sheikhs' ? 'لا ملاحظات للشيوخ على هذه الفقرة.' : 'لا ملاحظات على هذه الفقرة بعد.';
           notes.appendChild(none);
         }
         el.appendChild(notes);
@@ -429,6 +676,11 @@
     let renderId = 0;
     async function render(){
       const id = ++renderId;
+      const marked = [...new Set(TYPES.flatMap(t => state[t.id].map(m => m.s)))];
+      let sheikhFailed = false;
+      await loadSheikhNotes(root, marked).catch(e => { sheikhFailed = true; console.error('تعذر تحميل ملاحظات الشيوخ:', e); });
+      const sources = window.TAFSIR_SOURCES || {};
+      const sheikhs = [...new Set(TYPES.flatMap(t => state[t.id].flatMap(m => sheikhNotesIn(m.s, m.r).map(n => sources[n.src].sheikh))))];
       const sections = await Promise.all(TYPES.map(async t => {
         const sec = document.createElement('section');
         sec.className = 'pm-section pm-' + t.id;
@@ -446,6 +698,13 @@
         return sec;
       }));
       if(id !== renderId) return;
+      if(sheikhs.length) sections.unshift(layerBar(sheikhs, render));
+      if(sheikhFailed){
+        const warn = document.createElement('p');
+        warn.className = 'pm-empty';
+        warn.textContent = 'تعذر تحميل ملاحظات الشيوخ؛ تأكد من الاتصال.';
+        sections.unshift(warn);
+      }
       if(G) sections.push(G.historySection());
       main.replaceChildren(...sections);
       status.textContent = '';
