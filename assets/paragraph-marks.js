@@ -137,9 +137,9 @@
       const list = [];
       infos.forEach((info, k) => {
         if(!info) return;
-        (info.mahawir || []).forEach(m => (m.subsections || []).forEach(sub => {
+        (info.mahawir || []).forEach((m, mi) => (m.subsections || []).forEach(sub => {
           const r = /-/.test(sub.range) ? sub.range : sub.range + '-' + sub.range; // «255» ← «255-255»
-          list.push({ s: +info.id, r, surah: info.name_ar, title: sub.title, mahwarTitle: m.title,
+          list.push({ s: +info.id, r, surah: info.name_ar, title: sub.title, mahwarTitle: m.title, mahwarNo: mi + 1,
             url: root + surahs[k].folder + '/mahawir-pages/' + m.file });
         }));
       });
@@ -635,9 +635,12 @@
       head.className = 'pm-card-head';
       const title = document.createElement('div');
       title.className = 'pm-card-title';
-      title.innerHTML = '<strong></strong><span class="pm-meta"></span>';
+      title.innerHTML = '<strong></strong><span class="pm-mahwar"></span><span class="pm-meta"></span>';
       title.querySelector('strong').textContent = p ? 'سورة ' + p.surah + ' — ' + p.title : 'فقرة لم تعد في الفهرس';
-      title.querySelector('.pm-meta').textContent = rangeLabel(m.r) + (Q ? ' · ' + positionOf(Q, m.s, m.r).text : '') + (p ? ' · ' + p.mahwarTitle : '');
+      // المحور سطر مستقل في معلومات الفقرة: رقمه في السورة واسمه
+      const mw = title.querySelector('.pm-mahwar');
+      if(p) mw.textContent = 'المحور ' + toAr(p.mahwarNo) + ': ' + p.mahwarTitle; else mw.remove();
+      title.querySelector('.pm-meta').textContent = rangeLabel(m.r) + (Q ? ' · ' + positionOf(Q, m.s, m.r).text : '');
       const tools = document.createElement('div');
       tools.className = 'pm-tools';
       const mk = (text, label, fn, disabled) => {
@@ -656,7 +659,7 @@
       head.append(title, tools);
       el.appendChild(head);
       if(!p) return el;
-      if(G) G.decorate(el, { type, m, i, tools });
+      if(G){ G.decorate(el, { type, m, i, tools }); el.dataset.goalKey = type + ':' + m.ts; }
       const open = document.createElement('a');
       open.className = 'pm-open';
       open.href = p.url + '#p=' + m.r;
@@ -859,8 +862,42 @@
     }
     listeners.add(render);
     if(G) G.listen(render);
+    if(G) initGoalKeys(G, list, pos, step, editingNow);
     await render();
     sync();
+  }
+
+  /* سهما لوحة المفاتيح للهدف المفتوح: → الفقرة السابقة، ← التالية (كالزرين في البطاقة).
+     الهدف المفتوح = لم يكتمل ولم ينته وقته. إن كان التركيز داخل بطاقة لها هدف مفتوح فهو المقصود،
+     وإلا فآخر هدف مفتوح بدأته. لا يعمل والكتابة جارية في حقل أو محرر. */
+  function initGoalKeys(G, list, pos, step, editing){
+    const isOpen = g => g && !g.completedAt && !g.timedOutAt;
+    const markOf = key => {
+      const [type, ts] = key.split(':');
+      const m = (state[type] || []).find(x => String(x.ts) === ts);
+      return m ? { type, m } : null;
+    };
+    document.addEventListener('keydown', e => {
+      if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || editing()) return;
+      const t = e.target;
+      if(t && t.closest && t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return;
+      const active = G.state.active || {};
+      let key = null;
+      const card = t && t.closest && t.closest('.pm-card[data-goal-key]');
+      if(card && isOpen(active[card.dataset.goalKey])) key = card.dataset.goalKey;
+      if(!key){
+        let best = -1;
+        Object.keys(active).forEach(k => { const g = active[k]; if(isOpen(g) && markOf(k) && (g.start || 0) > best){ best = g.start || 0; key = k; } });
+      }
+      const hit = key && markOf(key);
+      if(!hit) return;
+      const dir = e.key === 'ArrowLeft' ? 1 : -1; // الصفحة من اليمين لليسار
+      const i = pos(hit.m);
+      if(i < 0 || !list[i + dir]) return;
+      e.preventDefault();
+      step(hit.type, hit.m, i, dir);
+    });
   }
 
   /* زر عائم يظهر الملاحظات ويخفيها (الاختيار نفسه المحفوظ لزر «الآيات فقط» في المحاور) */
