@@ -44,6 +44,20 @@ const en=s=>String(s).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
  await wait(()=>card('qiraa').querySelector('.sg-panel'));
  assert.match(card('qiraa').querySelector('.sg-title').textContent,/ما يعادل ٢ فقرات/);
  assert.match(card('qiraa').querySelector('.sg-progress').textContent,/أنهيت ٠ من ٢ فقرات/);
+ // الهدف أعلى البطاقة فوق معلومات الفقرة، والمحور سطر مستقل في المعلومات
+ assert(card('qiraa').firstElementChild.classList.contains('sg-panel'),'goal panel on top of the card');
+ assert.match(card('qiraa').querySelector('.pm-card-title .pm-mahwar').textContent,/^المحور [٠-٩]+: \S/);
+ assert.doesNotMatch(card('qiraa').querySelector('.pm-meta').textContent,/المحور/);
+ // سهما لوحة المفاتيح للهدف المفتوح: ← التالية، → السابقة، ولا يعملان داخل حقل كتابة
+ const key=(k,target=d.body)=>target.dispatchEvent(new w.KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));
+ const inp=d.createElement('input');d.body.appendChild(inp);key('ArrowLeft',inp);inp.remove();
+ await sleep(200);assert.equal(marks().qiraa[0].r,'51-56','no move while typing in a field');
+ key('ArrowLeft');
+ await wait(()=>marks().qiraa[0].r==='57-62'&&/أنهيت ١ من ٢/.test(card('qiraa')?.querySelector('.sg-progress')?.textContent||''));
+ assert.equal(marks().hifz[0].r,'1-11','other marks stay');
+ await sleep(300);key('ArrowRight');
+ await wait(()=>marks().qiraa[0].r==='51-56'&&/أنهيت ٠ من ٢/.test(card('qiraa')?.querySelector('.sg-progress')?.textContent||''));
+ await sleep(300);
  tool('qiraa',2).click();
  await wait(()=>marks().qiraa[0].r==='57-62'&&/أنهيت ١ من ٢/.test(card('qiraa')?.querySelector('.sg-progress')?.textContent||''));
  await sleep(300);tool('qiraa',1).click();
@@ -191,5 +205,5 @@ const en=s=>String(s).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
  assert.deepEqual(errors,[],'marks.html time goals');
  w.close();
  }
- console.log('PASS session goals: goal button per mark; amount by paragraphs counts steps and the back arrow undoes one; a specific page moves the mark and completes after its last paragraph with the page letters as target; amount by pages measures letters; pause/resume clock; unbuilt ranges refused; history logged; time sessions (count paragraphs, complete at the end) and an optional time limit on any goal (1-minute warning, timeout, +5 extend, end to history).');
+ console.log('PASS session goals: goal button per mark; amount by paragraphs counts steps and the back arrow undoes one; a specific page moves the mark and completes after its last paragraph with the page letters as target; amount by pages measures letters; pause/resume clock; unbuilt ranges refused; history logged; goal panel on top with the mahwar in the paragraph info; keyboard arrows step the open goal; time sessions (count paragraphs, complete at the end) and an optional time limit on any goal (1-minute warning, timeout, +5 extend, end to history).');
 })().catch(e=>{console.error(e);process.exit(1);});

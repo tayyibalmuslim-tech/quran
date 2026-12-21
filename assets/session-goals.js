@@ -410,6 +410,7 @@
     } else {
       tools.appendChild(btn(g.runSince ? '⏸ إيقاف مؤقت' : '▶ استئناف', g.runSince ? 'إيقاف المؤقت' : 'استئناف المؤقت', () => togglePause(key), 'sg-pause'));
       tools.appendChild(btn('إنهاء الهدف', 'إنهاء الهدف قبل إتمامه (يُحفظ في السجل)', () => stop(key), 'sg-end'));
+      tools.appendChild(el('span', 'sg-keys', '⌨️ → السابقة · ← التالية'));
     }
     box.appendChild(tools);
     return box;
@@ -555,8 +556,9 @@
     if(!D) return;
     const key = keyOf(ctx.type, ctx.m), g = state.active[key];
     const head = card.querySelector('.pm-card-head');
+    // الهدف أعلى البطاقة فوق معلومات الفقرة
     if(g){
-      head.after(panel(key, g));
+      head.before(panel(key, g));
       return;
     }
     const f = form(ctx.type, ctx.m);
@@ -568,7 +570,7 @@
     b.setAttribute('aria-expanded', 'false');
     const tools = ctx.tools, last = tools.lastElementChild;
     tools.insertBefore(b, last);
-    head.after(f);
+    head.before(f);
   }
 
   function historySection(){
