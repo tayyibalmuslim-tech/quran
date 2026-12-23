@@ -884,10 +884,10 @@ body.tdb-verses-only main > .sl-bar{ display:none !important; }
 }
 .pm-box input{ margin:0; width:15px; height:15px; accent-color:var(--gold-deep, #7C6329); cursor:pointer; }
 .pm-box:has(input:checked){ color:#fff; border-color:transparent; }
-.pm-hifz:has(input:checked){ background:#23733f; }
-.pm-muraja:has(input:checked){ background:#2A5C87; }
-.pm-qiraa:has(input:checked){ background:#7C6329; }
-.pm-tafsir:has(input:checked){ background:#8A3B5C; }
+.pm-box.pm-hifz:has(input:checked){ background:#23733f; }
+.pm-box.pm-muraja:has(input:checked){ background:#2A5C87; }
+.pm-box.pm-qiraa:has(input:checked){ background:#7C6329; }
+.pm-box.pm-tafsir:has(input:checked){ background:#8A3B5C; }
 .pm-box:has(input:focus-visible){ outline:3px solid var(--gold, #A8863B); outline-offset:2px; }
 .pm-pos{
   font-family:'Tajawal', Tahoma, sans-serif; font-size:12.5px; font-weight:400;

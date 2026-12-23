@@ -13,6 +13,7 @@
   #themeToggle{ position:fixed; left:14px; bottom:64px; z-index:8450; width:44px; height:44px; border-radius:50%;
     display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer;
     background:#FBF8F1; color:#7C6329; border:1px solid #A8863B; box-shadow:0 4px 14px rgba(0,0,0,.18); }
+  [data-theme-slot] #themeToggle, .top-nav #themeToggle{ position:static; width:40px; height:40px; border-radius:10px; box-shadow:none; flex:none; }
   #themeToggle:focus-visible{ outline:3px solid #A8863B; outline-offset:2px; }
   @media print{ #themeToggle{ display:none !important; } }
   @media screen{
@@ -32,8 +33,15 @@
   ${D} .sg-bar{ background:#2E281F; }
   ${D} .sg-panel.done{ background:#1B2A20; }
 
+  ${D} :is(.sg-face,.sg-log li){ background:#1E1A15; }
+  ${D} .sg-panel.done .sg-face{ background:#1B2A20; }
+  ${D} :is(.pm-tab-hifz,.pm-section.pm-hifz,.sg-c-hifz){ --t:#6CC28A; }
+  ${D} :is(.pm-tab-muraja,.pm-section.pm-muraja,.sg-c-muraja){ --t:#8DB6E0; }
+  ${D} :is(.pm-tab-qiraa,.pm-section.pm-qiraa,.sg-c-qiraa){ --t:#D9BC7A; }
+  ${D} :is(.pm-tab-tafsir,.pm-section.pm-tafsir,.sg-c-tafsir){ --t:#DB97B6; }
+
   /* نص فوق خلفية ذهبية أو ملونة فاتحة */
-  ${D} :is(.note-add-btn:hover,.note-toolbar button.active,.verse-range-add-btn,.note-save-btn,.sl-save,.tag-suggest-item:hover,.tag-suggest-item:focus-visible,.anki-export-btn,.anki-download,.tdb-dock-btn:hover,.tdb-dock-mode[aria-pressed="true"],.muqaddimah-icon,.sg-go,.sg-ok,.sg-extend){ color:#14110D !important; }
+  ${D} :is(.note-add-btn:hover,.note-toolbar button.active,.verse-range-add-btn,.note-save-btn,.sl-save,.tag-suggest-item:hover,.tag-suggest-item:focus-visible,.anki-export-btn,.anki-download,.tdb-dock-btn:hover,.tdb-dock-mode[aria-pressed="true"],.muqaddimah-icon,.sg-go,.sg-ok,.sg-extend,.sg-next){ color:#14110D !important; }
   ${D} .wq::after{ color:#14110D; }
 
   /* ألوان دلالية */
@@ -117,7 +125,7 @@
       try{ localStorage.setItem(KEY, on ? 'dark' : 'light'); }catch(e){}
       apply(on);
     });
-    document.body.appendChild(btn);
+    (document.querySelector('[data-theme-slot]') || document.querySelector('.top-nav') || document.body).appendChild(btn);
     apply(dark());
   }
   window.TadabburTheme = { set:apply, isDark:dark };

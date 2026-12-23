@@ -232,7 +232,7 @@
     });
     document.querySelectorAll('[data-sg-timebar]').forEach(el => {
       const g = state.active[el.dataset.sgTimebar];
-      if(g) el.style.width = Math.round(fraction(g) * 100) + '%';
+      if(g) el.style.setProperty('--p', Math.round(fraction(g) * 100));
     });
     let changed = false;
     Object.entries(state.active).forEach(([key, g]) => {
@@ -369,19 +369,24 @@
   const btn = (text, label, fn, cls) => { const b = el('button', cls || '', text); b.type = 'button'; b.title = label; b.setAttribute('aria-label', label); b.addEventListener('click', fn); return b; };
   let formSeq = 0;
 
-  function panel(key, g){
-    const box = el('div', 'sg-panel' + (g.completedAt ? ' done' : ''));
-    box.appendChild(el('div', 'sg-title', '🎯 هدف الجلسة: ' + describe(g)));
-    const pct = Math.round(fraction(g) * 100);
-    const bar = el('div', 'sg-bar');
-    bar.setAttribute('role', 'progressbar');
-    bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', '100'); bar.setAttribute('aria-valuenow', String(pct));
-    bar.setAttribute('aria-label', 'تقدم هدف الجلسة');
-    const fill = el('span');
-    fill.style.width = (g.completedAt ? 100 : pct) + '%';
-    if(g.unit === 'time' && !g.completedAt) fill.dataset.sgTimebar = key;
-    bar.appendChild(fill);
-    box.appendChild(bar);
+  function panel(key, g, next){
+    // الشكل: التفاصيل والأزرار يمينًا، ودائرة الوقت والتقدم يسارًا
+    const box = el('div', 'sg-panel sg-c-' + g.type + (g.completedAt ? ' done' : ''));
+    const body = el('div', 'sg-main');
+    body.appendChild(el('div', 'sg-kicker', '🎯 جلسة ' + TYPE_LABEL[g.type]));
+    body.appendChild(el('div', 'sg-title', describe(g)));
+    const pct = g.completedAt ? 100 : Math.round(fraction(g) * 100);
+    const ring = el('div', 'sg-ring');
+    ring.setAttribute('role', 'progressbar');
+    ring.setAttribute('aria-valuemin', '0'); ring.setAttribute('aria-valuemax', '100'); ring.setAttribute('aria-valuenow', String(pct));
+    ring.setAttribute('aria-label', 'تقدم هدف الجلسة');
+    ring.style.setProperty('--p', pct);
+    if(g.unit === 'time' && !g.completedAt) ring.dataset.sgTimebar = key;
+    const face = el('div', 'sg-face');
+    const time = el('span', 'sg-clock', clock(g.completedAt ? g.acc : elapsed(g)));
+    if(!g.completedAt) time.dataset.sgClock = key;
+    face.append(time, el('span', 'sg-face-sub', g.limit ? 'من ' + mins(g.limit) : g.completedAt ? 'مدة الجلسة' : g.runSince ? 'مضى' : 'متوقفة مؤقتًا'));
+    ring.appendChild(face);
     const info = el('div', 'sg-info');
     if(g.completedAt){
       info.appendChild(el('strong', 'sg-cheer', g.unit === 'time'
@@ -397,22 +402,21 @@
         if(m){ const p = PARAS[paraIndex(m)]; if(p) info.appendChild(el('span', 'sg-where', 'أنت الآن عند ' + unitName(g.unit, unitAt(g.unit, p.g1)))); }
       }
     }
-    box.appendChild(info);
+    body.appendChild(info);
     const tools = el('div', 'sg-tools');
-    const time = el('span', 'sg-clock', clock(g.completedAt ? g.acc : elapsed(g)));
-    if(!g.completedAt) time.dataset.sgClock = key;
-    tools.append(el('span', 'sg-clock-icon', '⏱'), time);
     if(g.completedAt){
       tools.appendChild(btn('تم', 'إغلاق الهدف المكتمل (محفوظ في السجل)', () => stop(key), 'sg-ok'));
     } else if(g.timedOutAt){
       tools.appendChild(btn('+' + toAr(EXTEND_MIN) + ' دقائق', 'تمديد الجلسة ' + toAr(EXTEND_MIN) + ' دقائق', () => extend(key), 'sg-extend'));
       tools.appendChild(btn('إنهاء', 'إنهاء الجلسة وحفظها في السجل', () => stop(key), 'sg-end'));
     } else {
+      if(next) tools.appendChild(btn('أنهيت الفقرة ←', 'أنهيت هذه الفقرة: انقل العلامة إلى التالية', next, 'sg-next'));
       tools.appendChild(btn(g.runSince ? '⏸ إيقاف مؤقت' : '▶ استئناف', g.runSince ? 'إيقاف المؤقت' : 'استئناف المؤقت', () => togglePause(key), 'sg-pause'));
       tools.appendChild(btn('إنهاء الهدف', 'إنهاء الهدف قبل إتمامه (يُحفظ في السجل)', () => stop(key), 'sg-end'));
       tools.appendChild(el('span', 'sg-keys', '⌨️ → السابقة · ← التالية'));
     }
-    box.appendChild(tools);
+    body.appendChild(tools);
+    box.append(body, ring);
     return box;
   }
   /* العلامة الحالية لهدف (بحثًا بوقت إنشائها الثابت) */
@@ -558,7 +562,8 @@
     const head = card.querySelector('.pm-card-head');
     // الهدف أعلى البطاقة فوق معلومات الفقرة
     if(g){
-      head.before(panel(key, g));
+      const nx = ctx.tools.querySelector('button:nth-child(2)');
+      head.before(panel(key, g, nx && !nx.disabled ? () => nx.click() : null));
       return;
     }
     const f = form(ctx.type, ctx.m);
