@@ -250,6 +250,7 @@
     if (!el) return false;
     close();
     setTimeout(function () {
+      if (window.TadabburTabs) window.TadabburTabs.reveal(el);
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(function () { flash(el); }, 420);
     }, 210);
@@ -441,6 +442,7 @@
         var el = ma ? ayahEl(+ma[1]) : subBlockEl(+mp[1] - 1);
         if (!el && ma) el = subBlockEl(0);
         if (el) {
+          if (window.TadabburTabs) window.TadabburTabs.reveal(el);
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
           setTimeout(function () { flash(el); }, 500);
         }

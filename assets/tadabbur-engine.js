@@ -190,9 +190,11 @@
     initHighlightSystem(cloudPage);
     initNotesSystem(cloudPage);
     initVerseModal();
+    initTabs();
     initSheikhLayer(cloudPage);
     initAnkiButton();
     initPageDock();
+    initTopLinks();
     initParagraphMarks();
     scrollToHashTarget();
   });
@@ -306,10 +308,102 @@
         el = [...document.querySelectorAll('.sl-note')].find(n => n.dataset.id === m[2]);
       }
       if(!el){ if(++tries < 25) setTimeout(find, 160); return; }
+      window.TadabburTabs.reveal(el);
       el.scrollIntoView({ behavior:'smooth', block:'center' });
       el.classList.add('tdb-flash');
       setTimeout(()=> el.classList.remove('tdb-flash'), 2600);
     })();
+  }
+
+  /* ============================================
+     تبويبات الفقرة: التدبر · المعنى التفصيلي · ملاحظات الشيوخ
+     عرض فقط: لا يُنقل عنصر من مكانه ولا يُضاف شيء داخل .field-value (مواضع التظليل محفوظة فيها)،
+     فمعرّفات الملاحظات (data-note-group) والحفظ والتظليل كما هي. التبويب صنف على الفقرة، والإخفاء في tadabbur.css.
+     آخر تبويب تختاره يُفتح أولًا في باقي الفقرات والصفحات.
+     ============================================ */
+  const TAB_KEY = 'quran-para-tab';
+  const TABS = [['tadabbur','التدبر'],['tafsir','المعنى التفصيلي'],['sheikhs','ملاحظات الشيوخ']];
+  const toArabic = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const tabSetters = new Map();
+  window.TadabburTabs = {
+    /* يفتح التبويب الذي فيه العنصر إن كان مخفيًّا (الفهرس وروابط الهاشتاجات) */
+    reveal(el){
+      const block = el && el.closest && el.closest('.sub-block'), set = block && tabSetters.get(block);
+      if(!set || el.offsetParent !== null || el === block) return;
+      set(el.closest('.sheikh-layer') ? 'sheikhs' : el.closest('.tdb-f-tadabbur') ? 'tadabbur' : 'tafsir');
+    }
+  };
+  function initTabs(){
+    let pref = '';
+    try{ pref = localStorage.getItem(TAB_KEY) || ''; }catch(e){}
+    document.querySelectorAll('.sub-block').forEach((block, n) => {
+      const fields = [...block.querySelectorAll(':scope > .field')];
+      const fT = fields.find(f => f.querySelector('.note-add-btn[data-note-group^="tadabbur"]') && !f.querySelector('.ayah-note-block'));
+      const fD = fields.find(f => f.querySelector('.ayah-note-block'));
+      if(!fT || !fD || !block.querySelector('.verses-text')) return;
+      fT.classList.add('tdb-panel', 'tdb-f-tadabbur');
+      fD.classList.add('tdb-panel', 'tdb-f-tafsir');
+      const bar = document.createElement('div');
+      bar.className = 'tdb-tabs';
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', 'طبقات الفقرة');
+      const buttons = {};
+      let current = '', chosen = false;
+      const set = id => {
+        current = id;
+        TABS.forEach(([t]) => {
+          block.classList.toggle('tdb-tab-' + t, t === id);
+          buttons[t].setAttribute('aria-pressed', String(t === id));
+        });
+      };
+      TABS.forEach(([id, label]) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'tdb-tab'; b.dataset.tab = id;
+        b.append(label + ' ');
+        const c = document.createElement('span'); c.className = 'tdb-tab-n';
+        b.appendChild(c);
+        b.addEventListener('click', () => {
+          chosen = true; set(id);
+          try{ localStorage.setItem(TAB_KEY, id); }catch(e){}
+        });
+        buttons[id] = b;
+        bar.appendChild(b);
+      });
+      const first = fT.compareDocumentPosition(fD) & Node.DOCUMENT_POSITION_FOLLOWING ? fT : fD;
+      block.insertBefore(bar, first);
+      const count = () => {
+        const n = { tadabbur: fT.querySelectorAll('.notes-list > .note-item').length,
+          tafsir: fD.querySelectorAll('.notes-list > .note-item').length,
+          sheikhs: fD.querySelectorAll('.sl-note').length };
+        TABS.forEach(([t]) => {
+          const c = buttons[t].querySelector('.tdb-tab-n');
+          const text = n[t] ? toArabic(n[t]) : '';
+          if(c.textContent !== text) c.textContent = text;
+        });
+        const hasLayer = !!n.sheikhs || !!fD.querySelector('.sheikh-layer');
+        buttons.sheikhs.hidden = !hasLayer;
+        if(!hasLayer && current === 'sheikhs') set('tadabbur');
+        else if(hasLayer && !chosen && !block.querySelector('.note-editor.open') && (pref === 'sheikhs' || !pref) && current === 'tadabbur' && !n.tadabbur) set('sheikhs');
+      };
+      set(pref === 'tafsir' ? 'tafsir' : 'tadabbur');
+      count();
+      let timer = 0;
+      new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(count, 30); }).observe(block, { childList: true, subtree: true });
+      tabSetters.set(block, id => { chosen = true; set(id); });
+      document.body.classList.add('tdb-tabbed');
+    });
+  }
+  /* روابط «أورادي» و«الهاشتاجات» في الشريط العلوي، وآخر صفحة قرأتها لبطاقة «تابع من حيث توقفت» في الرئيسية */
+  function initTopLinks(){
+    const groups = document.querySelectorAll('.top-nav .nav-links'), last = groups[groups.length - 1];
+    if(last) [['marks.html','أورادي'],['hashtags.html','# الهاشتاجات']].forEach(([file, text]) => {
+      if(document.querySelector('.top-nav a[href$="' + file + '"]')) return;
+      const a = document.createElement('a'); a.href = SITE_ROOT + file; a.textContent = text; last.appendChild(a);
+    });
+    const h1 = document.querySelector('header h1');
+    if(h1 && SURAH_ID && MAHWAR_ID){
+      try{ localStorage.setItem('quran-last-page', JSON.stringify({ s: +SURAH_ID, file: MAHWAR_ID, title: h1.textContent.trim(), range: (document.querySelector('header .range') || { textContent:'' }).textContent.trim(), ts: Date.now() })); }catch(e){}
+    }
   }
 
   /* ---------- زر بطاقات أنكي في آخر كل محور (المنطق في assets/anki-export.js، يُحمَّل عند الضغط) ---------- */
@@ -341,7 +435,7 @@
     let prev = here[k-1], next = here[k+1];
     if(!prev && i > 0){ const l = await infoOf(surahs[i-1]); prev = l[l.length-1] && { ...l[l.length-1], other: true }; }
     if(!next && i < surahs.length-1){ const l = await infoOf(surahs[i+1]); next = l[0] && { ...l[0], other: true }; }
-    return { prev, next };
+    return { prev, next, here, k };
   }
   function initPageDock(){
     if(!document.querySelector('main') || document.querySelector('.tdb-dock')) return;
@@ -351,7 +445,11 @@
     dock.setAttribute('aria-label', 'التنقل بين المحاور');
     const mk = (cls, text, label) => {
       const a = document.createElement(cls === 'tdb-dock-mode' ? 'button' : 'a');
-      a.className = 'tdb-dock-btn ' + cls; a.textContent = text;
+      a.className = 'tdb-dock-btn ' + cls;
+      const icon = document.createElement('span'); icon.className = 'tdb-dock-icon'; icon.textContent = text;
+      const words = document.createElement('span'); words.className = 'tdb-dock-text';
+      const small = document.createElement('small'), name = document.createElement('span');
+      name.textContent = label; words.append(small, name); a.append(icon, words);
       a.setAttribute('aria-label', label); a.title = label;
       if(a.tagName === 'BUTTON') a.type = 'button'; else a.setAttribute('aria-disabled', 'true');
       return a;
@@ -366,7 +464,8 @@
         mode.setAttribute('aria-pressed', on ? 'true' : 'false');
         const label = on ? 'إظهار التدبر والمعنى التفصيلي' : 'الآيات فقط: إخفاء التدبر والمعنى التفصيلي';
         mode.setAttribute('aria-label', label); mode.title = label;
-        mode.textContent = on ? '📝' : '📖';
+        mode.querySelector('.tdb-dock-icon').textContent = on ? '📝' : '📖';
+        mode.querySelector('.tdb-dock-text span').textContent = on ? 'إظهار الشرح' : 'الآيات فقط';
       };
       let on = false;
       try{ on = localStorage.getItem(VERSES_ONLY_KEY) === '1'; }catch(e){}
@@ -379,6 +478,13 @@
       });
       dock.appendChild(mode);
     }
+    if(document.querySelector('script[src*="tadabbur-toc.js"]')){
+      const toc = mk('tdb-dock-toc', '☰', 'الفهرس');
+      toc.setAttribute('role', 'button'); toc.removeAttribute('aria-disabled'); toc.href = '#';
+      toc.addEventListener('click', e => { e.preventDefault(); const f = document.querySelector('.tocFab'); if(f) f.click(); });
+      dock.appendChild(toc);
+      document.body.classList.add('tdb-has-dock-toc');
+    }
     dock.appendChild(next);
     document.body.appendChild(dock);
     const set = (a, page, word) => {
@@ -386,8 +492,24 @@
       a.href = page.url; a.removeAttribute('aria-disabled');
       const label = word + ': ' + (page.other ? 'سورة ' + page.surah + ' — ' : '') + page.title;
       a.setAttribute('aria-label', label); a.title = label;
+      a.querySelector('small').textContent = word + (page.other ? ' · سورة ' + page.surah : '');
+      a.querySelector('.tdb-dock-text span').textContent = page.title;
     };
-    neighbours().then(({ prev: p, next: n }) => {
+    /* موقع المحور في السورة: شرطة لكل صفحة */
+    const steps = (here, k) => {
+      const range = document.querySelector('header .range') || document.querySelector('header h1');
+      if(!range || !here || here.length < 2 || document.querySelector('.tdb-steps')) return;
+      const nav = document.createElement('nav');
+      nav.className = 'tdb-steps'; nav.setAttribute('aria-label', 'محاور السورة');
+      here.forEach((p, i) => {
+        const x = document.createElement('a'); x.href = p.url; x.title = p.title; x.setAttribute('aria-label', p.title);
+        if(i === k) x.setAttribute('aria-current', 'page');
+        nav.appendChild(x);
+      });
+      range.after(nav);
+    };
+    neighbours().then(({ prev: p, next: n, here, k }) => {
+      steps(here, k);
       set(prev, p, 'السابق'); set(next, n, 'التالي');
     }).catch(()=>{});
   }

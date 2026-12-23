@@ -35,10 +35,10 @@
 
   ${D} :is(.sg-face,.sg-log li){ background:#1E1A15; }
   ${D} .sg-panel.done .sg-face{ background:#1B2A20; }
-  ${D} :is(.pm-tab-hifz,.pm-section.pm-hifz,.sg-c-hifz){ --t:#6CC28A; }
-  ${D} :is(.pm-tab-muraja,.pm-section.pm-muraja,.sg-c-muraja){ --t:#8DB6E0; }
-  ${D} :is(.pm-tab-qiraa,.pm-section.pm-qiraa,.sg-c-qiraa){ --t:#D9BC7A; }
-  ${D} :is(.pm-tab-tafsir,.pm-section.pm-tafsir,.sg-c-tafsir){ --t:#DB97B6; }
+  ${D} :is(.pm-box.pm-hifz:not(:has(input:checked)),.pm-tab-hifz,.pm-section.pm-hifz,.sg-c-hifz){ --t:#6CC28A; }
+  ${D} :is(.pm-box.pm-muraja:not(:has(input:checked)),.pm-tab-muraja,.pm-section.pm-muraja,.sg-c-muraja){ --t:#8DB6E0; }
+  ${D} :is(.pm-box.pm-qiraa:not(:has(input:checked)),.pm-tab-qiraa,.pm-section.pm-qiraa,.sg-c-qiraa){ --t:#D9BC7A; }
+  ${D} :is(.pm-box.pm-tafsir:not(:has(input:checked)),.pm-tab-tafsir,.pm-section.pm-tafsir,.sg-c-tafsir){ --t:#DB97B6; }
 
   /* نص فوق خلفية ذهبية أو ملونة فاتحة */
   ${D} :is(.note-add-btn:hover,.note-toolbar button.active,.verse-range-add-btn,.note-save-btn,.sl-save,.tag-suggest-item:hover,.tag-suggest-item:focus-visible,.anki-export-btn,.anki-download,.tdb-dock-btn:hover,.tdb-dock-mode[aria-pressed="true"],.muqaddimah-icon,.sg-go,.sg-ok,.sg-extend,.sg-next){ color:#14110D !important; }
