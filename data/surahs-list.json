@@ -5,7 +5,8 @@
   "name_translit": "Al-Fatihah",
   "type": "مكية",
   "total_verses": 7,
-  "folder": "surahs/001-al-fatiha"
+  "folder": "surahs/001-al-fatiha",
+  "mahawir": 1
  },
  {
   "id": 2,
@@ -13,7 +14,8 @@
   "name_translit": "Al-Baqarah",
   "type": "مدنية",
   "total_verses": 286,
-  "folder": "surahs/002-baqarah"
+  "folder": "surahs/002-baqarah",
+  "mahawir": 8
  },
  {
   "id": 3,
@@ -21,7 +23,8 @@
   "name_translit": "Ali 'Imran",
   "type": "مدنية",
   "total_verses": 200,
-  "folder": "surahs/003-al-imran"
+  "folder": "surahs/003-al-imran",
+  "mahawir": 8
  },
  {
   "id": 4,
@@ -29,7 +32,8 @@
   "name_translit": "An-Nisa",
   "type": "مدنية",
   "total_verses": 176,
-  "folder": "surahs/004-an-nisa"
+  "folder": "surahs/004-an-nisa",
+  "mahawir": 9
  },
  {
   "id": 5,
@@ -37,7 +41,8 @@
   "name_translit": "Al-Ma'idah",
   "type": "مدنية",
   "total_verses": 120,
-  "folder": "surahs/005-al-maida"
+  "folder": "surahs/005-al-maida",
+  "mahawir": 8
  },
  {
   "id": 6,
@@ -45,7 +50,8 @@
   "name_translit": "Al-An'am",
   "type": "مكية",
   "total_verses": 165,
-  "folder": "surahs/006-al-anam"
+  "folder": "surahs/006-al-anam",
+  "mahawir": 9
  },
  {
   "id": 7,
@@ -53,7 +59,8 @@
   "name_translit": "Al-A'raf",
   "type": "مكية",
   "total_verses": 206,
-  "folder": "surahs/007-al-araf"
+  "folder": "surahs/007-al-araf",
+  "mahawir": 12
  },
  {
   "id": 8,
@@ -61,7 +68,8 @@
   "name_translit": "Al-Anfal",
   "type": "مدنية",
   "total_verses": 75,
-  "folder": "surahs/008-al-anfal"
+  "folder": "surahs/008-al-anfal",
+  "mahawir": 7
  },
  {
   "id": 9,
@@ -69,7 +77,8 @@
   "name_translit": "At-Tawbah",
   "type": "مدنية",
   "total_verses": 129,
-  "folder": "surahs/009-at-tawbah"
+  "folder": "surahs/009-at-tawbah",
+  "mahawir": 9
  },
  {
   "id": 10,
@@ -77,7 +86,8 @@
   "name_translit": "Yunus",
   "type": "مكية",
   "total_verses": 109,
-  "folder": "surahs/010-yunus"
+  "folder": "surahs/010-yunus",
+  "mahawir": 8
  },
  {
   "id": 11,
@@ -85,7 +95,8 @@
   "name_translit": "Hud",
   "type": "مكية",
   "total_verses": 123,
-  "folder": "surahs/011-hud"
+  "folder": "surahs/011-hud",
+  "mahawir": 8
  },
  {
   "id": 12,
@@ -93,7 +104,8 @@
   "name_translit": "Yusuf",
   "type": "مكية",
   "total_verses": 111,
-  "folder": "surahs/012-yusuf"
+  "folder": "surahs/012-yusuf",
+  "mahawir": 8
  },
  {
   "id": 13,
@@ -101,15 +113,17 @@
   "name_translit": "Ar-Ra'd",
   "type": "مدنية",
   "total_verses": 43,
-  "folder": "surahs/013-ar-rad"
+  "folder": "surahs/013-ar-rad",
+  "mahawir": 4
  },
  {
   "id": 14,
-  "name_ar": "ابراهيم",
+  "name_ar": "إبراهيم",
   "name_translit": "Ibrahim",
   "type": "مكية",
   "total_verses": 52,
-  "folder": "surahs/014-ibrahim"
+  "folder": "surahs/014-ibrahim",
+  "mahawir": 5
  },
  {
   "id": 15,
@@ -117,7 +131,8 @@
   "name_translit": "Al-Hijr",
   "type": "مكية",
   "total_verses": 99,
-  "folder": "surahs/015-al-hijr"
+  "folder": "surahs/015-al-hijr",
+  "mahawir": 6
  },
  {
   "id": 16,
@@ -125,7 +140,8 @@
   "name_translit": "An-Nahl",
   "type": "مكية",
   "total_verses": 128,
-  "folder": "surahs/016-an-nahl"
+  "folder": "surahs/016-an-nahl",
+  "mahawir": 8
  },
  {
   "id": 17,
@@ -133,7 +149,8 @@
   "name_translit": "Al-Isra",
   "type": "مكية",
   "total_verses": 111,
-  "folder": "surahs/017-al-isra"
+  "folder": "surahs/017-al-isra",
+  "mahawir": 8
  },
  {
   "id": 18,
@@ -141,7 +158,8 @@
   "name_translit": "Al-Kahf",
   "type": "مكية",
   "total_verses": 110,
-  "folder": "surahs/018-al-kahf"
+  "folder": "surahs/018-al-kahf",
+  "mahawir": 8
  },
  {
   "id": 19,
@@ -149,7 +167,8 @@
   "name_translit": "Maryam",
   "type": "مكية",
   "total_verses": 98,
-  "folder": "surahs/019-maryam"
+  "folder": "surahs/019-maryam",
+  "mahawir": 6
  },
  {
   "id": 20,
@@ -157,7 +176,8 @@
   "name_translit": "Taha",
   "type": "مكية",
   "total_verses": 135,
-  "folder": "surahs/020-taha"
+  "folder": "surahs/020-taha",
+  "mahawir": 7
  },
  {
   "id": 21,
@@ -165,7 +185,8 @@
   "name_translit": "Al-Anbya",
   "type": "مكية",
   "total_verses": 112,
-  "folder": "surahs/021-al-anbiya"
+  "folder": "surahs/021-al-anbiya",
+  "mahawir": 6
  },
  {
   "id": 22,
@@ -173,7 +194,8 @@
   "name_translit": "Al-Hajj",
   "type": "مدنية",
   "total_verses": 78,
-  "folder": "surahs/022-al-hajj"
+  "folder": "surahs/022-al-hajj",
+  "mahawir": 6
  },
  {
   "id": 23,
@@ -181,7 +203,8 @@
   "name_translit": "Al-Mu'minun",
   "type": "مكية",
   "total_verses": 118,
-  "folder": "surahs/023-al-muminun"
+  "folder": "surahs/023-al-muminun",
+  "mahawir": 6
  },
  {
   "id": 24,
@@ -189,7 +212,8 @@
   "name_translit": "An-Nur",
   "type": "مدنية",
   "total_verses": 64,
-  "folder": "surahs/024-an-nur"
+  "folder": "surahs/024-an-nur",
+  "mahawir": 6
  },
  {
   "id": 25,
@@ -197,7 +221,8 @@
   "name_translit": "Al-Furqan",
   "type": "مكية",
   "total_verses": 77,
-  "folder": "surahs/025-al-furqan"
+  "folder": "surahs/025-al-furqan",
+  "mahawir": 5
  },
  {
   "id": 26,
@@ -205,7 +230,8 @@
   "name_translit": "Ash-Shu'ara",
   "type": "مكية",
   "total_verses": 227,
-  "folder": "surahs/026-ash-shuara"
+  "folder": "surahs/026-ash-shuara",
+  "mahawir": 8
  },
  {
   "id": 27,
@@ -213,7 +239,8 @@
   "name_translit": "An-Naml",
   "type": "مكية",
   "total_verses": 93,
-  "folder": "surahs/027-an-naml"
+  "folder": "surahs/027-an-naml",
+  "mahawir": 6
  },
  {
   "id": 28,
@@ -221,7 +248,8 @@
   "name_translit": "Al-Qasas",
   "type": "مكية",
   "total_verses": 88,
-  "folder": "surahs/028-al-qasas"
+  "folder": "surahs/028-al-qasas",
+  "mahawir": 7
  },
  {
   "id": 29,
@@ -229,7 +257,8 @@
   "name_translit": "Al-'Ankabut",
   "type": "مكية",
   "total_verses": 69,
-  "folder": "surahs/029-al-ankabut"
+  "folder": "surahs/029-al-ankabut",
+  "mahawir": 5
  },
  {
   "id": 30,
@@ -237,7 +266,8 @@
   "name_translit": "Ar-Rum",
   "type": "مكية",
   "total_verses": 60,
-  "folder": "surahs/030-ar-rum"
+  "folder": "surahs/030-ar-rum",
+  "mahawir": 5
  },
  {
   "id": 31,
@@ -245,7 +275,8 @@
   "name_translit": "Luqman",
   "type": "مكية",
   "total_verses": 34,
-  "folder": "surahs/031-luqman"
+  "folder": "surahs/031-luqman",
+  "mahawir": 4
  },
  {
   "id": 32,
@@ -253,7 +284,8 @@
   "name_translit": "As-Sajdah",
   "type": "مكية",
   "total_verses": 30,
-  "folder": "surahs/032-as-sajda"
+  "folder": "surahs/032-as-sajda",
+  "mahawir": 3
  },
  {
   "id": 33,
@@ -261,7 +293,8 @@
   "name_translit": "Al-Ahzab",
   "type": "مدنية",
   "total_verses": 73,
-  "folder": "surahs/033-al-ahzab"
+  "folder": "surahs/033-al-ahzab",
+  "mahawir": 6
  },
  {
   "id": 34,
@@ -269,7 +302,8 @@
   "name_translit": "Saba",
   "type": "مكية",
   "total_verses": 54,
-  "folder": "surahs/034-saba"
+  "folder": "surahs/034-saba",
+  "mahawir": 5
  },
  {
   "id": 35,
@@ -277,7 +311,8 @@
   "name_translit": "Fatir",
   "type": "مكية",
   "total_verses": 45,
-  "folder": "surahs/035-fatir"
+  "folder": "surahs/035-fatir",
+  "mahawir": 4
  },
  {
   "id": 36,
@@ -285,7 +320,8 @@
   "name_translit": "Ya-Sin",
   "type": "مكية",
   "total_verses": 83,
-  "folder": "surahs/036-yasin"
+  "folder": "surahs/036-yasin",
+  "mahawir": 5
  },
  {
   "id": 37,
@@ -293,7 +329,8 @@
   "name_translit": "As-Saffat",
   "type": "مكية",
   "total_verses": 182,
-  "folder": "surahs/037-as-saffat"
+  "folder": "surahs/037-as-saffat",
+  "mahawir": 5
  },
  {
   "id": 38,
@@ -301,7 +338,8 @@
   "name_translit": "Sad",
   "type": "مكية",
   "total_verses": 88,
-  "folder": "surahs/038-sad"
+  "folder": "surahs/038-sad",
+  "mahawir": 4
  },
  {
   "id": 39,
@@ -309,7 +347,8 @@
   "name_translit": "Az-Zumar",
   "type": "مكية",
   "total_verses": 75,
-  "folder": "surahs/039-az-zumar"
+  "folder": "surahs/039-az-zumar",
+  "mahawir": 5
  },
  {
   "id": 40,
@@ -317,7 +356,8 @@
   "name_translit": "Ghafir",
   "type": "مكية",
   "total_verses": 85,
-  "folder": "surahs/040-ghafir"
+  "folder": "surahs/040-ghafir",
+  "mahawir": 5
  },
  {
   "id": 41,
@@ -325,7 +365,8 @@
   "name_translit": "Fussilat",
   "type": "مكية",
   "total_verses": 54,
-  "folder": "surahs/041-fussilat"
+  "folder": "surahs/041-fussilat",
+  "mahawir": 4
  },
  {
   "id": 42,
@@ -333,7 +374,8 @@
   "name_translit": "Ash-Shuraa",
   "type": "مكية",
   "total_verses": 53,
-  "folder": "surahs/042-ash-shura"
+  "folder": "surahs/042-ash-shura",
+  "mahawir": 4
  },
  {
   "id": 43,
@@ -341,7 +383,8 @@
   "name_translit": "Az-Zukhruf",
   "type": "مكية",
   "total_verses": 89,
-  "folder": "surahs/043-az-zukhruf"
+  "folder": "surahs/043-az-zukhruf",
+  "mahawir": 5
  },
  {
   "id": 44,
@@ -349,7 +392,8 @@
   "name_translit": "Ad-Dukhan",
   "type": "مكية",
   "total_verses": 59,
-  "folder": "surahs/044-ad-dukhan"
+  "folder": "surahs/044-ad-dukhan",
+  "mahawir": 3
  },
  {
   "id": 45,
@@ -357,7 +401,8 @@
   "name_translit": "Al-Jathiyah",
   "type": "مكية",
   "total_verses": 37,
-  "folder": "surahs/045-al-jathiya"
+  "folder": "surahs/045-al-jathiya",
+  "mahawir": 3
  },
  {
   "id": 46,
@@ -365,7 +410,8 @@
   "name_translit": "Al-Ahqaf",
   "type": "مكية",
   "total_verses": 35,
-  "folder": "surahs/046-al-ahqaf"
+  "folder": "surahs/046-al-ahqaf",
+  "mahawir": 3
  },
  {
   "id": 47,
@@ -373,7 +419,8 @@
   "name_translit": "Muhammad",
   "type": "مدنية",
   "total_verses": 38,
-  "folder": "surahs/047-muhammad"
+  "folder": "surahs/047-muhammad",
+  "mahawir": 3
  },
  {
   "id": 48,
@@ -381,7 +428,8 @@
   "name_translit": "Al-Fath",
   "type": "مدنية",
   "total_verses": 29,
-  "folder": "surahs/048-al-fath"
+  "folder": "surahs/048-al-fath",
+  "mahawir": 3
  },
  {
   "id": 49,
@@ -389,7 +437,8 @@
   "name_translit": "Al-Hujurat",
   "type": "مدنية",
   "total_verses": 18,
-  "folder": "surahs/049-al-hujurat"
+  "folder": "surahs/049-al-hujurat",
+  "mahawir": 2
  },
  {
   "id": 50,
@@ -397,7 +446,8 @@
   "name_translit": "Qaf",
   "type": "مكية",
   "total_verses": 45,
-  "folder": "surahs/050-qaf"
+  "folder": "surahs/050-qaf",
+  "mahawir": 3
  },
  {
   "id": 51,
@@ -405,7 +455,8 @@
   "name_translit": "Adh-Dhariyat",
   "type": "مكية",
   "total_verses": 60,
-  "folder": "surahs/051-adh-dhariyat"
+  "folder": "surahs/051-adh-dhariyat",
+  "mahawir": 3
  },
  {
   "id": 52,
@@ -413,7 +464,8 @@
   "name_translit": "At-Tur",
   "type": "مكية",
   "total_verses": 49,
-  "folder": "surahs/052-at-tur"
+  "folder": "surahs/052-at-tur",
+  "mahawir": 3
  },
  {
   "id": 53,
@@ -421,7 +473,8 @@
   "name_translit": "An-Najm",
   "type": "مكية",
   "total_verses": 62,
-  "folder": "surahs/053-an-najm"
+  "folder": "surahs/053-an-najm",
+  "mahawir": 3
  },
  {
   "id": 54,
@@ -429,7 +482,8 @@
   "name_translit": "Al-Qamar",
   "type": "مكية",
   "total_verses": 55,
-  "folder": "surahs/054-al-qamar"
+  "folder": "surahs/054-al-qamar",
+  "mahawir": 3
  },
  {
   "id": 55,
@@ -437,7 +491,8 @@
   "name_translit": "Ar-Rahman",
   "type": "مدنية",
   "total_verses": 78,
-  "folder": "surahs/055-ar-rahman"
+  "folder": "surahs/055-ar-rahman",
+  "mahawir": 3
  },
  {
   "id": 56,
@@ -445,7 +500,8 @@
   "name_translit": "Al-Waqi'ah",
   "type": "مكية",
   "total_verses": 96,
-  "folder": "surahs/056-al-waqia"
+  "folder": "surahs/056-al-waqia",
+  "mahawir": 3
  },
  {
   "id": 57,
@@ -453,7 +509,8 @@
   "name_translit": "Al-Hadid",
   "type": "مدنية",
   "total_verses": 29,
-  "folder": "surahs/057-al-hadid"
+  "folder": "surahs/057-al-hadid",
+  "mahawir": 3
  },
  {
   "id": 58,
@@ -461,7 +518,8 @@
   "name_translit": "Al-Mujadila",
   "type": "مدنية",
   "total_verses": 22,
-  "folder": "surahs/058-al-mujadala"
+  "folder": "surahs/058-al-mujadala",
+  "mahawir": 3
  },
  {
   "id": 59,
@@ -469,7 +527,8 @@
   "name_translit": "Al-Hashr",
   "type": "مدنية",
   "total_verses": 24,
-  "folder": "surahs/059-al-hashr"
+  "folder": "surahs/059-al-hashr",
+  "mahawir": 3
  },
  {
   "id": 60,
@@ -477,7 +536,8 @@
   "name_translit": "Al-Mumtahanah",
   "type": "مدنية",
   "total_verses": 13,
-  "folder": "surahs/060-al-mumtahana"
+  "folder": "surahs/060-al-mumtahana",
+  "mahawir": 3
  },
  {
   "id": 61,
@@ -485,7 +545,8 @@
   "name_translit": "As-Saf",
   "type": "مدنية",
   "total_verses": 14,
-  "folder": "surahs/061-as-saff"
+  "folder": "surahs/061-as-saff",
+  "mahawir": 2
  },
  {
   "id": 62,
@@ -493,7 +554,8 @@
   "name_translit": "Al-Jumu'ah",
   "type": "مدنية",
   "total_verses": 11,
-  "folder": "surahs/062-al-jumua"
+  "folder": "surahs/062-al-jumua",
+  "mahawir": 2
  },
  {
   "id": 63,
@@ -501,7 +563,8 @@
   "name_translit": "Al-Munafiqun",
   "type": "مدنية",
   "total_verses": 11,
-  "folder": "surahs/063-al-munafiqun"
+  "folder": "surahs/063-al-munafiqun",
+  "mahawir": 2
  },
  {
   "id": 64,
@@ -509,7 +572,8 @@
   "name_translit": "At-Taghabun",
   "type": "مدنية",
   "total_verses": 18,
-  "folder": "surahs/064-at-taghabun"
+  "folder": "surahs/064-at-taghabun",
+  "mahawir": 2
  },
  {
   "id": 65,
@@ -517,7 +581,8 @@
   "name_translit": "At-Talaq",
   "type": "مدنية",
   "total_verses": 12,
-  "folder": "surahs/065-at-talaq"
+  "folder": "surahs/065-at-talaq",
+  "mahawir": 2
  },
  {
   "id": 66,
@@ -525,7 +590,8 @@
   "name_translit": "At-Tahrim",
   "type": "مدنية",
   "total_verses": 12,
-  "folder": "surahs/066-at-tahrim"
+  "folder": "surahs/066-at-tahrim",
+  "mahawir": 2
  },
  {
   "id": 67,
@@ -533,7 +599,8 @@
   "name_translit": "Al-Mulk",
   "type": "مكية",
   "total_verses": 30,
-  "folder": "surahs/067-al-mulk"
+  "folder": "surahs/067-al-mulk",
+  "mahawir": 4
  },
  {
   "id": 68,
@@ -541,7 +608,8 @@
   "name_translit": "Al-Qalam",
   "type": "مكية",
   "total_verses": 52,
-  "folder": "surahs/068-al-qalam"
+  "folder": "surahs/068-al-qalam",
+  "mahawir": 4
  },
  {
   "id": 69,
@@ -549,7 +617,8 @@
   "name_translit": "Al-Haqqah",
   "type": "مكية",
   "total_verses": 52,
-  "folder": "surahs/069-al-haqqah"
+  "folder": "surahs/069-al-haqqah",
+  "mahawir": 3
  },
  {
   "id": 70,
@@ -557,7 +626,8 @@
   "name_translit": "Al-Ma'arij",
   "type": "مكية",
   "total_verses": 44,
-  "folder": "surahs/070-al-maarij"
+  "folder": "surahs/070-al-maarij",
+  "mahawir": 3
  },
  {
   "id": 71,
@@ -565,7 +635,8 @@
   "name_translit": "Nuh",
   "type": "مكية",
   "total_verses": 28,
-  "folder": "surahs/071-nuh"
+  "folder": "surahs/071-nuh",
+  "mahawir": 2
  },
  {
   "id": 72,
@@ -573,7 +644,8 @@
   "name_translit": "Al-Jinn",
   "type": "مكية",
   "total_verses": 28,
-  "folder": "surahs/072-al-jinn"
+  "folder": "surahs/072-al-jinn",
+  "mahawir": 2
  },
  {
   "id": 73,
@@ -581,7 +653,8 @@
   "name_translit": "Al-Muzzammil",
   "type": "مكية",
   "total_verses": 20,
-  "folder": "surahs/073-al-muzzammil"
+  "folder": "surahs/073-al-muzzammil",
+  "mahawir": 2
  },
  {
   "id": 74,
@@ -589,7 +662,8 @@
   "name_translit": "Al-Muddaththir",
   "type": "مكية",
   "total_verses": 56,
-  "folder": "surahs/074-al-muddaththir"
+  "folder": "surahs/074-al-muddaththir",
+  "mahawir": 3
  },
  {
   "id": 75,
@@ -597,7 +671,8 @@
   "name_translit": "Al-Qiyamah",
   "type": "مكية",
   "total_verses": 40,
-  "folder": "surahs/075-al-qiyamah"
+  "folder": "surahs/075-al-qiyamah",
+  "mahawir": 4
  },
  {
   "id": 76,
@@ -605,7 +680,8 @@
   "name_translit": "Al-Insan",
   "type": "مدنية",
   "total_verses": 31,
-  "folder": "surahs/076-al-insan"
+  "folder": "surahs/076-al-insan",
+  "mahawir": 3
  },
  {
   "id": 77,
@@ -613,7 +689,8 @@
   "name_translit": "Al-Mursalat",
   "type": "مكية",
   "total_verses": 50,
-  "folder": "surahs/077-al-mursalat"
+  "folder": "surahs/077-al-mursalat",
+  "mahawir": 4
  },
  {
   "id": 78,
@@ -621,7 +698,8 @@
   "name_translit": "An-Naba",
   "type": "مكية",
   "total_verses": 40,
-  "folder": "surahs/078-al-naba"
+  "folder": "surahs/078-al-naba",
+  "mahawir": 3
  },
  {
   "id": 79,
@@ -629,7 +707,8 @@
   "name_translit": "An-Nazi'at",
   "type": "مكية",
   "total_verses": 46,
-  "folder": "surahs/079-al-naziat"
+  "folder": "surahs/079-al-naziat",
+  "mahawir": 2
  },
  {
   "id": 80,
@@ -637,7 +716,8 @@
   "name_translit": "'Abasa",
   "type": "مكية",
   "total_verses": 42,
-  "folder": "surahs/080-abasa"
+  "folder": "surahs/080-abasa",
+  "mahawir": 3
  },
  {
   "id": 81,
@@ -645,7 +725,8 @@
   "name_translit": "At-Takwir",
   "type": "مكية",
   "total_verses": 29,
-  "folder": "surahs/081-at-takwir"
+  "folder": "surahs/081-at-takwir",
+  "mahawir": 2
  },
  {
   "id": 82,
@@ -653,7 +734,8 @@
   "name_translit": "Al-Infitar",
   "type": "مكية",
   "total_verses": 19,
-  "folder": "surahs/082-al-infitar"
+  "folder": "surahs/082-al-infitar",
+  "mahawir": 2
  },
  {
   "id": 83,
@@ -661,7 +743,8 @@
   "name_translit": "Al-Mutaffifin",
   "type": "مكية",
   "total_verses": 36,
-  "folder": "surahs/083-al-mutaffifin"
+  "folder": "surahs/083-al-mutaffifin",
+  "mahawir": 2
  },
  {
   "id": 84,
@@ -669,7 +752,8 @@
   "name_translit": "Al-Inshiqaq",
   "type": "مكية",
   "total_verses": 25,
-  "folder": "surahs/084-al-inshiqaq"
+  "folder": "surahs/084-al-inshiqaq",
+  "mahawir": 2
  },
  {
   "id": 85,
@@ -677,7 +761,8 @@
   "name_translit": "Al-Buruj",
   "type": "مكية",
   "total_verses": 22,
-  "folder": "surahs/085-al-buruj"
+  "folder": "surahs/085-al-buruj",
+  "mahawir": 2
  },
  {
   "id": 86,
@@ -685,7 +770,8 @@
   "name_translit": "At-Tariq",
   "type": "مكية",
   "total_verses": 17,
-  "folder": "surahs/086-at-tariq"
+  "folder": "surahs/086-at-tariq",
+  "mahawir": 2
  },
  {
   "id": 87,
@@ -693,7 +779,8 @@
   "name_translit": "Al-A'la",
   "type": "مكية",
   "total_verses": 19,
-  "folder": "surahs/087-al-ala"
+  "folder": "surahs/087-al-ala",
+  "mahawir": 2
  },
  {
   "id": 88,
@@ -701,7 +788,8 @@
   "name_translit": "Al-Ghashiyah",
   "type": "مكية",
   "total_verses": 26,
-  "folder": "surahs/088-al-ghashiya"
+  "folder": "surahs/088-al-ghashiya",
+  "mahawir": 2
  },
  {
   "id": 89,
@@ -709,7 +797,8 @@
   "name_translit": "Al-Fajr",
   "type": "مكية",
   "total_verses": 30,
-  "folder": "surahs/089-al-fajr"
+  "folder": "surahs/089-al-fajr",
+  "mahawir": 2
  },
  {
   "id": 90,
@@ -717,7 +806,8 @@
   "name_translit": "Al-Balad",
   "type": "مكية",
   "total_verses": 20,
-  "folder": "surahs/090-al-balad"
+  "folder": "surahs/090-al-balad",
+  "mahawir": 2
  },
  {
   "id": 91,
@@ -725,7 +815,8 @@
   "name_translit": "Ash-Shams",
   "type": "مكية",
   "total_verses": 15,
-  "folder": "surahs/091-ash-shams"
+  "folder": "surahs/091-ash-shams",
+  "mahawir": 2
  },
  {
   "id": 92,
@@ -733,7 +824,8 @@
   "name_translit": "Al-Layl",
   "type": "مكية",
   "total_verses": 21,
-  "folder": "surahs/092-al-layl"
+  "folder": "surahs/092-al-layl",
+  "mahawir": 2
  },
  {
   "id": 93,
@@ -741,7 +833,8 @@
   "name_translit": "Ad-Duhaa",
   "type": "مكية",
   "total_verses": 11,
-  "folder": "surahs/093-ad-duha"
+  "folder": "surahs/093-ad-duha",
+  "mahawir": 1
  },
  {
   "id": 94,
@@ -749,7 +842,8 @@
   "name_translit": "Ash-Sharh",
   "type": "مكية",
   "total_verses": 8,
-  "folder": "surahs/094-ash-sharh"
+  "folder": "surahs/094-ash-sharh",
+  "mahawir": 1
  },
  {
   "id": 95,
@@ -757,7 +851,8 @@
   "name_translit": "At-Tin",
   "type": "مكية",
   "total_verses": 8,
-  "folder": "surahs/095-at-tin"
+  "folder": "surahs/095-at-tin",
+  "mahawir": 1
  },
  {
   "id": 96,
@@ -765,7 +860,8 @@
   "name_translit": "Al-'Alaq",
   "type": "مكية",
   "total_verses": 19,
-  "folder": "surahs/096-al-alaq"
+  "folder": "surahs/096-al-alaq",
+  "mahawir": 1
  },
  {
   "id": 97,
@@ -773,7 +869,8 @@
   "name_translit": "Al-Qadr",
   "type": "مكية",
   "total_verses": 5,
-  "folder": "surahs/097-al-qadr"
+  "folder": "surahs/097-al-qadr",
+  "mahawir": 1
  },
  {
   "id": 98,
@@ -781,7 +878,8 @@
   "name_translit": "Al-Bayyinah",
   "type": "مدنية",
   "total_verses": 8,
-  "folder": "surahs/098-al-bayyina"
+  "folder": "surahs/098-al-bayyina",
+  "mahawir": 1
  },
  {
   "id": 99,
@@ -789,7 +887,8 @@
   "name_translit": "Az-Zalzalah",
   "type": "مدنية",
   "total_verses": 8,
-  "folder": "surahs/099-az-zalzala"
+  "folder": "surahs/099-az-zalzala",
+  "mahawir": 1
  },
  {
   "id": 100,
@@ -797,7 +896,8 @@
   "name_translit": "Al-'Adiyat",
   "type": "مكية",
   "total_verses": 11,
-  "folder": "surahs/100-al-adiyat"
+  "folder": "surahs/100-al-adiyat",
+  "mahawir": 1
  },
  {
   "id": 101,
@@ -805,7 +905,8 @@
   "name_translit": "Al-Qari'ah",
   "type": "مكية",
   "total_verses": 11,
-  "folder": "surahs/101-al-qaria"
+  "folder": "surahs/101-al-qaria",
+  "mahawir": 1
  },
  {
   "id": 102,
@@ -813,7 +914,8 @@
   "name_translit": "At-Takathur",
   "type": "مكية",
   "total_verses": 8,
-  "folder": "surahs/102-at-takathur"
+  "folder": "surahs/102-at-takathur",
+  "mahawir": 1
  },
  {
   "id": 103,
@@ -821,7 +923,8 @@
   "name_translit": "Al-'Asr",
   "type": "مكية",
   "total_verses": 3,
-  "folder": "surahs/103-al-asr"
+  "folder": "surahs/103-al-asr",
+  "mahawir": 1
  },
  {
   "id": 104,
@@ -829,7 +932,8 @@
   "name_translit": "Al-Humazah",
   "type": "مكية",
   "total_verses": 9,
-  "folder": "surahs/104-al-humaza"
+  "folder": "surahs/104-al-humaza",
+  "mahawir": 1
  },
  {
   "id": 105,
@@ -837,7 +941,8 @@
   "name_translit": "Al-Fil",
   "type": "مكية",
   "total_verses": 5,
-  "folder": "surahs/105-al-fil"
+  "folder": "surahs/105-al-fil",
+  "mahawir": 1
  },
  {
   "id": 106,
@@ -845,7 +950,8 @@
   "name_translit": "Quraysh",
   "type": "مكية",
   "total_verses": 4,
-  "folder": "surahs/106-quraysh"
+  "folder": "surahs/106-quraysh",
+  "mahawir": 1
  },
  {
   "id": 107,
@@ -853,7 +959,8 @@
   "name_translit": "Al-Ma'un",
   "type": "مكية",
   "total_verses": 7,
-  "folder": "surahs/107-al-maun"
+  "folder": "surahs/107-al-maun",
+  "mahawir": 1
  },
  {
   "id": 108,
@@ -861,7 +968,8 @@
   "name_translit": "Al-Kawthar",
   "type": "مكية",
   "total_verses": 3,
-  "folder": "surahs/108-al-kawthar"
+  "folder": "surahs/108-al-kawthar",
+  "mahawir": 1
  },
  {
   "id": 109,
@@ -869,7 +977,8 @@
   "name_translit": "Al-Kafirun",
   "type": "مكية",
   "total_verses": 6,
-  "folder": "surahs/109-al-kafirun"
+  "folder": "surahs/109-al-kafirun",
+  "mahawir": 1
  },
  {
   "id": 110,
@@ -877,7 +986,8 @@
   "name_translit": "An-Nasr",
   "type": "مدنية",
   "total_verses": 3,
-  "folder": "surahs/110-an-nasr"
+  "folder": "surahs/110-an-nasr",
+  "mahawir": 1
  },
  {
   "id": 111,
@@ -885,7 +995,8 @@
   "name_translit": "Al-Masad",
   "type": "مكية",
   "total_verses": 5,
-  "folder": "surahs/111-al-masad"
+  "folder": "surahs/111-al-masad",
+  "mahawir": 1
  },
  {
   "id": 112,
@@ -893,7 +1004,8 @@
   "name_translit": "Al-Ikhlas",
   "type": "مكية",
   "total_verses": 4,
-  "folder": "surahs/112-al-ikhlas"
+  "folder": "surahs/112-al-ikhlas",
+  "mahawir": 1
  },
  {
   "id": 113,
@@ -901,7 +1013,8 @@
   "name_translit": "Al-Falaq",
   "type": "مكية",
   "total_verses": 5,
-  "folder": "surahs/113-al-falaq"
+  "folder": "surahs/113-al-falaq",
+  "mahawir": 1
  },
  {
   "id": 114,
@@ -909,6 +1022,7 @@
   "name_translit": "An-Nas",
   "type": "مكية",
   "total_verses": 6,
-  "folder": "surahs/114-an-nas"
+  "folder": "surahs/114-an-nas",
+  "mahawir": 1
  }
 ]
