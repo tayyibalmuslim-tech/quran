@@ -12,6 +12,7 @@
    3) تعرض شريحة صغيرة تظهر البريد المسجّل وزر خروج في كل صفحة
    ============================================ */
 
+import "./theme.js"; // المظهر الليلي
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getAuth,
