@@ -823,6 +823,26 @@
       }
       return el;
     }
+    /* تبويبات الأنواع: تعرض نوعًا واحدًا أو الكل (عرض فقط، ولا تغيّر العلامات) */
+    let shownType = 'all';
+    function typeTabs(sections){
+      const nav = document.createElement('div');
+      nav.className = 'pm-tabs';
+      nav.setAttribute('role', 'group');
+      nav.setAttribute('aria-label', 'أنواع العلامات');
+      const total = TYPES.reduce((n, t) => n + state[t.id].length, 0);
+      const apply = () => {
+        nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.show === shownType)));
+        sections.forEach(sec => TYPES.forEach(t => { if(sec.classList.contains('pm-' + t.id)) sec.hidden = shownType !== 'all' && shownType !== t.id; }));
+      };
+      [{ id:'all', text:'الكل · ' + toAr(total) }].concat(TYPES.map(t => ({ id:t.id, text: t.label + ' ' + toAr(state[t.id].length) + ' من ' + toAr(t.max) }))).forEach(x => {
+        const b = smallBtn(x.text, 'pm-tab pm-tab-' + x.id, '', () => { shownType = x.id; apply(); });
+        b.dataset.show = x.id;
+        nav.appendChild(b);
+      });
+      apply();
+      return nav;
+    }
     let renderId = 0;
     async function render(){
       if(editingNow()){ pendingRender = true; return; } // لا يضيع ما تكتبه بإعادة رسم الصفحة
@@ -850,6 +870,7 @@
       }));
       if(id !== renderId) return;
       if(sheikhs.length) sections.unshift(layerBar(sheikhs, render));
+      sections.unshift(typeTabs(sections));
       if(sheikhFailed){
         const warn = document.createElement('p');
         warn.className = 'pm-empty';
