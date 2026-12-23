@@ -174,6 +174,41 @@
     font-size:12px;
     border-top:1px solid var(--line);
   }
+
+  /* ===== النموذج ١ — الورقي المنقّح ===== */
+  body{ background-image:none; }
+  .site-top{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; padding:10px max(20px, calc((100% - 1180px) / 2)); background:var(--card); border-bottom:1px solid var(--line); }
+  .site-top a{ color:var(--gold-deep); text-decoration:none; }
+  .site-brand{ display:inline-flex; align-items:center; gap:10px; font-family:'Amiri', serif; font-size:22px; font-weight:700; }
+  .site-top nav{ display:flex; align-items:center; gap:16px; font-size:14.5px; }
+  .site-top nav a:hover{ text-decoration:underline; }
+  header{ border-bottom:0; padding:40px 20px 0; }
+  header::after{ display:none; }
+  h1{ font-size:48px; letter-spacing:0; }
+  .tagline{ font-weight:400; }
+  .search-wrap{ max-width:660px; }
+  #search{ border-radius:12px; }
+  .filters{ display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .filters button, .filters select{ font:inherit; font-size:14px; padding:7px 16px; border-radius:20px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
+  .filters [aria-pressed="true"]{ background:var(--gold-deep); border-color:var(--gold-deep); color:#fff; }
+  main{ max-width:1180px; padding-top:30px; }
+  .now{ display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:14px; margin-bottom:30px; }
+  .now-card{ display:flex; align-items:center; gap:16px; padding:18px 20px; border:1px solid var(--line); border-radius:14px; background:var(--card); color:var(--ink); text-decoration:none; }
+  .now-card[hidden]{ display:none; }
+  .now-card.main, .now-card:hover{ border-color:var(--gold); }
+  .now-icon{ width:46px; height:46px; border-radius:12px; background:rgba(168,134,59,.16); display:grid; place-items:center; font-size:21px; flex:none; }
+  .now-text{ flex:1; min-width:0; }
+  .now-text small, .now-text > span{ display:block; font-size:13px; color:var(--ink-soft); }
+  .now-text strong{ display:block; font-family:'Amiri', serif; font-size:21px; }
+  .now-card b{ color:var(--gold-deep); }
+  .now-text > .wird{ display:flex; flex-wrap:wrap; gap:4px 14px; font-size:14px; margin-top:4px; }
+  .t-hifz{ --t:#23733f; } .t-muraja{ --t:#2A5C87; } .t-qiraa{ --t:#7C6329; } .t-tafsir{ --t:#8A3B5C; }
+  .wird [class]{ color:var(--t); font-weight:700; }
+  .dots{ display:flex; gap:4px; } .dots i{ width:9px; height:9px; border-radius:50%; background:var(--t); }
+  .list-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:12px; color:var(--ink-soft); font-size:13px; }
+  .list-head h2{ font-family:'Amiri', serif; font-size:24px; color:var(--ink); }
+  a:focus-visible, button:focus-visible, select:focus-visible, #search:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
+  @media (max-width:600px){ h1{ font-size:36px; } .grid{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -182,75 +217,105 @@
 </div>
 
 
-<div class="top-bar">
-  <a href="hashtags.html" style="color:inherit;margin-inline-end:16px"># الهاشتاجات</a>
-  <a href="marks.html" style="color:inherit;margin-inline-end:16px">🔖 أورادي</a>
-  <button id="auth-status" class="auth-link">تسجيل الدخول</button>
-</div>
+<div class="site-top"><a class="site-brand" href="index.html"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></svg>مصحف التدبر</a>
+<nav aria-label="روابط الموقع"><a href="hashtags.html"># الهاشتاجات</a><a href="marks.html">أورادي</a><button id="auth-status" class="auth-link">تسجيل الدخول</button><span data-theme-slot></span></nav></div>
 
 <header>
   <h1>مصحف التدبر</h1>
-  <p class="tagline">114 سورة — محاور، تفسير، وتدبر في مكان واحد</p>
+  <p class="tagline">١١٤ سورة — محاور، ومعاني الكلمات، وملاحظات الشيوخ، وتدبرك في مكان واحد</p>
   <div class="search-wrap">
-    <input id="search" type="text" placeholder="ابحث عن سورة بالاسم أو الرقم...">
+    <input id="search" type="search" placeholder="ابحث عن سورة بالاسم أو الرقم…" aria-label="ابحث عن سورة">
+  </div>
+  <div class="filters" role="group" aria-label="تصفية السور">
+    <button type="button" data-filter="all" aria-pressed="true">الكل</button>
+    <button type="button" data-filter="مكية" aria-pressed="false">مكية</button>
+    <button type="button" data-filter="مدنية" aria-pressed="false">مدنية</button>
+    <button type="button" data-filter="marks" aria-pressed="false">فيها علامات</button>
+    <select id="juz" aria-label="حسب الجزء"><option value="">كل الأجزاء</option></select>
   </div>
 </header>
 
 <main>
+  <div class="now">
+    <a id="resume" class="now-card main" hidden><span class="now-icon" aria-hidden="true">📖</span><span class="now-text"><small>تابع من حيث توقفت</small><strong></strong><span></span></span><b aria-hidden="true">←</b></a>
+    <a class="now-card" href="marks.html"><span class="now-icon" aria-hidden="true">🔖</span><span class="now-text"><small>أورادي الآن</small><span id="wird" class="wird"></span></span><b aria-hidden="true">←</b></a>
+  </div>
+  <div class="list-head"><h2>السور</h2><span id="count"></span></div>
   <div id="grid" class="grid"></div>
   <p id="empty" class="empty-msg" style="display:none">لا توجد نتائج مطابقة</p>
 </main>
 
-<footer id="footer">باقي السور قيد الإضافة تباعاً بإذن الله</footer>
+<footer id="footer">مصحف التدبر — ١١٤ سورة</footer>
 
 <!-- وحدة المصادقة الإجبارية والمزامنة السحابية (مشتركة لكل الصفحات) -->
 <script type="module" src="assets/firebase-sync.js"></script>
 
+<script src="assets/paragraph-marks.js"></script>
+<script src="data/quarters.js"></script>
 <script>
-// السورة الجاهزة = لها مجلد (حقل folder في data/surahs-list.json)
+(function(){
+  const toAr = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const toEn = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  const plain = s => s.replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim();
+  const $ = id => document.getElementById(id);
+  const M = window.TadabburMarks, Q = window.HIZB_QUARTERS || [];
+  let surahs = [], filter = 'all';
 
-async function loadSurahs(){
-  const res = await fetch('data/surahs-list.json');
-  const surahs = await res.json();
-  const ready = surahs.filter(s => s.folder).length;
-  document.getElementById('footer').textContent = `جاهز للتدبر: ${ready} سورة من 114 — باقي السور قيد الإضافة تباعاً بإذن الله`;
-  render(surahs);
+  /* الأجزاء التي تمر بها السورة: من جزء أول آية إلى جزء آخر آية */
+  const juzOf = (s, a) => Math.floor(M.quarterOf(Q, s, a) / 8) + 1;
+  const marksOf = id => M.TYPES.filter(t => M.state[t.id].some(m => m.s === id));
+  const count = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : toAr(n) + ' ' + (n % 100 >= 3 && n % 100 <= 10 ? few : many);
 
-  document.getElementById('search').addEventListener('input', (e)=>{
-    const q = e.target.value.trim();
-    const filtered = surahs.filter(s =>
-      s.name_ar.includes(q) ||
-      s.name_translit.toLowerCase().includes(q.toLowerCase()) ||
-      String(s.id) === q
-    );
-    render(filtered);
-  });
-}
-
-function render(surahs){
-  const grid = document.getElementById('grid');
-  const empty = document.getElementById('empty');
-  grid.innerHTML = '';
-  empty.style.display = surahs.length ? 'none' : 'block';
-
-  surahs.forEach(s=>{
-    const isReady = !!s.folder;
-    const a = document.createElement('a');
-    a.className = 'surah-card' + (isReady ? '' : ' disabled');
-    a.href = isReady ? `surah.html?id=${s.id}` : '#';
-    a.innerHTML = `
-      <div class="surah-num">${s.id}</div>
-      <div class="surah-info">
-        <div class="surah-name">${s.name_ar}</div>
-        <div class="surah-meta">${s.type} · ${s.total_verses} آية</div>
-      </div>
-      ${isReady ? '<span class="ready-badge">جاهزة</span>' : ''}
-    `;
-    grid.appendChild(a);
-  });
-}
-
-loadSurahs();
+  function render(){
+    const q = plain(toEn($('search').value)), juz = +$('juz').value;
+    const list = surahs.filter(s =>
+      (!q || plain(s.name_ar).includes(q) || s.name_translit.toLowerCase().includes(q.toLowerCase()) || String(s.id) === q) &&
+      (filter === 'all' || (filter === 'marks' ? marksOf(s.id).length : s.type === filter)) &&
+      (!juz || (juzOf(s.id, 1) <= juz && juzOf(s.id, s.total_verses) >= juz)));
+    $('empty').style.display = list.length ? 'none' : 'block';
+    $('count').textContent = list.length === surahs.length ? '' : toAr(list.length) + ' من ' + toAr(surahs.length);
+    $('grid').replaceChildren(...list.map(s => {
+      const a = document.createElement('a');
+      a.className = 'surah-card' + (s.folder ? '' : ' disabled');
+      a.href = s.folder ? 'surah.html?id=' + s.id : '#';
+      const on = marksOf(s.id);
+      a.innerHTML = `<div class="surah-num">${toAr(s.id)}</div><div class="surah-info"><div class="surah-name">${s.name_ar}</div>
+        <div class="surah-meta">${s.type} · ${count(s.total_verses, 'آية', 'آيتان', 'آيات', 'آية')}${s.mahawir ? ' · ' + count(s.mahawir, 'محور واحد', 'محوران', 'محاور', 'محورًا') : ''}</div></div>
+        ${on.length ? `<span class="dots" title="فيها علامة: ${on.map(t => t.label).join(' · ')}">${on.map(t => `<i class="t-${t.id}"></i>`).join('')}</span>` : ''}`;
+      return a;
+    }));
+  }
+  function renderNow(){
+    $('wird').replaceChildren(...M.TYPES.map(t => {
+      const x = document.createElement('span'), n = M.state[t.id].length;
+      x.className = n ? 't-' + t.id : ''; x.textContent = t.label + ' ' + toAr(n) + ' من ' + toAr(t.max);
+      return x;
+    }));
+    let last = null;
+    try{ last = JSON.parse(localStorage.getItem('quran-last-page')); }catch(e){}
+    const s = last && surahs.find(x => x.id === last.s);
+    if(!s || !s.folder || !/^[\w-]+$/.test(last.file || '')) return;
+    const card = $('resume');
+    card.href = s.folder + '/mahawir-pages/' + last.file + '.html';
+    card.querySelector('strong').textContent = s.name_ar + ' — ' + last.title;
+    card.querySelector('.now-text > span').textContent = last.range || '';
+    card.hidden = false;
+  }
+  for(let k = 1; k <= 30; k++) $('juz').appendChild(new Option('الجزء ' + toAr(k), k));
+  document.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => {
+    filter = b.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  $('juz').addEventListener('change', render);
+  $('search').addEventListener('input', render);
+  fetch('data/surahs-list.json').then(r => r.json()).then(list => {
+    surahs = list; render(); renderNow();
+    // الوحدة السحابية تُحمَّل بعد هذا السكربت، فننتظر اكتمال الصفحة ثم نقرأ علامات الحساب
+    const go = () => M.sync().then(() => { render(); renderNow(); });
+    if(document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  }).catch(() => { $('empty').textContent = 'تعذر تحميل السور؛ تأكد من الاتصال وأعد تحميل الصفحة.'; $('empty').style.display = 'block'; });
+})();
 </script>
 
 </body>
