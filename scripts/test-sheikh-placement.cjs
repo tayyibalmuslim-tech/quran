@@ -31,7 +31,8 @@ const toAr=n=>String(n).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
   for(const file of [...new Set(notes.map(pageOf))]){
    const dom=await fixture(folder+'mahawir-pages/'+file),w=dom.window,d=w.document;
    assert(w.TadabburSheikhLayer,'layer loaded '+file);
-   const blockOf=v=>[...d.querySelectorAll('.ayah-note-block')].find(b=>b.querySelector('.tafsir-ayah').textContent.includes('('+toAr(v)+')'));
+   /* المطففين (83) ترقّم آياتها بأرقام غربية، والطبقة تقبل الصيغتين */
+   const blockOf=v=>[...d.querySelectorAll('.ayah-note-block')].find(b=>{const t=b.querySelector('.tafsir-ayah').textContent;return t.includes('('+toAr(v)+')')||t.includes('('+v+')');});
    for(const x of notes.filter(x=>pageOf(x)===file)){
     const b=blockOf(x.at[0]);assert(b,'block for '+n+':'+x.at[0]);
     const el=b.querySelector(`.sl-note[data-id="${x.id}"]`);assert(el,x.id+' under its verse on '+file);
